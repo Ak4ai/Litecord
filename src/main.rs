@@ -1897,7 +1897,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let username = if is_self {
                         let resolved = if my_user_id != 0 { gateway::get_user_name(my_user_id) } else { String::new() };
                         if resolved.is_empty() || crate::utils::i18n_extra::is_placeholder_participant(&resolved) {
-                            crate::utils::i18n_ui::en_pt("You", "Você").to_string()
+                            crate::utils::i18n_ui::ui_text().person_you.to_string()
                         } else {
                             resolved
                         }
@@ -2773,7 +2773,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 Err(e) => {
                     let friendly = if e.is_connect() {
-                        crate::utils::i18n_ui::en_pt("Connection failed: the proxy refused the connection or is offline.", "Falha de conexão: o proxy recusou a conexão ou está offline.").to_string()
+                        crate::utils::i18n_ui::ui_text().misc_connection_failed_proxy_refused_connection.to_string()
                     } else if e.is_timeout() {
                         "Tempo esgotado: o servidor proxy demorou para responder.".to_string()
                     } else {
@@ -2885,7 +2885,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 current_msgs.push(ChatMessage {
                     id: "".into(),
                     author: "Litecord Voice".into(),
-                    content: crate::utils::i18n_ui::en_pt("🔴 Disconnected from the voice channel.", "🔴 Desconectado da sala de voz.").into(),
+                    content: crate::utils::i18n_ui::ui_text().misc_disconnected_from_voice_channel.into(),
                     commands: slint::ModelRc::default(),
                     content_lines: slint::ModelRc::default(),
                     embed_content: "".into(),
@@ -3123,7 +3123,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if let Err(e) = updater::download_and_install_update(rel.download_url, prog_tx).await {
                     error!("Erro ao atualizar Litecord: {}", e);
                     let app_w = app_w_fail.clone();
-                    let err_msg = format!("{}: {}", crate::utils::i18n_ui::en_pt("Update failed", "Falha na atualização"), e);
+                    let err_msg = format!("{}: {}", crate::utils::i18n_ui::ui_text().misc_update_failed, e);
                     let _ = slint::invoke_from_event_loop(move || {
                         if let Some(ui) = app_w.upgrade() {
                             ui.set_is_updating(false);
@@ -4970,7 +4970,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let _ = slint::invoke_from_event_loop(move || {
                         if let Some(ui) = app_weak_inner.upgrade() {
                             let clean_reason = if reason_clone.contains("10054") || reason_clone.contains("ConnectionReset") || reason_clone.contains("reset by peer") {
-                                crate::utils::i18n_ui::en_pt("Connection restarted", "Conexão reiniciada").to_string()
+                                crate::utils::i18n_ui::ui_text().misc_connection_restarted.to_string()
                             } else if reason_clone.contains("timeout") || reason_clone.contains("TimedOut") {
                                 "Sem internet / Timeout".to_string()
                             } else {
@@ -5278,7 +5278,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 resolved_name = if !caller_raw.is_empty() && caller_raw != "Alguém" {
                                     caller_raw
                                 } else {
-                                    crate::utils::i18n_ui::en_pt("Friend", "Amigo").to_string()
+                                    crate::utils::i18n_ui::ui_text().misc_friend.to_string()
                                 };
                             }
 

@@ -324,11 +324,11 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/utils/updater.rs:50 | info!("🏷️ Versão {} marcada como ignorada em {}", tag, CONFIG_FILE); |
 | [ ] | src/utils/updater.rs:146 | info!("🔍 Comparando versão local ({}) com a última release do GitHub...", get_local_versio |
 | [ ] | src/utils/updater.rs:197 | info!("Versão remota {} está marcada como ignorada pelo usuário.", tag_name); |
-| [ ] | src/utils/updater.rs:321 | info!("Atualização no macOS: abrindo {} ({})", page, download_url); |
-| [ ] | src/utils/updater.rs:324 | info!("Iniciando download da atualização: {}", download_url); |
-| [ ] | src/utils/updater.rs:379 | info!("Download concluído e validado ({} bytes)! Executando instalador: {:?}", downloaded, |
-| [ ] | src/utils/updater.rs:409 | info!("Instalador agendado com sucesso. Encerrando processo do Litecord para atualização.. |
-| [ ] | src/utils/updater.rs:464 | info!("Download concluído e validado ({} bytes)! Atualizando binário Linux...", downloaded |
+| [ ] | src/utils/updater.rs:281 | info!("Atualização no macOS: abrindo {} ({})", page, download_url); |
+| [ ] | src/utils/updater.rs:284 | info!("Iniciando download da atualização: {}", download_url); |
+| [ ] | src/utils/updater.rs:339 | info!("Download concluído e validado ({} bytes)! Executando instalador: {:?}", downloaded, |
+| [ ] | src/utils/updater.rs:369 | info!("Instalador agendado com sucesso. Encerrando processo do Litecord para atualização.. |
+| [ ] | src/utils/updater.rs:424 | info!("Download concluído e validado ({} bytes)! Atualizando binário Linux...", downloaded |
 | [ ] | src/utils/video_settings.rs:113 | info!("⚙️ Configurações de Vídeo e Interface carregadas: {:?}", settings); |
 
 **322 entries.**
@@ -623,8 +623,73 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | ui/components/tr.slint:354 | Skip for now |
 | [ ] | ui/components/tr.slint:356 | Could not save your answers. Please try again. |
 | [ ] | ui/components/tr.slint:357 | Answer the required questions before finishing. |
+| [ ] | ui/components/tr.slint:360 | Could not load the messages |
+| [ ] | ui/components/tr.slint:361 | Private Channel\nThis channel is restricted and needs specific server roles to v |
+| [ ] | ui/components/tr.slint:362 | This channel is empty or has no recent messages. |
+| [ ] | ui/components/tr.slint:363 | This server has no text channels your account can access. |
+| [ ] | ui/components/tr.slint:364 | Connection failed: the proxy refused the connection or is offline. |
+| [ ] | ui/components/tr.slint:365 | Connection restarted |
+| [ ] | ui/components/tr.slint:366 | 🔴 Disconnected from the voice channel. |
+| [ ] | ui/components/tr.slint:368 | Update failed |
+| [ ] | ui/components/tr.slint:369 | Keep the bot in the voice channel 24/7 |
+| [ ] | ui/components/tr.slint:371 | Pause playback |
+| [ ] | ui/components/tr.slint:372 | Play a song or add it to the queue |
+| [ ] | ui/components/tr.slint:373 | Resume playback |
+| [ ] | ui/components/tr.slint:374 | Show the current queue |
+| [ ] | ui/components/tr.slint:375 | Show the song playing now |
+| [ ] | ui/components/tr.slint:376 | Skip to the next song |
+| [ ] | ui/components/tr.slint:377 | Song name or YouTube/Spotify link |
+| [ ] | ui/components/tr.slint:378 | Stop playback and clear the queue |
+| [ ] | ui/components/tr.slint:382 | Animals & Nature |
+| [ ] | ui/components/tr.slint:385 | Food & Drink |
+| [ ] | ui/components/tr.slint:386 | No emoji found |
+| [ ] | ui/components/tr.slint:388 | People & Body |
+| [ ] | ui/components/tr.slint:393 | Server stickers |
+| [ ] | ui/components/tr.slint:394 | Smileys & Emotion |
+| [ ] | ui/components/tr.slint:397 | This server has no stickers you can use |
+| [ ] | ui/components/tr.slint:398 | Travel & Places |
+| [ ] | ui/components/tr.slint:399 | [App subscription activated] |
+| [ ] | ui/components/tr.slint:401 | [AutoMod action] |
+| [ ] | ui/components/tr.slint:402 | [Channel icon changed] |
+| [ ] | ui/components/tr.slint:403 | [Channel integration added] |
+| [ ] | ui/components/tr.slint:404 | [Channel integration removed] |
+| [ ] | ui/components/tr.slint:405 | [Channel name changed] |
+| [ ] | ui/components/tr.slint:406 | [Code Block] |
+| [ ] | ui/components/tr.slint:407 | [Code Block |
+| [ ] | ui/components/tr.slint:408 | [Followed channel added] |
+| [ ] | ui/components/tr.slint:409 | [Forwarded message] |
+| [ ] | ui/components/tr.slint:411 | [Invite reminder] |
+| [ ] | ui/components/tr.slint:412 | [Member added to the group] |
+| [ ] | ui/components/tr.slint:413 | [Member removed from the group] |
+| [ ] | ui/components/tr.slint:414 | [Message pinned] |
+| [ ] | ui/components/tr.slint:415 | [A new member joined the server!] |
+| [ ] | ui/components/tr.slint:416 | [New thread created] |
+| [ ] | ui/components/tr.slint:417 | [Nitro offer / upgrade] |
+| [ ] | ui/components/tr.slint:418 | [Poll result] |
+| [ ] | ui/components/tr.slint:419 | [Role subscription purchase] |
+| [ ] | ui/components/tr.slint:420 | [Server back in Discovery] |
+| [ ] | ui/components/tr.slint:421 | [Server boosted!] |
+| [ ] | ui/components/tr.slint:422 | [Server purchase] |
+| [ ] | ui/components/tr.slint:423 | [Server reached boost level 1!] |
+| [ ] | ui/components/tr.slint:424 | [Server reached boost level 2!] |
+| [ ] | ui/components/tr.slint:425 | [Server reached boost level 3!] |
+| [ ] | ui/components/tr.slint:426 | [Server removed from Discovery] |
+| [ ] | ui/components/tr.slint:427 | [Server safety alert] |
+| [ ] | ui/components/tr.slint:428 | [Stage started/updated] |
+| [ ] | ui/components/tr.slint:429 | [Thread/forum starter message] |
+| [ ] | ui/components/tr.slint:432 | [Voice call started/ended] |
+| [ ] | ui/components/tr.slint:433 | Voice message |
+| [ ] | ui/components/tr.slint:434 | Watch Video |
+| [ ] | ui/components/tr.slint:435 | Dev / Modified ({}-modified • release v{}) |
+| [ ] | ui/components/tr.slint:436 | Modified ({}-modified • base v{}) |
+| [ ] | ui/components/tr.slint:437 | Outdated (v{} available on GitHub) |
+| [ ] | ui/components/tr.slint:438 | Up to date / Dev ({} • ahead of release v{}) |
+| [ ] | ui/components/tr.slint:440 | Attach files |
+| [ ] | ui/components/tr.slint:441 | Could not send the files |
+| [ ] | ui/components/tr.slint:442 | Drop to attach |
+| [ ] | ui/components/tr.slint:443 | The file is too large for Discord (10 MB without Nitro). |
 
-**286 entries.**
+**351 entries.**
 
 ## 6. Whitelist
 

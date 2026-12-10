@@ -14,7 +14,6 @@ use slint::{ComponentHandle, Model, ModelRc, Rgba8Pixel, SharedPixelBuffer, VecM
 
 use crate::http::DiscordHttpClient;
 use crate::ui::emoji_data::{EMOJIS, GROUPS};
-use crate::utils::i18n_ui::en_pt;
 use crate::{AppWindow, PickerCat, PickerItem, PickerRow};
 
 const PER_ROW: usize = 8;
@@ -60,15 +59,15 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 
 fn group_name(i: usize) -> &'static str {
     match i {
-        0 => en_pt("Smileys & Emotion", "Carinhas e emoções"),
-        1 => en_pt("People & Body", "Pessoas e corpo"),
-        2 => en_pt("Animals & Nature", "Animais e natureza"),
-        3 => en_pt("Food & Drink", "Comidas e bebidas"),
-        4 => en_pt("Travel & Places", "Viagens e lugares"),
-        5 => en_pt("Activities", "Atividades"),
-        6 => en_pt("Objects", "Objetos"),
-        7 => en_pt("Symbols", "Símbolos"),
-        _ => en_pt("Flags", "Bandeiras"),
+        0 => crate::utils::i18n_ui::ui_text().picker_smileys_emotion,
+        1 => crate::utils::i18n_ui::ui_text().picker_people_body,
+        2 => crate::utils::i18n_ui::ui_text().picker_animals_nature,
+        3 => crate::utils::i18n_ui::ui_text().picker_food_drink,
+        4 => crate::utils::i18n_ui::ui_text().picker_travel_places,
+        5 => crate::utils::i18n_ui::ui_text().picker_activities,
+        6 => crate::utils::i18n_ui::ui_text().picker_objects,
+        7 => crate::utils::i18n_ui::ui_text().picker_symbols,
+        _ => crate::utils::i18n_ui::ui_text().picker_flags,
     }
 }
 
@@ -94,9 +93,9 @@ pub fn toggle(ui: &AppWindow, tab: i32, http: Option<DiscordHttpClient>, guild_i
     }
     ui.set_picker_tab(tab);
     ui.set_picker_query("".into());
-    ui.set_picker_tr_emoji(en_pt("Emoji", "Emojis").into());
-    ui.set_picker_tr_stickers(en_pt("Stickers", "Figurinhas").into());
-    ui.set_picker_tr_search(en_pt("Search", "Buscar").into());
+    ui.set_picker_tr_emoji(crate::utils::i18n_ui::ui_text().picker_emoji.into());
+    ui.set_picker_tr_stickers(crate::utils::i18n_ui::ui_text().picker_stickers.into());
+    ui.set_picker_tr_search(crate::utils::i18n_ui::ui_text().picker_search.into());
     ui.set_picker_open(true);
     rebuild(ui);
 
@@ -179,9 +178,9 @@ fn rebuild(ui: &AppWindow) {
             })
             .collect();
         let header = if stickers.is_empty() {
-            en_pt("This server has no stickers you can use", "Este servidor não tem figurinhas que você possa usar")
+            crate::utils::i18n_ui::ui_text().picker_this_server_has_no_stickers
         } else {
-            en_pt("Server stickers", "Figurinhas do servidor")
+            crate::utils::i18n_ui::ui_text().picker_server_stickers
         };
         sections.push((header.to_string(), stickers, true));
     } else {
@@ -197,10 +196,10 @@ fn rebuild(ui: &AppWindow) {
                 .map(|(k, n, i)| Entry { key: k.clone(), name: n.clone(), insert: i.clone() })
                 .collect();
             if !recents.is_empty() {
-                sections.push((en_pt("Recent", "Recentes").to_string(), recents, false));
+                sections.push((crate::utils::i18n_ui::ui_text().picker_recent.to_string(), recents, false));
             }
             if !custom.is_empty() {
-                sections.push((en_pt("Server", "Servidor").to_string(), custom, false));
+                sections.push((crate::utils::i18n_ui::ui_text().picker_server.to_string(), custom, false));
             }
             for (gi, _) in GROUPS.iter().enumerate() {
                 let entries = EMOJIS
@@ -218,7 +217,7 @@ fn rebuild(ui: &AppWindow) {
                     .filter(|(_, n, _)| matches(n))
                     .map(|(t, n, _)| Entry { key: unicode_key(t), name: n.to_string(), insert: t.to_string() }),
             );
-            let header = if found.is_empty() { en_pt("No emoji found", "Nenhum emoji encontrado") } else { en_pt("Results", "Resultados") };
+            let header = if found.is_empty() { crate::utils::i18n_ui::ui_text().picker_no_emoji_found } else { crate::utils::i18n_ui::ui_text().picker_results };
             sections.push((header.to_string(), found, false));
         }
     }

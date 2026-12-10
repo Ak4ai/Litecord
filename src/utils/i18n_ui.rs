@@ -402,6 +402,93 @@ ui_strings! {
     (onboarding_saving, set_onboarding_saving, "Saving…", "Salvando…", "Guardando…", "Speichern…", "Enregistrement…", "Сохранение…", "保存中…"),
     (onboarding_error, set_onboarding_error, "Could not save your answers. Please try again.", "Não foi possível salvar suas respostas. Tente novamente.", "No se pudieron guardar tus respuestas. Inténtalo de nuevo.", "Deine Antworten konnten nicht gespeichert werden. Bitte versuche es erneut.", "Impossible d’enregistrer vos réponses. Réessayez.", "Не удалось сохранить ответы. Попробуйте ещё раз.", "回答を保存できませんでした。もう一度お試しください。"),
     (onboarding_required_error, set_onboarding_required_error, "Answer the required questions before finishing.", "Responda às perguntas obrigatórias antes de concluir.", "Responde las preguntas obligatorias antes de finalizar.", "Beantworte die erforderlichen Fragen, bevor du fertigstellst.", "Répondez aux questions obligatoires avant de terminer.", "Ответьте на обязательные вопросы, прежде чем завершить.", "必須の質問に答えてから完了してください。"),
+    // Migrated from upstream's en_pt/i18n_extra runtime lookups (v1.4.0-beta merge).
+    // Non-EN/PT cells inherited from i18n_extra; still machine translations pending native review.
+    (load_could_load_messages, set_load_could_load_messages, "Could not load the messages", "Não foi possível carregar as mensagens", "No se pudieron cargar los mensajes", "Die Nachrichten konnten nicht geladen werden", "Impossible de charger les messages", "Не удалось загрузить сообщения", "メッセージを読み込めませんでした"),
+    (load_private_channel_this_channel_restricted, set_load_private_channel_this_channel_restricted, "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Canal Privado\nEste canal é restrito e exige cargos específicos no servidor para visualizar as mensagens.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages."), // no i18n_extra entry; EN fallback
+    (load_this_channel_empty_or_has, set_load_this_channel_empty_or_has, "This channel is empty or has no recent messages.", "Este canal está vazio ou não possui mensagens recentes.", "Este canal está vacío o no tiene mensajes recientes.", "Dieser Kanal ist leer oder hat keine neuen Nachrichten.", "Ce salon est vide ou n’a pas de messages récents.", "Этот канал пуст или в нём нет недавних сообщений.", "このチャンネルは空か、最近のメッセージがありません。"),
+    (load_this_server_has_no_text, set_load_this_server_has_no_text, "This server has no text channels your account can access.", "Este servidor não possui canais de texto acessíveis para a sua conta.", "Este servidor no tiene canales de texto a los que tu cuenta pueda acceder.", "Dieser Server hat keine Textkanäle, auf die dein Konto zugreifen kann.", "Ce serveur n’a aucun salon textuel accessible à votre compte.", "На этом сервере нет текстовых каналов, доступных вашей учётной записи.", "このサーバーには、あなたのアカウントで見られるテキストチャンネルがありません。"),
+    (misc_connection_failed_proxy_refused_connection, set_misc_connection_failed_proxy_refused_connection, "Connection failed: the proxy refused the connection or is offline.", "Falha de conexão: o proxy recusou a conexão ou está offline.", "Error de conexión: el proxy rechazó la conexión o está desconectado.", "Verbindung fehlgeschlagen: Der Proxy hat die Verbindung abgelehnt oder ist offline.", "Échec de la connexion : le proxy a refusé la connexion ou est hors ligne.", "Ошибка подключения: прокси отклонил соединение или недоступен.", "接続に失敗しました。プロキシが接続を拒否したか、オフラインです。"),
+    (misc_connection_restarted, set_misc_connection_restarted, "Connection restarted", "Conexão reiniciada", "Conexión reiniciada", "Verbindung neu gestartet", "Connexion redémarrée", "Соединение перезапущено", "接続を再開しました"),
+    (misc_disconnected_from_voice_channel, set_misc_disconnected_from_voice_channel, "🔴 Disconnected from the voice channel.", "🔴 Desconectado da sala de voz.", "🔴 Desconectado del canal de voz.", "🔴 Vom Sprachkanal getrennt.", "🔴 Déconnecté du salon vocal.", "🔴 Отключено от голосового канала.", "🔴 ボイスチャンネルから切断しました。"),
+    (misc_friend, set_misc_friend, "Friend", "Amigo", "Amigo", "Freund", "Ami", "Друг", "フレンド"),
+    (misc_update_failed, set_misc_update_failed, "Update failed", "Falha na atualização", "Error en la actualización", "Aktualisierung fehlgeschlagen", "Échec de la mise à jour", "Ошибка обновления", "アップデートに失敗しました"),
+    (music_keep_bot_voice_channel_24, set_music_keep_bot_voice_channel_24, "Keep the bot in the voice channel 24/7", "Manter o bot 24/7 conectado no canal de voz", "Mantener el bot en el canal de voz 24/7", "Den Bot rund um die Uhr im Sprachkanal halten", "Garder le bot dans le salon vocal 24h/24", "Держать бота в голосовом канале круглосуточно", "ボットをボイスチャンネルに24時間常駐させる"),
+    (music_music, set_music_music, "Music", "Música", "Música", "Musik", "Musique", "Музыка", "音楽"),
+    (music_pause_playback, set_music_pause_playback, "Pause playback", "Pausar a reprodução atual", "Pausar la reproducción", "Wiedergabe pausieren", "Mettre en pause", "Приостановить воспроизведение", "再生を一時停止"),
+    (music_play_song_or_add_queue, set_music_play_song_or_add_queue, "Play a song or add it to the queue", "Tocar música ou adicionar à fila", "Reproducir una canción o añadirla a la cola", "Einen Song abspielen oder zur Warteschlange hinzufügen", "Lire un morceau ou l’ajouter à la file", "Воспроизвести песню или добавить её в очередь", "曲を再生するかキューに追加"),
+    (music_resume_playback, set_music_resume_playback, "Resume playback", "Retomar a reprodução pausada", "Reanudar la reproducción", "Wiedergabe fortsetzen", "Reprendre la lecture", "Продолжить воспроизведение", "再生を再開"),
+    (music_show_current_queue, set_music_show_current_queue, "Show the current queue", "Ver a fila de músicas atual", "Ver la cola actual", "Aktuelle Warteschlange anzeigen", "Afficher la file actuelle", "Показать текущую очередь", "現在のキューを表示"),
+    (music_show_song_playing_now, set_music_show_song_playing_now, "Show the song playing now", "Exibir a música tocando agora", "Mostrar la canción que suena ahora", "Den aktuell laufenden Song anzeigen", "Afficher le morceau en cours", "Показать текущую песню", "再生中の曲を表示"),
+    (music_skip_next_song, set_music_skip_next_song, "Skip to the next song", "Pular para a próxima música", "Pasar a la siguiente canción", "Zum nächsten Song springen", "Passer au morceau suivant", "Перейти к следующей песне", "次の曲へスキップ"),
+    (music_song_name_or_youtube_spotify, set_music_song_name_or_youtube_spotify, "Song name or YouTube/Spotify link", "Nome da música ou link do YouTube/Spotify", "Nombre de la canción o enlace de YouTube/Spotify", "Songname oder YouTube-/Spotify-Link", "Nom du morceau ou lien YouTube/Spotify", "Название песни или ссылка на YouTube/Spotify", "曲名またはYouTube/Spotifyのリンク"),
+    (music_stop_playback_clear_queue, set_music_stop_playback_clear_queue, "Stop playback and clear the queue", "Parar reprodução e limpar a fila", "Detener la reproducción y vaciar la cola", "Wiedergabe stoppen und Warteschlange leeren", "Arrêter la lecture et vider la file", "Остановить воспроизведение и очистить очередь", "再生を停止してキューを空にする"),
+    (person_participant, set_person_participant, "Participant", "Participante", "Participante", "Teilnehmer", "Participant", "Участник", "参加者"),
+    (person_you, set_person_you, "You", "Você", "Tú", "Du", "Vous", "Вы", "あなた"),
+    (picker_activities, set_picker_activities, "Activities", "Atividades", "Actividades", "Aktivitäten", "Activités", "Занятия", "アクティビティ"),
+    (picker_animals_nature, set_picker_animals_nature, "Animals & Nature", "Animais e natureza", "Animales y naturaleza", "Tiere & Natur", "Animaux et nature", "Животные и природа", "動物と自然"),
+    (picker_emoji, set_picker_emoji, "Emoji", "Emojis", "Emojis", "Emojis", "Émojis", "Эмодзи", "絵文字"),
+    (picker_flags, set_picker_flags, "Flags", "Bandeiras", "Banderas", "Flaggen", "Drapeaux", "Флаги", "旗"),
+    (picker_food_drink, set_picker_food_drink, "Food & Drink", "Comidas e bebidas", "Comida y bebida", "Essen & Trinken", "Nourriture et boissons", "Еда и напитки", "食べ物と飲み物"),
+    (picker_no_emoji_found, set_picker_no_emoji_found, "No emoji found", "Nenhum emoji encontrado", "No se encontraron emojis", "Keine Emojis gefunden", "Aucun emoji trouvé", "Эмодзи не найдены", "絵文字が見つかりません"),
+    (picker_objects, set_picker_objects, "Objects", "Objetos", "Objetos", "Objekte", "Objets", "Предметы", "物"),
+    (picker_people_body, set_picker_people_body, "People & Body", "Pessoas e corpo", "Personas y cuerpo", "Menschen & Körper", "Personnes et corps", "Люди и тело", "人と体"),
+    (picker_recent, set_picker_recent, "Recent", "Recentes", "Recientes", "Zuletzt verwendet", "Récents", "Недавние", "最近使用"),
+    (picker_results, set_picker_results, "Results", "Resultados", "Resultados", "Ergebnisse", "Résultats", "Результаты", "結果"),
+    (picker_search, set_picker_search, "Search", "Buscar", "Buscar", "Suchen", "Rechercher", "Поиск", "検索"),
+    (picker_server, set_picker_server, "Server", "Servidor", "Servidor", "Server", "Serveur", "Сервер", "サーバー"),
+    (picker_server_stickers, set_picker_server_stickers, "Server stickers", "Figurinhas do servidor", "Stickers del servidor", "Sticker des Servers", "Autocollants du serveur", "Стикеры сервера", "サーバーのスタンプ"),
+    (picker_smileys_emotion, set_picker_smileys_emotion, "Smileys & Emotion", "Carinhas e emoções", "Caritas y emociones", "Smileys & Emotionen", "Smileys et émotions", "Смайлики и эмоции", "スマイリーと感情"),
+    (picker_stickers, set_picker_stickers, "Stickers", "Figurinhas", "Stickers", "Sticker", "Autocollants", "Стикеры", "スタンプ"),
+    (picker_symbols, set_picker_symbols, "Symbols", "Símbolos", "Símbolos", "Symbole", "Symboles", "Символы", "記号"),
+    (picker_this_server_has_no_stickers, set_picker_this_server_has_no_stickers, "This server has no stickers you can use", "Este servidor não tem figurinhas que você possa usar", "Este servidor no tiene stickers que puedas usar", "Dieser Server hat keine Sticker, die du nutzen kannst", "Ce serveur n’a aucun autocollant que vous pouvez utiliser", "На этом сервере нет доступных вам стикеров", "このサーバーには使えるスタンプがありません"),
+    (picker_travel_places, set_picker_travel_places, "Travel & Places", "Viagens e lugares", "Viajes y lugares", "Reisen & Orte", "Voyages et lieux", "Путешествия и места", "旅行と場所"),
+    (sys_app_subscription_activated, set_sys_app_subscription_activated, "[App subscription activated]", "[Assinatura de aplicativo ativada]", "[Suscripción de aplicación activada]", "[App-Abonnement aktiviert]", "[Abonnement d’application activé]", "[Подписка на приложение активирована]", "[アプリのサブスクリプションが有効になりました]"),
+    (sys_audio, set_sys_audio, "Audio", "Áudio", "Audio", "Audio", "Audio", "Аудио", "音声"),
+    (sys_automod_action, set_sys_automod_action, "[AutoMod action]", "[Ação do AutoMod]", "[Acción de AutoMod]", "[AutoMod-Aktion]", "[Action d’AutoMod]", "[Действие AutoMod]", "[AutoModのアクション]"),
+    (sys_channel_icon_changed, set_sys_channel_icon_changed, "[Channel icon changed]", "[Ícone do canal alterado]", "[Icono del canal cambiado]", "[Kanalsymbol geändert]", "[Icône du salon modifiée]", "[Значок канала изменён]", "[チャンネルのアイコンが変更されました]"),
+    (sys_channel_integration_added, set_sys_channel_integration_added, "[Channel integration added]", "[Integração de canal adicionada]", "[Integración de canal añadida]", "[Kanalintegration hinzugefügt]", "[Intégration de salon ajoutée]", "[Интеграция канала добавлена]", "[チャンネル連携が追加されました]"),
+    (sys_channel_integration_removed, set_sys_channel_integration_removed, "[Channel integration removed]", "[Integração de canal removida]", "[Integración de canal eliminada]", "[Kanalintegration entfernt]", "[Intégration de salon supprimée]", "[Интеграция канала удалена]", "[チャンネル連携が削除されました]"),
+    (sys_channel_name_changed, set_sys_channel_name_changed, "[Channel name changed]", "[Nome do canal alterado]", "[Nombre del canal cambiado]", "[Kanalname geändert]", "[Nom du salon modifié]", "[Название канала изменено]", "[チャンネル名が変更されました]"),
+    (sys_code_block, set_sys_code_block, "[Code Block]", "[Bloco de Código]", "[Bloque de código]", "[Codeblock]", "[Bloc de code]", "[Блок кода]", "[コードブロック]"),
+    (sys_code_block_2, set_sys_code_block_2, "[Code Block", "[Bloco de Código", "[Bloque de código", "[Codeblock", "[Bloc de code", "[Блок кода", "[コードブロック"),
+    (sys_followed_channel_added, set_sys_followed_channel_added, "[Followed channel added]", "[Canal seguido adicionado]", "[Canal seguido añadido]", "[Gefolgter Kanal hinzugefügt]", "[Salon suivi ajouté]", "[Добавлен отслеживаемый канал]", "[フォロー中のチャンネルが追加されました]"),
+    (sys_forwarded_message, set_sys_forwarded_message, "[Forwarded message]", "[Mensagem encaminhada]", "[Mensaje reenviado]", "[Weitergeleitete Nachricht]", "[Message transféré]", "[Пересланное сообщение]", "[転送されたメッセージ]"),
+    (sys_image, set_sys_image, "Image", "Imagem", "Imagen", "Bild", "Image", "Изображение", "画像"),
+    (sys_invite_reminder, set_sys_invite_reminder, "[Invite reminder]", "[Lembrete de convite]", "[Recordatorio de invitación]", "[Einladungserinnerung]", "[Rappel d’invitation]", "[Напоминание о приглашении]", "[招待のリマインダー]"),
+    (sys_member_added_group, set_sys_member_added_group, "[Member added to the group]", "[Membro adicionado ao grupo]", "[Miembro añadido al grupo]", "[Mitglied zur Gruppe hinzugefügt]", "[Membre ajouté au groupe]", "[Участник добавлен в группу]", "[メンバーがグループに追加されました]"),
+    (sys_member_removed_from_group, set_sys_member_removed_from_group, "[Member removed from the group]", "[Membro removido do grupo]", "[Miembro eliminado del grupo]", "[Mitglied aus der Gruppe entfernt]", "[Membre retiré du groupe]", "[Участник удалён из группы]", "[メンバーがグループから削除されました]"),
+    (sys_message_pinned, set_sys_message_pinned, "[Message pinned]", "[Mensagem Fixada]", "[Mensaje fijado]", "[Nachricht angeheftet]", "[Message épinglé]", "[Сообщение закреплено]", "[メッセージがピン留めされました]"),
+    (sys_new_member_joined_server, set_sys_new_member_joined_server, "[A new member joined the server!]", "[Novo membro entrou no servidor!]", "[¡Un nuevo miembro se unió al servidor!]", "[Ein neues Mitglied ist dem Server beigetreten!]", "[Un nouveau membre a rejoint le serveur !]", "[Новый участник присоединился к серверу!]", "[新しいメンバーがサーバーに参加しました！]"),
+    (sys_new_thread_created, set_sys_new_thread_created, "[New thread created]", "[Novo tópico criado]", "[Nuevo hilo creado]", "[Neuer Thread erstellt]", "[Nouveau fil créé]", "[Создана новая ветка]", "[新しいスレッドが作成されました]"),
+    (sys_nitro_offer_upgrade, set_sys_nitro_offer_upgrade, "[Nitro offer / upgrade]", "[Oferta Nitro / Upgrade]", "[Oferta / mejora de Nitro]", "[Nitro-Angebot / Upgrade]", "[Offre / mise à niveau Nitro]", "[Предложение / улучшение Nitro]", "[Nitroのオファー / アップグレード]"),
+    (sys_poll_result, set_sys_poll_result, "[Poll result]", "[Resultado de enquete finalizado]", "[Resultado de la encuesta]", "[Umfrageergebnis]", "[Résultat du sondage]", "[Результат опроса]", "[投票結果]"),
+    (sys_role_subscription_purchase, set_sys_role_subscription_purchase, "[Role subscription purchase]", "[Compra de assinatura de cargo]", "[Compra de suscripción de rol]", "[Kauf eines Rollenabonnements]", "[Achat d’abonnement de rôle]", "[Покупка подписки на роль]", "[ロールサブスクリプションの購入]"),
+    (sys_server_back_discovery, set_sys_server_back_discovery, "[Server back in Discovery]", "[Servidor requalificado na descoberta]", "[El servidor vuelve a Descubrir]", "[Server wieder in Entdecken]", "[Serveur de retour dans Découverte]", "[Сервер снова в каталоге]", "[サーバーが「見つける」に戻りました]"),
+    (sys_server_boosted, set_sys_server_boosted, "[Server boosted!]", "[Servidor Impulsionado!]", "[¡Servidor mejorado!]", "[Server geboostet!]", "[Serveur boosté !]", "[Сервер буст!]", "[サーバーがブーストされました！]"),
+    (sys_server_purchase, set_sys_server_purchase, "[Server purchase]", "[Compra realizada no servidor]", "[Compra en el servidor]", "[Kauf auf dem Server]", "[Achat sur le serveur]", "[Покупка на сервере]", "[サーバーでの購入]"),
+    (sys_server_reached_boost_level_1, set_sys_server_reached_boost_level_1, "[Server reached boost level 1!]", "[Servidor alcançou nível 1 de impulso!]", "[¡El servidor alcanzó el nivel 1 de mejora!]", "[Server hat Boost-Stufe 1 erreicht!]", "[Le serveur a atteint le niveau de boost 1 !]", "[Сервер достиг 1-го уровня буста!]", "[サーバーがブーストレベル1に到達しました！]"),
+    (sys_server_reached_boost_level_2, set_sys_server_reached_boost_level_2, "[Server reached boost level 2!]", "[Servidor alcançou nível 2 de impulso!]", "[¡El servidor alcanzó el nivel 2 de mejora!]", "[Server hat Boost-Stufe 2 erreicht!]", "[Le serveur a atteint le niveau de boost 2 !]", "[Сервер достиг 2-го уровня буста!]", "[サーバーがブーストレベル2に到達しました！]"),
+    (sys_server_reached_boost_level_3, set_sys_server_reached_boost_level_3, "[Server reached boost level 3!]", "[Servidor alcançou nível 3 de impulso!]", "[¡El servidor alcanzó el nivel 3 de mejora!]", "[Server hat Boost-Stufe 3 erreicht!]", "[Le serveur a atteint le niveau de boost 3 !]", "[Сервер достиг 3-го уровня буста!]", "[サーバーがブーストレベル3に到達しました！]"),
+    (sys_server_removed_from_discovery, set_sys_server_removed_from_discovery, "[Server removed from Discovery]", "[Servidor desqualificado da descoberta]", "[Servidor retirado de Descubrir]", "[Server aus Entdecken entfernt]", "[Serveur retiré de Découverte]", "[Сервер удалён из каталога]", "[サーバーが「見つける」から外されました]"),
+    (sys_server_safety_alert, set_sys_server_safety_alert, "[Server safety alert]", "[Alerta de segurança do servidor]", "[Alerta de seguridad del servidor]", "[Sicherheitswarnung des Servers]", "[Alerte de sécurité du serveur]", "[Предупреждение безопасности сервера]", "[サーバーの安全アラート]"),
+    (sys_stage_started_updated, set_sys_stage_started_updated, "[Stage started/updated]", "[Transmissão de Palco iniciada/atualizada]", "[Escenario iniciado/actualizado]", "[Stage gestartet/aktualisiert]", "[Conférence lancée/mise à jour]", "[Трибуна начата/обновлена]", "[ステージが開始/更新されました]"),
+    (sys_thread_forum_starter_message, set_sys_thread_forum_starter_message, "[Thread/forum starter message]", "[Mensagem inicial de tópico/fórum]", "[Mensaje inicial del hilo/foro]", "[Startnachricht des Threads/Forums]", "[Message de départ du fil/forum]", "[Первое сообщение ветки/форума]", "[スレッド/フォーラムの最初のメッセージ]"),
+    (sys_user, set_sys_user, "@user", "@usuário", "@usuario", "@Benutzer", "@utilisateur", "@пользователь", "@ユーザー"),
+    (sys_video, set_sys_video, "Video", "Vídeo", "Video", "Video", "Vidéo", "Видео", "動画"),
+    (sys_voice_call_started_ended, set_sys_voice_call_started_ended, "[Voice call started/ended]", "[Chamada de voz iniciada/encerrada]", "[Llamada de voz iniciada/finalizada]", "[Sprachanruf gestartet/beendet]", "[Appel vocal démarré/terminé]", "[Голосовой звонок начат/завершён]", "[ボイス通話が開始/終了しました]"),
+    (sys_voice_message, set_sys_voice_message, "Voice message", "Mensagem de Voz", "Mensaje de voz", "Sprachnachricht", "Message vocal", "Голосовое сообщение", "ボイスメッセージ"),
+    (sys_watch_video, set_sys_watch_video, "Watch Video", "Assistir Vídeo", "Ver video", "Video ansehen", "Regarder la vidéo", "Смотреть видео", "動画を見る"),
+    (upd_status_dev_modified_modified_release_v, set_upd_status_dev_modified_modified_release_v, "Dev / Modified ({}-modified • release v{})", "Dev / Modificado ({}-modified • release v{})", "Dev / Modificado ({}-modified • versión v{})", "Dev / Geändert ({}-modified • Release v{})", "Dev / Modifié ({}-modified • version v{})", "Dev / Изменено ({}-modified • релиз v{})", "Dev / 変更あり（{}-modified • リリース v{}）"),
+    (upd_status_modified_modified_base_v, set_upd_status_modified_modified_base_v, "Modified ({}-modified • base v{})", "Modificado ({}-modified • base v{})", "Modificado ({}-modified • base v{})", "Geändert ({}-modified • Basis v{})", "Modifié ({}-modified • base v{})", "Изменено ({}-modified • основа v{})", "変更あり（{}-modified • ベース v{}）"),
+    (upd_status_outdated_v_available_github, set_upd_status_outdated_v_available_github, "Outdated (v{} available on GitHub)", "Desatualizado (v{} disponível no GitHub)", "Desactualizado (v{} disponible en GitHub)", "Veraltet (v{} auf GitHub verfügbar)", "Obsolète (v{} disponible sur GitHub)", "Устарело (v{} доступна на GitHub)", "古いバージョン（GitHubでv{}が公開中）"),
+    (upd_status_up_date_dev_ahead_release, set_upd_status_up_date_dev_ahead_release, "Up to date / Dev ({} • ahead of release v{})", "Atualizado / Dev ({} • à frente da release v{})", "Actualizado / Dev ({} • por delante de la versión v{})", "Aktuell / Dev ({} • neuer als Release v{})", "À jour / Dev ({} • en avance sur la version v{})", "Актуально / Dev ({} • новее релиза v{})", "最新 / Dev（{} • リリース v{} より新しい）"),
+    (upd_status_up_date_v, set_upd_status_up_date_v, "Up to date (v{} • {})", "Atualizado (v{} • {})", "Actualizado (v{} • {})", "Aktuell (v{} • {})", "À jour (v{} • {})", "Актуально (v{} • {})", "最新（v{} • {}）"),
+    (upload_attach_files, set_upload_attach_files, "Attach files", "Anexar arquivos", "Adjuntar archivos", "Dateien anhängen", "Joindre des fichiers", "Прикрепить файлы", "ファイルを添付"),
+    (upload_could_send_files, set_upload_could_send_files, "Could not send the files", "Não foi possível enviar os arquivos", "No se pudieron enviar los archivos", "Die Dateien konnten nicht gesendet werden", "Impossible d’envoyer les fichiers", "Не удалось отправить файлы", "ファイルを送信できませんでした"),
+    (upload_drop_attach, set_upload_drop_attach, "Drop to attach", "Solte para anexar", "Suelta para adjuntar", "Zum Anhängen loslassen", "Déposez pour joindre", "Отпустите, чтобы прикрепить", "ドロップして添付"),
+    (upload_file_too_large_discord_10, set_upload_file_too_large_discord_10, "The file is too large for Discord (10 MB without Nitro).", "O arquivo é grande demais para o Discord (10 MB sem Nitro).", "El archivo es demasiado grande para Discord (10 MB sin Nitro).", "Die Datei ist zu groß für Discord (10 MB ohne Nitro).", "Le fichier est trop volumineux pour Discord (10 Mo sans Nitro).", "Файл слишком большой для Discord (10 МБ без Nitro).", "ファイルがDiscordには大きすぎます（Nitroなしで10 MB）。"),
+    (upload_uploading, set_upload_uploading, "Uploading", "Enviando", "Subiendo", "Wird hochgeladen", "Envoi", "Отправка", "アップロード中"),
 }
 
 #[cfg(test)]
@@ -450,36 +537,6 @@ pub fn ui_text() -> &'static UiStrings {
         6 => &JA_UI,
         _ => &EN_UI,
     }
-}
-
-/// Text in the language shown in the UI, given its English and Portuguese
-/// versions. The other languages come from `i18n_extra`, or stay in English.
-/// Picks one of seven already formatted texts, in the order
-/// `[en, pt, es, de, fr, ru, ja]`, by the language shown in the UI.
-pub fn pick(texts: [String; 7]) -> String {
-    let idx = match current_language() {
-        Language::Portuguese => 1,
-        Language::Spanish => 2,
-        Language::German => 3,
-        Language::French => 4,
-        Language::Russian => 5,
-        Language::Japanese => 6,
-        _ => 0,
-    };
-    texts.into_iter().nth(idx).unwrap_or_default()
-}
-
-pub fn en_pt(en: &'static str, pt: &'static str) -> &'static str {
-    let idx = match current_language() {
-        Language::Portuguese => return pt,
-        Language::Spanish => 0,
-        Language::German => 1,
-        Language::French => 2,
-        Language::Russian => 3,
-        Language::Japanese => 4,
-        _ => return en,
-    };
-    super::i18n_extra::others(en).map(|t| t[idx]).unwrap_or(en)
 }
 
 pub fn table_for(lang: Language) -> &'static UiStrings {

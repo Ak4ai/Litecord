@@ -1,11 +1,13 @@
-//! Spanish, German, French, Russian and Japanese text for the strings that
-//! Rust code picks with `i18n_ui::en_pt`. Keyed by the English text; anything
-//! missing here stays in English. Machine translations that still need a
-//! native-speaker review, like the other non-Portuguese tables.
-//!
-//! The default audio device names and "Participant" are recognized by text
-//! elsewhere: use `is_default_device` and `is_placeholder_participant`, which
-//! accept every language, instead of comparing against one of them.
+//! Spanish, German, French, Russian and Japanese text keyed by English.
+//! Since the v1.4.0-beta upstream merge, every user-visible string lives in
+//! the `i18n_ui` table (single pipeline); this table remains as the
+//! recognition set for strings that other code compares *by text*: the
+//! default audio device names and "Participant" (see `is_default_device`
+//! and `is_placeholder_participant`, which accept every language instead of
+//! one of them). The table tests keep these variants in lockstep with the
+//! matching `i18n_ui` rows, so a label produced by the table is still
+//! recognized. Machine translations that still need a native-speaker review,
+//! like the other non-Portuguese tables.
 
 /// `[es, de, fr, ru, ja]` for an English string, if there is one.
 pub fn others(en: &str) -> Option<[&'static str; 5]> {
@@ -162,32 +164,22 @@ mod tests {
         assert!(!super::is_placeholder_participant("Henrique"));
     }
 
-    /// Every English string passed to `en_pt` has the other languages, except
-    /// the ones other code matches by text.
+    /// The strings other code matches by text must have a table row whose
+    /// cells equal exactly the literals `others()` recognizes, so labels
+    /// produced from the table keep being recognized after a language switch.
     #[test]
-    fn every_en_pt_string_is_translated() {
-        let skip: [&str; 0] = [];
-        let mut missing = Vec::new();
-        let mut stack = vec![std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/src"))];
-        while let Some(dir) = stack.pop() {
-            for entry in std::fs::read_dir(dir).unwrap().flatten() {
-                let path = entry.path();
-                if path.is_dir() {
-                    stack.push(path);
-                    continue;
-                }
-                if path.extension().and_then(|e| e.to_str()) != Some("rs") {
-                    continue;
-                }
-                let text = std::fs::read_to_string(&path).unwrap();
-                for part in text.split("en_pt(\"").skip(1) {
-                    let en = part.split("\", \"").next().unwrap().replace("\\n", "\n");
-                    if !skip.contains(&en.as_str()) && super::others(&en).is_none() && !en.contains('\\') {
-                        missing.push(format!("{}: {}", path.display(), en));
-                    }
-                }
-            }
+    fn recognized_strings_are_in_lockstep_with_the_table() {
+        use crate::utils::i18n_ui::entries;
+        let recognized = [
+            ("System Default Microphone", "Microfone Padrão do Sistema"),
+            ("System Default Speakers", "Alto-falantes Padrão do Sistema"),
+            ("Participant", "Participante"),
+        ];
+        for (en, pt) in recognized {
+            let five = super::others(en).unwrap();
+            let want: [&str; 7] = [en, pt, five[0], five[1], five[2], five[3], five[4]];
+            let hit = entries().iter().any(|(_, cells)| *cells == want);
+            assert!(hit, "no i18n_ui row carries exactly the recognized variants of {en:?}");
         }
-        assert!(missing.is_empty(), "missing translations: {missing:#?}");
     }
 }
