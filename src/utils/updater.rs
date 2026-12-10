@@ -201,70 +201,30 @@ pub async fn check_version_status_detailed(respect_ignored: bool) -> Result<Deta
     let (status, formatted_status) = if is_newer_version(&remote_version, &local_version) {
         (
             VersionComparisonStatus::Outdated,
-            crate::utils::i18n_ui::pick([
-                format!("Outdated (v{} available on GitHub)", r),
-                format!("Desatualizado (v{} disponível no GitHub)", r),
-                format!("Desactualizado (v{} disponible en GitHub)", r),
-                format!("Veraltet (v{} auf GitHub verfügbar)", r),
-                format!("Obsolète (v{} disponible sur GitHub)", r),
-                format!("Устарело (v{} доступна на GitHub)", r),
-                format!("古いバージョン（GitHubでv{}が公開中）", r),
-            ]),
+            crate::utils::i18n_ui::ui_text().upd_status_outdated_v_available_github.replacen("{}", r, 1),
         )
     } else if is_newer_version(&local_version, &remote_version) {
         if is_dirty {
             (
                 VersionComparisonStatus::Modified,
-                crate::utils::i18n_ui::pick([
-                    format!("Dev / Modified ({}-modified • release v{})", h, r),
-                    format!("Dev / Modificado ({}-modified • release v{})", h, r),
-                    format!("Dev / Modificado ({}-modified • versión v{})", h, r),
-                    format!("Dev / Geändert ({}-modified • Release v{})", h, r),
-                    format!("Dev / Modifié ({}-modified • version v{})", h, r),
-                    format!("Dev / Изменено ({}-modified • релиз v{})", h, r),
-                    format!("Dev / 変更あり（{}-modified • リリース v{}）", h, r),
-                ]),
+                crate::utils::i18n_ui::ui_text().upd_status_dev_modified_modified_release_v.replacen("{}", h, 1).replacen("{}", r, 1),
             )
         } else {
             (
                 VersionComparisonStatus::AheadOfRelease,
-                crate::utils::i18n_ui::pick([
-                    format!("Up to date / Dev ({} • ahead of release v{})", h, r),
-                    format!("Atualizado / Dev ({} • à frente da release v{})", h, r),
-                    format!("Actualizado / Dev ({} • por delante de la versión v{})", h, r),
-                    format!("Aktuell / Dev ({} • neuer als Release v{})", h, r),
-                    format!("À jour / Dev ({} • en avance sur la version v{})", h, r),
-                    format!("Актуально / Dev ({} • новее релиза v{})", h, r),
-                    format!("最新 / Dev（{} • リリース v{} より新しい）", h, r),
-                ]),
+                crate::utils::i18n_ui::ui_text().upd_status_up_date_dev_ahead_release.replacen("{}", h, 1).replacen("{}", r, 1),
             )
         }
     } else {
         if is_dirty {
             (
                 VersionComparisonStatus::Modified,
-                crate::utils::i18n_ui::pick([
-                    format!("Modified ({}-modified • base v{})", h, r),
-                    format!("Modificado ({}-modified • base v{})", h, r),
-                    format!("Modificado ({}-modified • base v{})", h, r),
-                    format!("Geändert ({}-modified • Basis v{})", h, r),
-                    format!("Modifié ({}-modified • base v{})", h, r),
-                    format!("Изменено ({}-modified • основа v{})", h, r),
-                    format!("変更あり（{}-modified • ベース v{}）", h, r),
-                ]),
+                crate::utils::i18n_ui::ui_text().upd_status_modified_modified_base_v.replacen("{}", h, 1).replacen("{}", r, 1),
             )
         } else {
             (
                 VersionComparisonStatus::UpToDate,
-                crate::utils::i18n_ui::pick([
-                    format!("Up to date (v{} • {})", l, h),
-                    format!("Atualizado (v{} • {})", l, h),
-                    format!("Actualizado (v{} • {})", l, h),
-                    format!("Aktuell (v{} • {})", l, h),
-                    format!("À jour (v{} • {})", l, h),
-                    format!("Актуально (v{} • {})", l, h),
-                    format!("最新（v{} • {}）", l, h),
-                ]),
+                crate::utils::i18n_ui::ui_text().upd_status_up_date_v.replacen("{}", l, 1).replacen("{}", h, 1),
             )
         }
     };

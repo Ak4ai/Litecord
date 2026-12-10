@@ -55,9 +55,9 @@ pub fn parse_discord_markdown(input: &str) -> String {
                 ("", trimmed)
             };
             if lang.is_empty() {
-                lines_to_process.push((format!("{}\n{}", crate::utils::i18n_ui::en_pt("[Code Block]", "[Bloco de Código]"), code_body.trim_end()), true));
+                lines_to_process.push((format!("{}\n{}", crate::utils::i18n_ui::ui_text().sys_code_block, code_body.trim_end()), true));
             } else {
-                lines_to_process.push((format!("{} ({})]\n{}", crate::utils::i18n_ui::en_pt("[Code Block", "[Bloco de Código"), lang, code_body.trim_end()), true));
+                lines_to_process.push((format!("{} ({})]\n{}", crate::utils::i18n_ui::ui_text().sys_code_block_2, lang, code_body.trim_end()), true));
             }
         } else {
             for line in part.split('\n') {
@@ -212,12 +212,12 @@ fn apply_inline_markdown(input: &str) -> String {
     });
 
     // <@!USER_ID> and <@USER_ID> — user mentions
-    s = regex_replace_simple(&s, "<@!", ">", |_inner| crate::utils::i18n_ui::en_pt("@user", "@usuário").to_string());
+    s = regex_replace_simple(&s, "<@!", ">", |_inner| crate::utils::i18n_ui::ui_text().sys_user.to_string());
     s = regex_replace_simple(&s, "<@&", ">", |_inner| "@cargo".to_string());
     s = regex_replace_simple(&s, "<@", ">", |inner| {
         // Only if purely numeric (user ID)
         if inner.chars().all(|c| c.is_ascii_digit()) {
-            crate::utils::i18n_ui::en_pt("@user", "@usuário").to_string()
+            crate::utils::i18n_ui::ui_text().sys_user.to_string()
         } else {
             format!("<@{}>", inner)
         }
@@ -1219,7 +1219,7 @@ pub fn format_discord_message_parts(m: &Value) -> (String, Vec<String>, Vec<Mess
                     embed_parts_all.push(f_embed);
                 }
                 if !f_content.is_empty() {
-                    content_parts.push(format!("↪ *{}*\n{}", crate::utils::i18n_ui::en_pt("[Forwarded message]", "[Mensagem encaminhada]"), f_content));
+                    content_parts.push(format!("↪ *{}*\n{}", crate::utils::i18n_ui::ui_text().sys_forwarded_message, f_content));
                     content_lines.extend(f_lines);
                 } else if !f_lines.is_empty() {
                     content_lines.extend(f_lines);
@@ -1430,10 +1430,10 @@ pub fn format_discord_message_parts(m: &Value) -> (String, Vec<String>, Vec<Mess
             if let Some(video_url) = embed["video"]["url"].as_str() {
                 if !video_url.is_empty() {
                     links.push(LinkData {
-                        label: crate::utils::i18n_ui::en_pt("Watch Video", "Assistir Vídeo").to_string(),
+                        label: crate::utils::i18n_ui::ui_text().sys_watch_video.to_string(),
                         url: video_url.to_string(),
                     });
-                    ep.push(format!("🎥 [{}: {}]", crate::utils::i18n_ui::en_pt("Video", "Vídeo"), video_url));
+                    ep.push(format!("🎥 [{}: {}]", crate::utils::i18n_ui::ui_text().sys_video, video_url));
                 }
             }
 
@@ -1512,12 +1512,12 @@ pub fn format_discord_message_parts(m: &Value) -> (String, Vec<String>, Vec<Mess
 
             if is_voice {
                 let dur = duration_secs.map(|d| format!(" ({:.0}s)", d)).unwrap_or_default();
-                content_parts.push(format!("🎤 [{}{}]", crate::utils::i18n_ui::en_pt("Voice message", "Mensagem de Voz"), dur));
+                content_parts.push(format!("🎤 [{}{}]", crate::utils::i18n_ui::ui_text().sys_voice_message, dur));
             } else if !is_image {
                 let label = if content_type.starts_with("video/") {
-                    crate::utils::i18n_ui::en_pt("Video", "Vídeo")
+                    crate::utils::i18n_ui::ui_text().sys_video
                 } else if content_type.starts_with("audio/") {
-                    crate::utils::i18n_ui::en_pt("Audio", "Áudio")
+                    crate::utils::i18n_ui::ui_text().sys_audio
                 } else {
                     crate::utils::i18n_ui::ui_text().attachment_label
                 };
@@ -1530,7 +1530,7 @@ pub fn format_discord_message_parts(m: &Value) -> (String, Vec<String>, Vec<Mess
                 }
             } else if !url.is_empty() {
                 links.push(LinkData {
-                    label: format!("{}: {}", crate::utils::i18n_ui::en_pt("Image", "Imagem"), filename),
+                    label: format!("{}: {}", crate::utils::i18n_ui::ui_text().sys_image, filename),
                     url: url.clone(),
                 });
             }
@@ -1620,36 +1620,36 @@ pub fn format_discord_message_parts(m: &Value) -> (String, Vec<String>, Vec<Mess
     let content = if content_parts.is_empty() && embed_parts_all.is_empty() && buttons.is_empty() && attachments_list.is_empty() && embed_lines.is_empty() && links.is_empty() {
         match msg_type {
             0 => String::new(),
-            1 => crate::utils::i18n_ui::en_pt("[Member added to the group]", "[Membro adicionado ao grupo]").to_string(),
-            2 => crate::utils::i18n_ui::en_pt("[Member removed from the group]", "[Membro removido do grupo]").to_string(),
-            3 => crate::utils::i18n_ui::en_pt("[Voice call started/ended]", "[Chamada de voz iniciada/encerrada]").to_string(),
-            4 => crate::utils::i18n_ui::en_pt("[Channel name changed]", "[Nome do canal alterado]").to_string(),
-            5 => crate::utils::i18n_ui::en_pt("[Channel icon changed]", "[Ícone do canal alterado]").to_string(),
-            6 => crate::utils::i18n_ui::en_pt("[Message pinned]", "[Mensagem Fixada]").to_string(),
-            7 => crate::utils::i18n_ui::en_pt("[A new member joined the server!]", "[Novo membro entrou no servidor!]").to_string(),
-            8 => crate::utils::i18n_ui::en_pt("[Server boosted!]", "[Servidor Impulsionado!]").to_string(),
-            9 => crate::utils::i18n_ui::en_pt("[Server reached boost level 1!]", "[Servidor alcançou nível 1 de impulso!]").to_string(),
-            10 => crate::utils::i18n_ui::en_pt("[Server reached boost level 2!]", "[Servidor alcançou nível 2 de impulso!]").to_string(),
-            11 => crate::utils::i18n_ui::en_pt("[Server reached boost level 3!]", "[Servidor alcançou nível 3 de impulso!]").to_string(),
-            12 => crate::utils::i18n_ui::en_pt("[Followed channel added]", "[Canal seguido adicionado]").to_string(),
-            14 => crate::utils::i18n_ui::en_pt("[Server removed from Discovery]", "[Servidor desqualificado da descoberta]").to_string(),
-            15 => crate::utils::i18n_ui::en_pt("[Server back in Discovery]", "[Servidor requalificado na descoberta]").to_string(),
-            18 => crate::utils::i18n_ui::en_pt("[New thread created]", "[Novo tópico criado]").to_string(),
+            1 => crate::utils::i18n_ui::ui_text().sys_member_added_group.to_string(),
+            2 => crate::utils::i18n_ui::ui_text().sys_member_removed_from_group.to_string(),
+            3 => crate::utils::i18n_ui::ui_text().sys_voice_call_started_ended.to_string(),
+            4 => crate::utils::i18n_ui::ui_text().sys_channel_name_changed.to_string(),
+            5 => crate::utils::i18n_ui::ui_text().sys_channel_icon_changed.to_string(),
+            6 => crate::utils::i18n_ui::ui_text().sys_message_pinned.to_string(),
+            7 => crate::utils::i18n_ui::ui_text().sys_new_member_joined_server.to_string(),
+            8 => crate::utils::i18n_ui::ui_text().sys_server_boosted.to_string(),
+            9 => crate::utils::i18n_ui::ui_text().sys_server_reached_boost_level_1.to_string(),
+            10 => crate::utils::i18n_ui::ui_text().sys_server_reached_boost_level_2.to_string(),
+            11 => crate::utils::i18n_ui::ui_text().sys_server_reached_boost_level_3.to_string(),
+            12 => crate::utils::i18n_ui::ui_text().sys_followed_channel_added.to_string(),
+            14 => crate::utils::i18n_ui::ui_text().sys_server_removed_from_discovery.to_string(),
+            15 => crate::utils::i18n_ui::ui_text().sys_server_back_discovery.to_string(),
+            18 => crate::utils::i18n_ui::ui_text().sys_new_thread_created.to_string(),
             19 => String::new(),
             20 => String::new(),
-            21 => crate::utils::i18n_ui::en_pt("[Thread/forum starter message]", "[Mensagem inicial de tópico/fórum]").to_string(),
-            22 => crate::utils::i18n_ui::en_pt("[Invite reminder]", "[Lembrete de convite]").to_string(),
+            21 => crate::utils::i18n_ui::ui_text().sys_thread_forum_starter_message.to_string(),
+            22 => crate::utils::i18n_ui::ui_text().sys_invite_reminder.to_string(),
             23 => String::new(),
-            24 => crate::utils::i18n_ui::en_pt("[AutoMod action]", "[Ação do AutoMod]").to_string(),
-            25 => crate::utils::i18n_ui::en_pt("[Role subscription purchase]", "[Compra de assinatura de cargo]").to_string(),
-            26 => crate::utils::i18n_ui::en_pt("[Nitro offer / upgrade]", "[Oferta Nitro / Upgrade]").to_string(),
-            27..=30 => crate::utils::i18n_ui::en_pt("[Stage started/updated]", "[Transmissão de Palco iniciada/atualizada]").to_string(),
-            31 => crate::utils::i18n_ui::en_pt("[App subscription activated]", "[Assinatura de aplicativo ativada]").to_string(),
-            32 => crate::utils::i18n_ui::en_pt("[Channel integration added]", "[Integração de canal adicionada]").to_string(),
-            33 => crate::utils::i18n_ui::en_pt("[Channel integration removed]", "[Integração de canal removida]").to_string(),
-            36..=38 => crate::utils::i18n_ui::en_pt("[Server safety alert]", "[Alerta de segurança do servidor]").to_string(),
-            39 => crate::utils::i18n_ui::en_pt("[Server purchase]", "[Compra realizada no servidor]").to_string(),
-            40 => crate::utils::i18n_ui::en_pt("[Poll result]", "[Resultado de enquete finalizado]").to_string(),
+            24 => crate::utils::i18n_ui::ui_text().sys_automod_action.to_string(),
+            25 => crate::utils::i18n_ui::ui_text().sys_role_subscription_purchase.to_string(),
+            26 => crate::utils::i18n_ui::ui_text().sys_nitro_offer_upgrade.to_string(),
+            27..=30 => crate::utils::i18n_ui::ui_text().sys_stage_started_updated.to_string(),
+            31 => crate::utils::i18n_ui::ui_text().sys_app_subscription_activated.to_string(),
+            32 => crate::utils::i18n_ui::ui_text().sys_channel_integration_added.to_string(),
+            33 => crate::utils::i18n_ui::ui_text().sys_channel_integration_removed.to_string(),
+            36..=38 => crate::utils::i18n_ui::ui_text().sys_server_safety_alert.to_string(),
+            39 => crate::utils::i18n_ui::ui_text().sys_server_purchase.to_string(),
+            40 => crate::utils::i18n_ui::ui_text().sys_poll_result.to_string(),
             _ => String::new(),
         }
     } else {

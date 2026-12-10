@@ -8,7 +8,6 @@ use std::sync::Mutex;
 
 use slint::ComponentHandle;
 
-use crate::utils::i18n_ui::en_pt;
 
 /// Discord accepts at most 10 files per message.
 pub const MAX_FILES: usize = 10;
@@ -178,23 +177,20 @@ pub fn format_size(bytes: u64) -> String {
 }
 
 pub fn sending_text(count: usize) -> String {
-    format!("{} ({})", en_pt("Uploading", "Enviando"), count)
+    format!("{} ({})", crate::utils::i18n_ui::ui_text().upload_uploading, count)
 }
 
 pub fn drop_hint() -> &'static str {
-    en_pt("Drop to attach", "Solte para anexar")
+    crate::utils::i18n_ui::ui_text().upload_drop_attach
 }
 
 pub fn too_large_text() -> String {
-    en_pt(
-        "The file is too large for Discord (10 MB without Nitro).",
-        "O arquivo é grande demais para o Discord (10 MB sem Nitro).",
-    )
+    crate::utils::i18n_ui::ui_text().upload_file_too_large_discord_10
     .to_string()
 }
 
 pub fn failed_text(err: &str) -> String {
-    format!("{}: {}", en_pt("Could not send the files", "Não foi possível enviar os arquivos"), err)
+    format!("{}: {}", crate::utils::i18n_ui::ui_text().upload_could_send_files, err)
 }
 
 #[cfg(target_os = "windows")]
@@ -206,7 +202,7 @@ fn open_dialog() -> Vec<PathBuf> {
     use windows_sys::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
 
     let mut buf = vec![0u16; 32 * 1024];
-    let title: Vec<u16> = en_pt("Attach files", "Anexar arquivos").encode_utf16().chain(Some(0)).collect();
+    let title: Vec<u16> = crate::utils::i18n_ui::ui_text().upload_attach_files.encode_utf16().chain(Some(0)).collect();
     let mut ofn: OPENFILENAMEW = unsafe { std::mem::zeroed() };
     ofn.lStructSize = std::mem::size_of::<OPENFILENAMEW>() as u32;
     ofn.hwndOwner = unsafe { GetForegroundWindow() };
@@ -238,7 +234,7 @@ fn parse_multi_select(buf: &[u16]) -> Vec<PathBuf> {
 
 #[cfg(not(target_os = "windows"))]
 fn open_dialog() -> Vec<PathBuf> {
-    let title = en_pt("Attach files", "Anexar arquivos");
+    let title = crate::utils::i18n_ui::ui_text().upload_attach_files;
     // macOS: the system's own picker through AppleScript, one POSIX path per line.
     #[cfg(target_os = "macos")]
     let prompt = format!("set fs to choose file with prompt \"{}\" with multiple selections allowed", title);

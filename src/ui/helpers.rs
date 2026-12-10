@@ -244,87 +244,20 @@ pub fn apply_i18n_translations(ui: &AppWindow, lang: i18n::Language) {
         specific => specific,
     };
 
-    let tr = match resolved {
-        i18n::Language::Portuguese => &i18n::PT_TRANSLATIONS,
-        i18n::Language::Spanish => &i18n::ES_TRANSLATIONS,
-        i18n::Language::German => &i18n::DE_TRANSLATIONS,
-        i18n::Language::French => &i18n::FR_TRANSLATIONS,
-        i18n::Language::Russian => &i18n::RU_TRANSLATIONS,
-        i18n::Language::Japanese => &i18n::JA_TRANSLATIONS,
-        _ => &i18n::EN_TRANSLATIONS,
-    };
 
     ui.set_current_language_code(lang.code().into());
     i18n_ui::set_current(resolved);
     refresh_master_command_suggestions();
     i18n_ui::apply_to_window(ui, i18n_ui::table_for(resolved));
     crate::ui::message_grouping::relabel_day_separators(&ui.get_messages());
-    ui.set_tr_login_title(tr.login_title.into());
-    ui.set_tr_login_desc(tr.login_desc.into());
-    ui.set_tr_login_placeholder(tr.login_placeholder.into());
-    ui.set_tr_login_btn_connect(tr.login_btn_connect.into());
-    ui.set_tr_login_btn_detect(tr.login_btn_detect.into());
-    ui.set_tr_server_channels(tr.server_channels.into());
-    ui.set_tr_leave(tr.leave.into());
-    ui.set_tr_view_text_chat(tr.view_text_chat.into());
-    ui.set_tr_leave_call(tr.leave_call.into());
-    ui.set_tr_voice_participants_title(tr.voice_participants_title.into());
-    ui.set_tr_badge_you(tr.you.into());
-    ui.set_tr_view_voice_room(tr.view_voice_room.into());
-    ui.set_tr_replying_to(tr.replying_to.into());
-    ui.set_tr_chat_placeholder_prefix(tr.chat_placeholder_prefix.into());
-    ui.set_tr_send(tr.send.into());
-    ui.set_tr_settings_title(tr.settings_title.into());
-    ui.set_tr_settings_language_label(tr.settings_language_label.into());
-    ui.set_tr_settings_input_device(tr.settings_input_device.into());
-    ui.set_tr_settings_output_device(tr.settings_output_device.into());
-    ui.set_tr_settings_threshold(tr.settings_threshold.into());
-    ui.set_tr_settings_mic_level(tr.settings_mic_level.into());
-    ui.set_tr_settings_btn_test_start(match resolved {
-        i18n::Language::Portuguese => "Testar Microfone (\"Se Ouvir\")".into(),
-        i18n::Language::Spanish => "Probar Micrófono (\"Escucharse\")".into(),
-        i18n::Language::German => "Mikrofon testen (\"Sich hören\")".into(),
-        i18n::Language::French => "Tester le Micro (\"S'entendre\")".into(),
-        i18n::Language::Russian => "Проверить микрофон (\"Слышать себя\")".into(),
-        i18n::Language::Japanese => "マイクをテスト (自分の声を聞く)".into(),
-        _ => "Test Microphone (\"Hear Yourself\")".into(),
-    });
-    ui.set_tr_settings_btn_test_stop(match resolved {
-        i18n::Language::Portuguese => "Parar Teste (Ouvindo...)".into(),
-        i18n::Language::Spanish => "Detener Prueba (Escuchando...)".into(),
-        i18n::Language::German => "Test beenden (Hören...)".into(),
-        i18n::Language::French => "Arrêter le Test (Écoute...)".into(),
-        i18n::Language::Russian => "Остановить тест (Слушаем...)".into(),
-        i18n::Language::Japanese => "テスト停止 (聴取中...)".into(),
-        _ => "Stop Testing (Listening...)".into(),
-    });
-    ui.set_tr_settings_done(tr.settings_done.into());
-    ui.set_tr_logout_title(tr.logout_title.into());
-    ui.set_tr_logout_confirm_prefix(tr.logout_confirm_prefix.into());
-    ui.set_tr_cancel(tr.cancel.into());
-    ui.set_tr_confirm_logout(tr.confirm_logout.into());
-    ui.set_tr_voice_connecting(tr.voice_connecting.into());
-    ui.set_tr_voice_connecting_title(tr.voice_connecting_title.into());
-    ui.set_tr_voice_connecting_desc(tr.voice_connecting_desc.into());
-    ui.set_tr_voice_connected(tr.voice_connected.into());
-    ui.set_tr_qr_title(tr.qr_title.into());
-    ui.set_tr_qr_desc(tr.qr_desc.into());
-    ui.set_tr_qr_confirm(tr.qr_confirm.into());
-    ui.set_tr_settings_tab_voice(tr.settings_tab_voice.into());
-    ui.set_tr_settings_tab_language(tr.settings_tab_language.into());
-    ui.set_tr_settings_tab_keybinds(tr.settings_tab_keybinds.into());
-    ui.set_tr_settings_tab_security(tr.settings_tab_security.into());
-    ui.set_tr_settings_tab_network_proxy(tr.settings_tab_network_proxy.into());
-    ui.set_tr_settings_tab_updates(tr.settings_tab_updates.into());
-    ui.set_tr_keybind_mute_title(tr.keybind_mute_title.into());
-    ui.set_tr_keybind_mute_desc(tr.keybind_mute_desc.into());
-    ui.set_tr_keybind_deafen_title(tr.keybind_deafen_title.into());
-    ui.set_tr_keybind_deafen_desc(tr.keybind_deafen_desc.into());
-    ui.set_tr_keybind_recording_prompt(tr.keybind_recording_prompt.into());
-    ui.set_tr_keybind_btn_record(tr.keybind_btn_record.into());
-    ui.set_tr_keybind_btn_clear(tr.keybind_btn_clear.into());
-    ui.set_tr_keybind_guide_title(tr.keybind_guide_title.into());
-    ui.set_tr_keybind_guide_desc(tr.keybind_guide_desc.into());
+        
+        
+    // Rebuild the Video & Interface and Network & Proxy option lists and
+    // relabel the tray for the selected language, after the table flip above
+    // (merged from localization-consistency).
+    populate_video_interface_settings(ui);
+    populate_network_proxy_settings(ui);
+    crate::utils::tray::set_tray_texts();
 
     let lang_items: Vec<LanguageItem> = i18n::Language::all_available().iter().map(|&l| {
         let (display, native) = l.display_info();
@@ -336,8 +269,12 @@ pub fn apply_i18n_translations(ui: &AppWindow, lang: i18n::Language) {
         }
     }).collect();
     ui.set_languages(std::rc::Rc::new(slint::VecModel::from(lang_items)).into());
-    #[cfg(windows)]
+    // Rebuild the Video & Interface and Network & Proxy option lists for
+    // every language on every platform (not just Windows): switching the UI
+    // language from Settings keeps those lists in the selected language
+    // without a restart.
     populate_video_interface_settings(ui);
+    populate_network_proxy_settings(ui);
 }
 
 pub fn populate_video_interface_settings(ui: &AppWindow) {
@@ -396,120 +333,135 @@ pub fn populate_video_interface_settings(ui: &AppWindow) {
     };
 
     #[cfg(not(target_os = "windows"))]
-    let enc_items = vec![
-        SettingOptionItem {
-            id: "auto".into(),
-            name: crate::utils::i18n_ui::en_pt("Automatic (Recommended)", "Automático (Recomendado)").into(),
-            desc: crate::utils::i18n_ui::en_pt("Prefers GPU hardware acceleration, falling back to the CPU.", "Prioriza aceleração por hardware GPU disponível com fallback para CPU.").into(),
-            is_selected: enc == "auto",
-        },
-        SettingOptionItem {
-            id: "nvenc".into(),
-            name: "NVIDIA NVENC".into(),
-            desc: crate::utils::i18n_ui::en_pt("Hardware-accelerated encoding on NVIDIA GeForce / RTX GPUs.", "Codificação acelerada por hardware via GPU NVIDIA GeForce / RTX.").into(),
-            is_selected: enc == "nvenc",
-        },
-        SettingOptionItem {
-            id: "ffmpeg".into(),
-            name: "FFmpeg Hardware (VA-API / QSV)".into(),
-            desc: crate::utils::i18n_ui::en_pt("GPU-accelerated pipeline through FFmpeg (VA-API, QSV, NVENC).", "Pipeline acelerado por GPU via FFmpeg (VA-API, QSV, NVENC).").into(),
-            is_selected: enc == "ffmpeg",
-        },
-        SettingOptionItem {
-            id: "openh264".into(),
-            name: "Cisco OpenH264 (CPU)".into(),
-            desc: crate::utils::i18n_ui::en_pt("Universal multithreaded software encoding with SIMD optimizations.", "Codificação universal por software multithread com otimizações SIMD.").into(),
-            is_selected: enc == "openh264",
-        },
-    ];
+    let enc_items = {
+        let text = i18n_ui::ui_text();
+        vec![
+            SettingOptionItem {
+                id: "auto".into(),
+                name: text.gpu_auto.into(),
+                desc: text.enc_auto_desc.into(),
+                is_selected: enc == "auto",
+            },
+            SettingOptionItem {
+                id: "nvenc".into(),
+                name: "NVIDIA NVENC".into(),
+                desc: text.enc_nvenc_desc.into(),
+                is_selected: enc == "nvenc",
+            },
+            SettingOptionItem {
+                id: "ffmpeg".into(),
+                name: "FFmpeg Hardware (VA-API / QSV)".into(),
+                desc: text.enc_ffmpeg_desc.into(),
+                is_selected: enc == "ffmpeg",
+            },
+            SettingOptionItem {
+                id: "openh264".into(),
+                name: "Cisco OpenH264 (CPU)".into(),
+                desc: text.enc_openh264_desc.into(),
+                is_selected: enc == "openh264",
+            },
+        ]
+    };
 
     #[cfg(target_os = "windows")]
-    let vcap_items = vec![
-        SettingOptionItem {
-            id: "auto".into(),
-            name: crate::utils::i18n_ui::en_pt("Automatic (Recommended)", "Automático (Recomendado)").into(),
-            desc: crate::utils::i18n_ui::en_pt("Tries PrintWindow for DirectX windows and uses GDI BitBlt for the desktop and as fallback.", "Tenta PrintWindow para janelas DirectX e usa BitBlt GDI para desktop e fallback.").into(),
-            is_selected: vcap == "auto",
-        },
-        SettingOptionItem {
-            id: "printwindow".into(),
-            name: "PrintWindow (DirectX / DWM)".into(),
-            desc: crate::utils::i18n_ui::en_pt("Captures foreground or background windows directly through DWM.", "Captura direta de janelas em primeiro ou segundo plano via DWM.").into(),
-            is_selected: vcap == "printwindow",
-        },
-        SettingOptionItem {
-            id: "bitblt".into(),
-            name: "BitBlt GDI (Desktop Crop)".into(),
-            desc: crate::utils::i18n_ui::en_pt("Classic high-performance capture straight from the desktop framebuffer.", "Captura clássica de alto desempenho diretamente do framebuffer do desktop.").into(),
-            is_selected: vcap == "bitblt",
-        },
-    ];
+    let vcap_items = {
+        let text = i18n_ui::ui_text();
+        vec![
+            SettingOptionItem {
+                id: "auto".into(),
+                name: text.gpu_auto.into(),
+                desc: text.vcap_gdi_auto_desc.into(),
+                is_selected: vcap == "auto",
+            },
+            SettingOptionItem {
+                id: "printwindow".into(),
+                name: "PrintWindow (DirectX / DWM)".into(),
+                desc: text.vcap_printwin_desc.into(),
+                is_selected: vcap == "printwindow",
+            },
+            SettingOptionItem {
+                id: "bitblt".into(),
+                name: "BitBlt GDI (Desktop Crop)".into(),
+                desc: text.vcap_bitblt_desc.into(),
+                is_selected: vcap == "bitblt",
+            },
+        ]
+    };
 
     #[cfg(not(target_os = "windows"))]
-    let vcap_items = vec![
-        SettingOptionItem {
-            id: "auto".into(),
-            name: crate::utils::i18n_ui::en_pt("Automatic (Recommended)", "Automático (Recomendado)").into(),
-            desc: crate::utils::i18n_ui::en_pt("Uses the system's own picker through XDG Desktop Portal and PipeWire.", "Utiliza o seletor nativo do sistema via XDG Desktop Portal e PipeWire.").into(),
-            is_selected: vcap == "auto",
-        },
-        SettingOptionItem {
-            id: "portal".into(),
-            name: "XDG Desktop Portal + PipeWire".into(),
-            desc: crate::utils::i18n_ui::en_pt("Modern low-latency screen capture that works with Wayland and Flatpak.", "Captura de tela moderna de baixa latência compatível com Wayland e Flatpak.").into(),
-            is_selected: vcap == "portal",
-        },
-        SettingOptionItem {
-            id: "x11".into(),
-            name: "X11 Fallback".into(),
-            desc: crate::utils::i18n_ui::en_pt("Legacy direct screen capture on X11 sessions.", "Captura legada direta de tela em sessões gráficas X11.").into(),
-            is_selected: vcap == "x11",
-        },
-    ];
+    let vcap_items = {
+        let text = i18n_ui::ui_text();
+        vec![
+            SettingOptionItem {
+                id: "auto".into(),
+                name: text.gpu_auto.into(),
+                desc: text.vcap_auto_desc.into(),
+                is_selected: vcap == "auto",
+            },
+            SettingOptionItem {
+                id: "portal".into(),
+                name: "XDG Desktop Portal + PipeWire".into(),
+                desc: text.vcap_portal_desc.into(),
+                is_selected: vcap == "portal",
+            },
+            SettingOptionItem {
+                id: "x11".into(),
+                name: "X11 Fallback".into(),
+                desc: text.vcap_x11_desc.into(),
+                is_selected: vcap == "x11",
+            },
+        ]
+    };
 
     #[cfg(target_os = "windows")]
-    let aloop_items = vec![
-        SettingOptionItem {
-            id: "auto".into(),
-            name: crate::utils::i18n_ui::en_pt("Automatic (Recommended)", "Automático (Recomendado)").into(),
-            desc: crate::utils::i18n_ui::en_pt("WASAPI process-isolated capture (keeps Litecord out of the stream audio).", "Captura com isolamento de processo WASAPI (exclui o Litecord do áudio da stream).").into(),
-            is_selected: aloop == "auto",
-        },
-        SettingOptionItem {
-            id: "wasapi_isolated".into(),
-            name: "WASAPI Process-Loopback Isolado".into(),
-            desc: crate::utils::i18n_ui::en_pt("Native capture that keeps friends' voices and Litecord sounds out of your stream.", "Captura nativa que remove vozes dos amigos e sons do Litecord da sua transmissão.").into(),
-            is_selected: aloop == "wasapi_isolated",
-        },
-        SettingOptionItem {
-            id: "cpal".into(),
-            name: "CPAL WASAPI Loopback".into(),
-            desc: crate::utils::i18n_ui::en_pt("Captures the system's default output device directly.", "Captura direta do endpoint de saída padrão do sistema operacional.").into(),
-            is_selected: aloop == "cpal",
-        },
-    ];
+    let aloop_items = {
+        let text = i18n_ui::ui_text();
+        vec![
+            SettingOptionItem {
+                id: "auto".into(),
+                name: text.gpu_auto.into(),
+                desc: text.aloop_wasapi2_desc.into(),
+                is_selected: aloop == "auto",
+            },
+            SettingOptionItem {
+                id: "wasapi_isolated".into(),
+                name: "WASAPI Process-Loopback Isolated".into(),
+                desc: text.aloop_wasapi_desc.into(),
+                is_selected: aloop == "wasapi_isolated",
+            },
+            SettingOptionItem {
+                id: "cpal".into(),
+                name: "CPAL WASAPI Loopback".into(),
+                desc: text.aloop_cpal_win_desc.into(),
+                is_selected: aloop == "cpal",
+            },
+        ]
+    };
 
     #[cfg(not(target_os = "windows"))]
-    let aloop_items = vec![
-        SettingOptionItem {
-            id: "auto".into(),
-            name: crate::utils::i18n_ui::en_pt("Automatic (Recommended)", "Automático (Recomendado)").into(),
-            desc: crate::utils::i18n_ui::en_pt("Captures the default PulseAudio/PipeWire sink monitor through GStreamer pulsesrc.", "Captura monitor do sink padrão PulseAudio/PipeWire via GStreamer pulsesrc.").into(),
-            is_selected: aloop == "auto",
-        },
-        SettingOptionItem {
-            id: "pulsesrc".into(),
-            name: "GStreamer pulsesrc (Monitor)".into(),
-            desc: crate::utils::i18n_ui::en_pt("Dedicated GStreamer pipeline attached to the PipeWire sink monitor.", "Pipeline GStreamer dedicado conectado ao sink monitor do PipeWire.").into(),
-            is_selected: aloop == "pulsesrc",
-        },
-        SettingOptionItem {
-            id: "cpal".into(),
-            name: "CPAL Audio Loopback".into(),
-            desc: crate::utils::i18n_ui::en_pt("Standard capture through the CPAL audio interface.", "Captura padrão via interface de áudio CPAL.").into(),
-            is_selected: aloop == "cpal",
-        },
-    ];
+    let aloop_items = {
+        let text = i18n_ui::ui_text();
+        vec![
+            SettingOptionItem {
+                id: "auto".into(),
+                name: text.gpu_auto.into(),
+                desc: text.aloop_auto_desc.into(),
+                is_selected: aloop == "auto",
+            },
+            SettingOptionItem {
+                id: "pulsesrc".into(),
+                name: "GStreamer pulsesrc (Monitor)".into(),
+                desc: text.aloop_pulsesrc_desc.into(),
+                is_selected: aloop == "pulsesrc",
+            },
+            SettingOptionItem {
+                id: "cpal".into(),
+                name: "CPAL Audio Loopback".into(),
+                desc: text.aloop_cpal_desc.into(),
+                is_selected: aloop == "cpal",
+            },
+        ]
+    };
 
     ui.set_video_encoder_options(std::rc::Rc::new(slint::VecModel::from(enc_items)).into());
     ui.set_video_capture_options(std::rc::Rc::new(slint::VecModel::from(vcap_items)).into());
@@ -631,29 +583,30 @@ pub fn populate_network_proxy_settings(ui: &AppWindow) {
     }
     ui.set_proxy_route_media_enabled(settings.route_media);
 
+    let text = i18n_ui::ui_text();
     let mode_items = vec![
         SettingOptionItem {
             id: "off".into(),
-            name: crate::utils::i18n_ui::en_pt("Disabled (Direct Connection)", "Desativado (Conexão Direta)").into(),
-            desc: crate::utils::i18n_ui::en_pt("Connects straight to Discord's servers (default).", "Conexão direta aos servidores do Discord (Padrão).").into(),
+            name: text.proxy_off_name.into(),
+            desc: text.proxy_off_desc.into(),
             is_selected: settings.proxy_mode == "off",
         },
         SettingOptionItem {
             id: "http".into(),
             name: "Proxy HTTP / HTTPS".into(),
-            desc: crate::utils::i18n_ui::en_pt("HTTP CONNECT tunnel for restricted networks and proxies.", "Túnel HTTP CONNECT para redes restritas e proxies.").into(),
+            desc: text.proxy_http_desc.into(),
             is_selected: settings.proxy_mode == "http" || settings.proxy_mode == "https",
         },
         SettingOptionItem {
             id: "socks5".into(),
             name: "Proxy SOCKS5".into(),
-            desc: crate::utils::i18n_ui::en_pt("SOCKS5 tunnel that works with Tor, Shadowsocks and SSH.", "Túnel SOCKS5 compatível com Tor, Shadowsocks e SSH.").into(),
+            desc: text.proxy_socks_desc.into(),
             is_selected: settings.proxy_mode == "socks5",
         },
         SettingOptionItem {
             id: "system".into(),
-            name: crate::utils::i18n_ui::en_pt("System Proxy", "Proxy do Sistema").into(),
-            desc: crate::utils::i18n_ui::en_pt("Uses the system-wide proxy automatically.", "Detecta automaticamente o proxy global do sistema.").into(),
+            name: text.proxy_system_name.into(),
+            desc: text.proxy_system_desc.into(),
             is_selected: settings.proxy_mode == "system",
         },
     ];
@@ -712,22 +665,22 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
         vec![
             CommandSuggestionItem {
                 name: "/play".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Play a song or add it to the queue", "Tocar música ou adicionar à fila").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_play_song_or_add_queue.to_string(),
                 usage: "/play <query>".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "query".to_string(),
-                param_desc: crate::utils::i18n_ui::en_pt("Song name or YouTube/Spotify link", "Nome da música ou link do YouTube/Spotify").to_string(),
+                param_desc: crate::utils::i18n_ui::ui_text().music_song_name_or_youtube_spotify.to_string(),
                 is_required: true,
             },
             CommandSuggestionItem {
                 name: "/skip".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Skip to the next song", "Pular para a próxima música").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_skip_next_song.to_string(),
                 usage: "/skip".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -736,10 +689,10 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
             },
             CommandSuggestionItem {
                 name: "/stop".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Stop playback and clear the queue", "Parar reprodução e limpar a fila").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_stop_playback_clear_queue.to_string(),
                 usage: "/stop".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -748,10 +701,10 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
             },
             CommandSuggestionItem {
                 name: "/pause".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Pause playback", "Pausar a reprodução atual").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_pause_playback.to_string(),
                 usage: "/pause".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -760,10 +713,10 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
             },
             CommandSuggestionItem {
                 name: "/resume".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Resume playback", "Retomar a reprodução pausada").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_resume_playback.to_string(),
                 usage: "/resume".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -772,10 +725,10 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
             },
             CommandSuggestionItem {
                 name: "/queue".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Show the current queue", "Ver a fila de músicas atual").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_show_current_queue.to_string(),
                 usage: "/queue".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -784,10 +737,10 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
             },
             CommandSuggestionItem {
                 name: "/nowplaying".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Show the song playing now", "Exibir a música tocando agora").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_show_song_playing_now.to_string(),
                 usage: "/nowplaying".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -796,10 +749,10 @@ fn build_master_commands() -> Vec<CommandSuggestionItem> {
             },
             CommandSuggestionItem {
                 name: "/247".to_string(),
-                desc: crate::utils::i18n_ui::en_pt("Keep the bot in the voice channel 24/7", "Manter o bot 24/7 conectado no canal de voz").to_string(),
+                desc: crate::utils::i18n_ui::ui_text().music_keep_bot_voice_channel_24.to_string(),
                 usage: "/247".to_string(),
                 app_id: "".to_string(),
-                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
+                app_name: crate::utils::i18n_ui::ui_text().music_music.to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),

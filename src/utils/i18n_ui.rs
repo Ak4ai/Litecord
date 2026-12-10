@@ -1,4 +1,4 @@
-//! UI strings that are not part of the older `i18n::Translations` table.
+//! All UI strings (single translation pipeline).
 //!
 //! One row per string: English, Portuguese, Spanish, German, French, Russian, Japanese.
 //! The values are pushed into the Slint `Tr` global when the language changes.
@@ -102,8 +102,8 @@ ui_strings! {
     (open, set_open, "Open", "Abrir", "Abrir", "Öffnen", "Ouvrir", "Открыть", "開く"),
     (direct_camera, set_direct_camera, "Direct Camera Stream", "Transmissão Direta de Câmera", "Transmisión directa de cámara", "Direkte Kameraübertragung", "Diffusion directe de la caméra", "Прямая трансляция с камеры", "カメラを直接配信"),
     (direct_camera_desc, set_direct_camera_desc, "Webcam video only (no system audio capture)", "Apenas vídeo da webcam (sem captura de áudio do sistema)", "Solo vídeo de la webcam (sin captura de audio del sistema)", "Nur Webcam-Video (ohne Systemaudio-Aufnahme)", "Vidéo de la webcam uniquement (sans capture de l'audio système)", "Только видео с веб-камеры (без захвата системного звука)", "ウェブカメラの映像のみ (システム音声はキャプチャしません)"),
+    // dedupe: legacy Translations PT said "Voltar"; keeping the existing table row.
     (cancel, set_cancel, "Cancel", "Cancelar", "Cancelar", "Abbrechen", "Annuler", "Отмена", "キャンセル"),
-    (start_stream, set_start_stream, "Stream", "Transmitir", "Transmitir", "Übertragen", "Diffuser", "Транслировать", "配信"),
     (incoming_call, set_incoming_call, "Incoming voice call", "Chamada de voz recebida", "Llamada de voz entrante", "Eingehender Sprachanruf", "Appel vocal entrant", "Входящий голосовой звонок", "音声通話の着信"),
     (answer, set_answer, "Answer", "Atender", "Contestar", "Annehmen", "Répondre", "Ответить", "応答"),
     (decline, set_decline, "Decline", "Recusar", "Rechazar", "Ablehnen", "Refuser", "Отклонить", "拒否"),
@@ -283,7 +283,7 @@ ui_strings! {
     (time_ago, set_time_ago, "{} ago", "há {}", "hace {}", "vor {}", "il y a {}", "{} назад", "{}前"),
     (time_soon, set_time_soon, "in a moment", "em instantes", "en un momento", "gleich", "dans un instant", "сейчас", "まもなく"),
     (time_just_now, set_time_just_now, "just now", "há instantes", "hace un momento", "gerade eben", "à l'instant", "только что", "たった今"),
-    // Settings window (redesign).
+// Settings window (redesign).
     (settings_group_calls, set_settings_group_calls, "CALLS", "CHAMADAS", "LLAMADAS", "ANRUFE", "APPELS", "ЗВОНКИ", "通話"),
     (settings_group_app, set_settings_group_app, "APP", "APLICATIVO", "APLICACIÓN", "APP", "APPLICATION", "ПРИЛОЖЕНИЕ", "アプリ"),
     (settings_tab_appearance, set_settings_tab_appearance, "Appearance and language", "Aparência e idioma", "Apariencia e idioma", "Darstellung und Sprache", "Apparence et langue", "Внешний вид и язык", "外観と言語"),
@@ -299,6 +299,98 @@ ui_strings! {
     (event_view, set_event_view, "View event", "Ver evento", "Ver evento", "Event ansehen", "Voir l’événement", "Открыть событие", "イベントを見る"),
     (event_live, set_event_live, "Happening now", "Acontecendo agora", "En curso", "Läuft gerade", "En cours", "Идёт сейчас", "開催中"),
     (event_interested, set_event_interested, "{} interested", "{} interessados", "{} interesados", "{} interessiert", "{} intéressés", "{} заинтересованы", "{}人が興味あり"),
+    (login_title, set_login_title, "Sign in to Litecord", "Entrar no Litecord", "Iniciar sesión en Litecord", "Bei Litecord anmelden", "Connexion à Litecord", "Вход в Litecord", "Litecord にログイン"),
+    (login_desc, set_login_desc, "Enter your Discord User Token for direct connection to Gateway v9.\n(Estimated RAM usage ~15MB)", "Insira seu Discord User Token para conexão direta à Gateway v9.\n(Consumo de RAM estimado em ~15MB)", "Introduce tu Discord User Token para conexión directa a Gateway v9.\n(Consumo de RAM estimado en ~15MB)", "Gib deinen Discord User Token für direkte Gateway v9 Verbindung ein.\n(Geschätzter RAM-Verbrauch ~15MB)", "Entrez votre Discord User Token pour connexion directe à Gateway v9.\n(RAM estimée ~15Mo)", "Введите Discord User Token для подключения к Gateway v9.\n(Потребление ОЗУ ~15МБ)", "Gateway v9 に接続するために Discord ユーザートークンを入力してください。\n(推定RAM使用量: 約15MB)"),
+    (login_placeholder, set_login_placeholder, "Paste your Discord User Token here...", "Cole seu Discord User Token aqui...", "Pega tu Discord User Token aquí...", "Discord User Token hier einfügen...", "Collez votre token Discord ici...", "Вставьте токен Discord сюда...", "Discord トークンをここに貼り付け..."),
+    (login_btn_connect, set_login_btn_connect, "Connect to Gateway", "Conectar à Gateway", "Conectar a la Gateway", "Mit Gateway verbinden", "Se connecter à la Gateway", "Подключиться к Gateway", "Gateway に接続"),
+    (login_btn_detect, set_login_btn_detect, "Detect Discord Token", "Detectar Token do Discord", "Detectar Token de Discord", "Discord Token erkennen", "Détecter le Token Discord", "Найти токен Discord", "Discord トークンを自動検出"),
+    (server_channels, set_server_channels, "SERVER CHANNELS", "CANAIS DO SERVIDOR", "CANALES DEL SERVIDOR", "SERVERKANÄLE", "SALONS DU SERVEUR", "КАНАЛЫ СЕРВЕРА", "サーバーチャンネル"),
+    (leave, set_leave, "Leave", "Sair", "Salir", "Verlassen", "Quitter", "Выйти", "退出"),
+    (view_text_chat, set_view_text_chat, "View Text Chat", "Ver Chat de Texto", "Ver Chat de Texto", "Textchat anzeigen", "Voir le Salon Textuel", "Текстовый чат", "テキストチャットを表示"),
+    (leave_call, set_leave_call, "Disconnect Call", "Sair da Call", "Desconectar Llamada", "Anruf beenden", "Déconnecter l'Appel", "Покинуть звонок", "通話を終了"),
+    (voice_participants_title, set_voice_participants_title, "VOICE ROOM PARTICIPANTS", "PARTICIPANTES NA SALA DE ÁUDIO", "PARTICIPANTES EN LA SALA DE VOZ", "TEILNEHMER IM SPRACHRAUM", "PARTICIPANTS DANS LE SALON VOCAL", "УЧАСТНИКИ В ГОЛОСОВОМ КАНАЛЕ", "ボイスルームの参加者"),
+    (badge_you, set_badge_you, "YOU", "VOCÊ", "TÚ", "DU", "VOUS", "ВЫ", "あなた"),
+    (view_voice_room, set_view_voice_room, "View Voice Room", "Ver Sala de Voz", "Ver Sala de Voz", "Sprachraum anzeigen", "Voir le Salon Vocal", "Голосовой канал", "ボイスルームを表示"),
+    (replying_to, set_replying_to, "Replying to @", "Respondendo a @", "Respondiendo a @", "Antwort auf @", "En réponse à @", "В ответ @", "返信先: @"),
+    (chat_placeholder_prefix, set_chat_placeholder_prefix, "Message ", "Conversar em ", "Enviar mensaje a ", "Nachricht an ", "Envoyer un message dans ", "Написать в ", "メッセージを送信: "),
+    (send, set_send, "Send", "Enviar", "Enviar", "Senden", "Envoyer", "Отправить", "送信"),
+    (settings_language_label, set_settings_language_label, "LANGUAGE / IDIOMA", "IDIOMA / LANGUAGE", "IDIOMA / LANGUAGE", "SPRACHE / LANGUAGE", "LANGUE / LANGUAGE", "ЯЗЫК / LANGUAGE", "言語 / LANGUAGE"),
+    (logout_title, set_logout_title, "Sign Out", "Sair da Conta", "Cerrar Sesión", "Abmelden", "Se Déconnecter", "Выйти из аккаунта", "ログアウト"),
+    (logout_confirm_prefix, set_logout_confirm_prefix, "Do you want to log out from ", "Deseja desconectar de ", "¿Deseas desconectarte de ", "Möchtest du dich abmelden von ", "Voulez-vous vous déconnecter de ", "Вы действительно хотите выйти из ", "本当にログアウトしますか: "),
+    (confirm_logout, set_confirm_logout, "Sign Out", "Sair", "Cerrar Sesión", "Abmelden", "Déconnexion", "Выйти", "ログアウト"),
+    (voice_connecting, set_voice_connecting, "Connecting...", "Conectando...", "Conectando...", "Verbinden...", "Connexion...", "Подключение...", "接続中..."),
+    (voice_connecting_title, set_voice_connecting_title, "Connecting to Voice Channel...", "Conectando à Sala de Voz...", "Conectando a la Sala de Voz...", "Verbindung zum Sprachkanal...", "Connexion au Salon Vocal...", "Подключение к голосовому каналу...", "ボイスチャンネルに接続中..."),
+    (voice_connecting_desc, set_voice_connecting_desc, "Authenticating with Voice Gateway v9 and negotiating DAVE E2EE encryption...", "Autenticando na Voice Gateway v9 e negociando criptografia ponta-a-ponta (DAVE)...", "Autenticando en Voice Gateway v9 y negociando cifrado E2EE (DAVE)...", "Authentifizierung mit Voice Gateway v9 und Aushandlung der DAVE E2EE-Verschlüsselung...", "Authentification auprès de la Voice Gateway v9 et négociation du chiffrement DAVE E2EE...", "Аутентификация в Voice Gateway v9 и согласование E2EE шифрования (Дэйв)...", "Voice Gateway v9 に認証し、DAVE E2EE 暗号化を確立しています..."),
+    (voice_connected, set_voice_connected, "Voice Connected", "Voz Conectada", "Voz Conectada", "Sprache verbunden", "Vocal Connecté", "Голос подключен", "音声接続完了"),
+    (qr_title, set_qr_title, "Log in with QR Code", "Entrar com QR Code", "Iniciar sesión con código QR", "Mit QR-Code anmelden", "Se connecter avec un code QR", "Вход с помощью QR-кода", "QR コードでログイン"),
+    (qr_desc, set_qr_desc, "Scan this with the Discord mobile app to log in instantly.", "Escaneie pelo aplicativo móvel do Discord para entrar instantaneamente.", "Escanéalo con la app móvil de Discord para entrar al instante.", "Mit der mobilen Discord-App scannen, um dich sofort anzumelden.", "Scannez avec l'application mobile Discord pour vous connecter instantanément.", "Сканируйте в мобильном приложении Discord для мгновенного входа.", "Discord モバイルアプリでスキャンしてすぐにログインできます。"),
+    (qr_confirm, set_qr_confirm, "Approve login on your phone!", "Confirme o login no seu celular!", "¡Confirma el acceso en tu móvil!", "Bestätige die Anmeldung auf deinem Handy!", "Confirmez la connexion sur votre téléphone !", "Подтвердите вход на телефоне!", "スマホでログインを承認してください！"),
+    (settings_title, set_settings_title, "Voice & Audio Settings", "Configurações de Voz e Áudio", "Ajustes de Voz y Audio", "Sprach- und Audioeinstellungen", "Paramètres Vocaux et Audio", "Настройки звука и голоса", "音声とオーディオ設定"),
+    (settings_tab_voice, set_settings_tab_voice, "Voice & Audio", "Voz & Áudio", "Voz y Audio", "Sprach & Audio", "Vocal & Audio", "Голос и Звук", "音声 & オーディオ"),
+    (settings_tab_language, set_settings_tab_language, "Language", "Idioma", "Idioma", "Sprache", "Langue", "Язык", "言語"),
+    (settings_tab_keybinds, set_settings_tab_keybinds, "Keybinds", "Atalhos", "Atajos", "Tastenbelegung", "Raccourcis", "Горячие клавиши", "キー割り当て"),
+    (settings_tab_security, set_settings_tab_security, "Security & E2EE", "Segurança & E2EE", "Seguridad y E2EE", "Sicherheit & E2EE", "Sécurité & E2EE", "Безопасность и E2EE", "セキュリティ & E2EE"),
+    (settings_tab_updates, set_settings_tab_updates, "Updates & About", "Atualizações & Sobre", "Actualizaciones y Sobre", "Updates & Über", "Mises à jour & À propos", "Обновления и О программе", "アップデート & 詳細"),
+    (settings_tab_network_proxy, set_settings_tab_network_proxy, "Network & Proxy", "Rede & Proxy", "Red y Proxy", "Netzwerk & Proxy", "Réseau & Proxy", "Сеть и Прокси", "ネットワーク＆プロキシ"),
+    (settings_input_device, set_settings_input_device, "INPUT DEVICE (MICROPHONE)", "DISPOSITIVO DE ENTRADA (MICROFONE)", "DISPOSITIVO DE ENTRADA (MICRÓFONO)", "EINGABEGERÄT (MIKROFON)", "PÉRIPHÉRIQUE D'ENTRÉE (MICROPHONE)", "УСТРОЙСТВО ВВОДА (МИКРОФОН)", "入力デバイス (マイク)"),
+    (settings_output_device, set_settings_output_device, "OUTPUT DEVICE (SPEAKERS / HEADPHONES)", "DISPOSITIVO DE SAÍDA (ALTO-FALANTES / FONE DE OUVIDO)", "DISPOSITIVO DE SALIDA (ALTAVOCES / AURICULARES)", "AUSGABEGERÄT (LAUTSPRECHER / KOPFHÖRER)", "PÉRIPHÉRIQUE DE SORTIE (CASQUE / ENCEINTES)", "УСТРОЙСТВО ВЫВОДА (ДИНАМИКИ / НАУШНИКИ)", "出力デバイス (スピーカー / ヘッドホン)"),
+    (settings_threshold, set_settings_threshold, "VOICE DETECTION SENSITIVITY (THRESHOLD)", "SENSIBILIDADE DE DETECÇÃO DE VOZ (THRESHOLD)", "SENSIBILIDAD DE DETECCIÓN DE VOZ (THRESHOLD)", "SPRACHAKTIVIERUNG-EMPFINDLICHKEIT (THRESHOLD)", "SENSIBILITÉ DE DÉTECTION VOCALE (THRESHOLD)", "ЧУВСТВИТЕЛЬНОСТЬ ГОЛОСА (THRESHOLD)", "音声検出感度 (THRESHOLD)"),
+    (settings_mic_level, set_settings_mic_level, "REAL-TIME MICROPHONE LEVEL", "NÍVEL DO MICROFONE EM TEMPO REAL", "NIVEL DE MICRÓFONO EN TIEMPO REAL", "ECHTZEIT-MIKROFONPEGEL", "NIVEAU DU MICROPHONE EN TEMPS RÉEL", "УРОВЕНЬ МИКРОФОНА В РЕАЛЬНОМ ВРЕМЕНИ", "リアルタイムマイク音量"),
+    // Proxy test/alert strings (Network & Proxy tab + login alert). Machine
+    // translations (es/de/fr/ru/ja) are placeholders pending native review.
+    // System tray menu + tooltip. PT values keep the current wording; the
+    // es/de/fr/ru/ja cells are machine translations pending native review.
+    (tray_show, set_tray_show, "Open Litecord", "Exibir Litecord", "Abrir Litecord", "Litecord öffnen", "Ouvrir Litecord", "Открыть Litecord", "Litecord を開く"), // machine TODO
+    (tray_quit, set_tray_quit, "Quit", "Sair", "Salir", "Beenden", "Quitter", "Выход", "終了"), // machine TODO
+    (tray_tooltip, set_tray_tooltip, "Litecord — Ultra-Lightweight Discord Client", "Litecord - Discord Client Ultra-Leve", "Litecord: cliente de Discord ultraligero", "Litecord – ultraleichter Discord-Client", "Litecord — client Discord ultra-léger", "Litecord — сверхлёгкий клиент Discord", "Litecord — 超軽量 Discord クライアント"), // machine TODO
+    // Option lists for the Video & Interface tab (built in Rust in
+    // src/ui/helpers.rs set Video settings modal). BR values keep the current
+    // wording; es/de/fr/ru/ja are machine translations pending review.
+    (enc_auto_desc, set_enc_auto_desc, "Prefers available hardware GPU acceleration, falling back to CPU.", "Prioriza aceleração por hardware GPU disponível com fallback para CPU.", "Prioriza la aceleración de GPU disponible, con reserva a CPU.", "Bevorzugt verfügbare GPU-Beschleunigung, mit CPU-Fallback.", "Privilégie l'accélération GPU disponible, avec repli sur le CPU.", "Предпочитает доступное аппаратное ускорение GPU, при сбое — CPU.", "利用可能なGPUアクセラレーションを優先し、CPUへフォールバックします。"),
+    (enc_nvenc_desc, set_enc_nvenc_desc, "Hardware accelerated encoding via NVIDIA GeForce / RTX GPUs.", "Codificação acelerada por hardware via GPU NVIDIA GeForce / RTX.", "Codificación acelerada por hardware en GPU NVIDIA GeForce/RTX.", "Hardware-beschleunigte Kodierung über NVIDIA GeForce/RTX-GPUs.", "Encodage accéléré par matériel sur GPU NVIDIA GeForce / RTX.", "Аппаратное кодирование на GPU NVIDIA GeForce / RTX.", "NVIDIA GeForce / RTX GPUによるハードウェアエンコード。"),
+    (enc_ffmpeg_desc, set_enc_ffmpeg_desc, "GPU-accelerated pipeline via FFmpeg (VA-API, QSV, NVENC).", "Pipeline acelerado por GPU via FFmpeg (VA-API, QSV, NVENC).", "Pipeline acelerado por GPU vía FFmpeg (VA-API, QSV, NVENC).", "GPU-beschleunigte Pipeline über FFmpeg (VA-API, QSV, NVENC).", "Pipeline accéléré par GPU via FFmpeg (VA-API, QSV, NVENC).", "GPU-ускоренный конвейер через FFmpeg (VA-API, QSV, NVENC).", "FFmpeg (VA-API、QSV、NVENC) によるGPUアクセラレーションパイプライン。"),
+    (enc_openh264_desc, set_enc_openh264_desc, "Universal multithreaded software encoding with SIMD optimizations.", "Codificação universal por software multithread com otimizações SIMD.", "Codificación por software universal multihilo con optimizaciones SIMD.", "Universelle multithreaded Software-Kodierung mit SIMD-Optimierung.", "Encodage logiciel universel multithread avec optimisations SIMD.", "Универсальное многопоточное программное кодирование с оптимизацией SIMD.", "マルチスレッドのソフトウェアエンコード（SIMD最適化）。"),
+    (vcap_auto_desc, set_vcap_auto_desc, "Uses the system's native selector via XDG Desktop Portal and PipeWire.", "Utiliza o seletor nativo do sistema via XDG Desktop Portal e PipeWire.", "Usa el selector nativo del sistema vía XDG Desktop Portal y PipeWire.", "Nutzt den nativen Systemselektor über XDG Desktop Portal und PipeWire.", "Utilise le sélecteur natif du système via XDG Desktop Portal et PipeWire.", "Использует нативный селектор системы через XDG Desktop Portal и PipeWire.", "XDG Desktop PortalとPipeWireによるネイティブセレクターを使用。"),
+    (vcap_portal_desc, set_vcap_portal_desc, "Modern low-latency screen capture compatible with Wayland and Flatpak.", "Captura de tela moderna de baixa latência compatível com Wayland e Flatpak.", "Captura de pantalla moderna de baja latencia compatible con Wayland y Flatpak.", "Moderne Latenz-arme Bildschirmaufnahme, kompatibel mit Wayland und Flatpak.", "Capture d'écran moderne à faible latence compatible Wayland et Flatpak.", "Современный захват экрана с низкой задержкой, совместим с Wayland и Flatpak.", "Wayland・Flatpak対応の低遅延スクリーンキャプチャ。"),
+    (vcap_x11_desc, set_vcap_x11_desc, "Legacy direct screen capture on X11 sessions.", "Captura legada direta de tela em sessões gráficas X11.", "Captura de pantalla directa heredada en sesiones gráficas X11.", "Legacy direkte Bildschirmaufnahme in X11-Sitzungen.", "Capture d'écran directe héritée dans les sessions X11.", "Устаревший прямой захват экрана в X11-сессиях.", "X11セッション向けのレガシー直接キャプチャ。"),
+    (vcap_printwin_desc, set_vcap_printwin_desc, "Direct window capture (foreground or background) via DWM.", "Captura direta de janelas em primeiro ou segundo plano via DWM.", "Captura directa de ventanas en primer o segundo plano vía DWM.", "Direkte Fensteraufnahme (Vorder-/Hintergrund) über DWM.", "Capture directe des fenêtres (avant ou arrière-plan) via DWM.", "Прямой захват окон (передний/задний план) через DWM.", "DWMによるウィンドウの直接キャプチャ（前面/背面）。"),
+    (vcap_bitblt_desc, set_vcap_bitblt_desc, "Classic high-performance capture straight from the desktop framebuffer.", "Captura clássica de alto desempenho diretamente do framebuffer do desktop.", "Captura clásica de alto rendimiento directamente del framebuffer del escritorio.", "Klassische leistungsstarke Aufnahme direkt aus dem Desktop-Framebuffer.", "Capture classique performante depuis le framebuffer du bureau.", "Классический высокопроизводительный захват из фреймбуфера рабочего стола.", "デスクトップのフレームバッファから直接行う従来型高性能キャプチャ。"),
+    (aloop_auto_desc, set_aloop_auto_desc, "Captures the default PulseAudio/PipeWire sink monitor via GStreamer pulsesrc.", "Captura monitor do sink padrão PulseAudio/PipeWire via GStreamer pulsesrc.", "Captura el monitor del sink PulseAudio/PipeWire vía GStreamer pulsesrc.", "Erfasst den PulseAudio/PipeWire-Sink-Monitor über GStreamer pulsesrc.", "Capture le moniteur du sink PulseAudio/PipeWire via GStreamer pulsesrc.", "Захватывает монитор PulseAudio/PipeWire через GStreamer pulsesrc.", "GStreamer pulsesrcによるPulseAudio/PipeWireシンクモニターのキャプチャ。"),
+    (aloop_pulsesrc_desc, set_aloop_pulsesrc_desc, "Dedicated GStreamer pipeline connected to the PipeWire monitor sink.", "Pipeline GStreamer dedicado conectado ao sink monitor do PipeWire.", "Pipeline GStreamer dedicado conectado al sink monitor de PipeWire.", "Dedizierte GStreamer-Pipeline, verbunden mit dem PipeWire-Monitor-Sink.", "Pipeline GStreamer dédiée connectée au sink monitor de PipeWire.", "Отдельный конвейер GStreamer, подключённый к монитору PipeWire.", "PipeWireモニターシンクに接続する専用GStreamerパイプライン。"),
+    (aloop_cpal_desc, set_aloop_cpal_desc, "Standard capture via the CPAL audio interface.", "Captura padrão via interface de áudio CPAL.", "Captura estándar vía la interfaz de audio CPAL.", "Standard-Aufnahme über die CPAL-Audioschnittstelle.", "Capture standard via l'interface audio CPAL.", "Стандартный захват через аудиоинтерфейс CPAL.", "CPALオーディオインターフェース経由の標準キャプチャ。"),
+    (aloop_wasapi_desc, set_aloop_wasapi_desc, "Native capture that removes friends' voices and Litecord sounds from your stream.", "Captura nativa que remove vozes dos amigos e sons do Litecord da sua transmissão.", "Captura nativa que elimina las voces de amigos y sonidos de Litecord de tu direct en local.", "Nativaufnahme, das Stimmen von Freunden und Litecord-Sounds aus dem Stream entfernt.", "Capture native qui supprime les voix des amis et les sons de Litecord du direct.", "Нативный захват убирает голоса друзей и звуки Litecord из вашей трансляции.", "ネイティブキャプチャは、通話相手の声とLitecordのサウンドを配信に混ぜません。"),
+    (aloop_wasapi2_desc, set_aloop_wasapi2_desc, "Process-isolated WASAPI capture (excludes Litecord audio from the stream).", "Captura com isolamento de processo WASAPI (exclui o Litecord do áudio da stream).", "Captura WASAPI con aislamiento de proceso (excluye el audio de Litecord del local en directo).", "Prozessisolierter WASAPI-Capture (Litecord-Audio bleibt draußen).", "Capture WASAPI isolée par processus (exclut l'audio de Litecord du direct).", "WASAPI с изоляцией процесса (Litecord не попадает в трансляцию).", "プロセス分離WASAPIキャプチャ（Litecordの音声は配信に含まれません）。"),
+    // Proxy connection-mode option rows (Network & Proxy tab). Machine
+    // translations pending native review.
+    (proxy_off_name, set_proxy_off_name, "Disabled (direct connection)", "Desativado (Conexão Direta)", "Desactivado (conexión directa)", "Aus (direkte Verbindung)", "Désactivé (connexion directe)", "Отключено (прямое подключение)", "無効（直接接続）"), // machine TODO
+    (proxy_off_desc, set_proxy_off_desc, "Direct connection to Discord's servers (default).", "Conexão direta aos servidores do Discord (Padrão).", "Conexión directa a los servidores de Discord (predeterminado).", "Direkte Verbindung zu den Discord-Servern (Standard).", "Connexion directe aux serveurs de Discord (par défaut).", "Прямое подключение к серверам Discord (по умолчанию).", "Discordサーバーへの直接接続（デフォルト）。"), // machine TODO
+    (proxy_http_desc, set_proxy_http_desc, "HTTP CONNECT tunnel for restricted networks and proxies.", "Túnel HTTP CONNECT para redes restritas e proxies.", "Túnel HTTP CONNECT para redes restringidas y servidores proxy.", "HTTP-CONNECT-Tunnel für eingeschränkte Netze und Proxies.", "Tunnel HTTP CONNECT pour les réseaux restreints et les proxys.", "Туннель HTTP CONNECT для ограниченных сетей и прокси.", "制限ネットワークとプロキシ向けのHTTP CONNECTトンネル。"), // machine TODO
+    (proxy_socks_desc, set_proxy_socks_desc, "SOCKS5 tunnel compatible with Tor, Shadowsocks and SSH.", "Túnel SOCKS5 compatível com Tor, Shadowsocks e SSH.", "Túnel SOCKS5 compatible con Tor, Shadowsocks y SSH.", "SOCKS5-Tunnel, kompatibel mit Tor, Shadowsocks und SSH.", "Tunnel SOCKS5 compatible Tor, Shadowsocks et SSH.", "Туннель SOCKS5 совместим с Tor, Shadowsocks и SSH.", "Tor・Shadowsocks・SSH対応のSOCKS5トンネル。"), // machine TODO
+    (proxy_system_name, set_proxy_system_name, "System proxy", "Proxy do Sistema", "Proxy del sistema", "Systemproxy", "Proxy système", "Системный прокси", "システムプロキシ"), // machine TODO
+    (proxy_system_desc, set_proxy_system_desc, "Detects the system's global proxy automatically.", "Detecta automaticamente o proxy global do sistema.", "Detecta automáticamente el proxy global del sistema.", "Erkennt den globalen Systemproxy automatisch.", "Détecte automatiquement le proxy global du système.", "Автоматически определяет системный прокси.", "システムのグローバルプロキシを自動検出します。"), // machine TODO
+    // Windows-only capture/loopback wording (distinct from the unix arms) and
+    // device-picker placeholders for empty enumerations.
+    (vcap_gdi_auto_desc, set_vcap_gdi_auto_desc, "Tries PrintWindow for DirectX windows, using BitBlt GDI for the desktop and as fallback.", "Tenta PrintWindow para janelas DirectX e usa BitBlt GDI para desktop e fallback.", "Intenta PrintWindow para ventanas DirectX y usa BitBlt GDI para escritorio y reserva.", "Versucht PrintWindow für DirectX-Fenster und nutzt BitBlt GDI für den Desktop und als Fallback.", "Essaie PrintWindow pour les fenêtres DirectX et utilise BitBlt GDI pour le bureau en repli.", "Пробует PrintWindow для окон DirectX и использует BitBlt GDI для рабочего стола, как резерв.", "DirectXウィンドウにPrintWindowを試し、デスクトップにはBitBlt GDIをフォールバックとして使用します。"),
+    (aloop_cpal_win_desc, set_aloop_cpal_win_desc, "Direct capture from the operating system's default output endpoint.", "Captura direta do endpoint de saída padrão do sistema operacional.", "Captura directa del endpoint de salida predeterminado del sistema operativo.", "Direkte Aufnahme vom Standard-Ausgabe-Endpoint des Betriebssystems.", "Capture directe de l'endpoint de sortie par défaut du système.", "Прямой захват с выходного endpoint системы по умолчанию.", "OSのデフォルト出力endpointからの直接キャプチャ。"),
+    (device_default_input, set_device_default_input, "System Default Microphone", "Microfone Padrão do Sistema", "Micrófono predeterminado del sistema", "Standardmikrofon des Systems", "Microphone par défaut du système", "Микрофон системы по умолчанию", "システム既定のマイク"), // keep in lockstep with i18n_extra (is_default_device recognizes these exact variants)
+    (device_default_output, set_device_default_output, "System Default Speakers", "Alto-falantes Padrão do Sistema", "Altavoces predeterminados del sistema", "Standardlautsprecher des Systems", "Haut-parleurs par défaut du système", "Динамики системы по умолчанию", "システム既定のスピーカー"), // keep in lockstep with i18n_extra (is_default_device recognizes these exact variants)
+    (proxy_test_success, set_proxy_test_success, "Proxy test successful! Latency: {}ms (Status: {})", "Conexão bem-sucedida! Latência: {}ms (Status: {})", "¡Conexión correcta! Latencia: {}ms (Estado: {})", "Verbindung erfolgreich! Latenz: {}ms (Status: {})", "Connexion réussie ! Latence : {}ms (Statut : {})", "Соединение успешно! Задержка: {} мс (Статус: {})", "接続成功！レイテンシ: {}ms (ステータス: {})"), // machine TODO
+    (proxy_test_http_status, set_proxy_test_http_status, "Proxy responded in {}ms, but with HTTP status {}", "Proxy respondeu em {}ms, mas com status HTTP {}", "El proxy respondió en {}ms, pero con estado HTTP {}", "Proxy antwortete in {}ms, aber mit HTTP-Status {}", "Le proxy a répondu en {}ms, mais avec le statut HTTP {}", "Прокси ответил за {} мс, но со статусом HTTP {}", "プロキシは {}ms で応答しましたが、HTTPステータスは {} です"), // machine TODO
+    (proxy_test_failed, set_proxy_test_failed, "Failed to connect via proxy: {}", "Falha ao conectar via Proxy: {}", "Fallo al conectar vía proxy: {}", "Verbindung über Proxy fehlgeschlagen: {}", "Échec de connexion via le proxy : {}", "Не удалось подключиться через прокси: {}", "プロキシ経由で接続できませんでした: {}"), // machine TODO
+    (proxy_alert_system, set_proxy_alert_system, "System proxy connection failed! Click here or the gear at the top to open Settings and disable it.", "Falha de conexão via Proxy do Sistema! Clique aqui ou na engrenagem no topo para abrir as Configurações e desativá-lo.", "¡Fallo de conexión del proxy del sistema! Haz clic aquí o en el engranaje superior para abrir Ajustes y desactivarlo.", "Systemproxy-Verbindung fehlgeschlagen! Klicke hier oder auf das Zahnrad oben, um die Einstellungen zu öffnen und ihn zu deaktivieren.", "Échec de connexion du proxy système ! Clique ici ou sur la roue dentée en haut pour ouvrir les réglages et le désactiver.", "Ошибка подключения через системный прокси! Нажмите здесь или на шестерёнку сверху, чтобы открыть настройки и отключить его.", "システムプロキシの接続に失敗しました！ここまたは上部の歯車をクリックして設定を開き、無効にしてください。"), // machine TODO
+    (proxy_alert_manual, set_proxy_alert_manual, "The proxy ({}: {}:{}) is unreachable or refusing connections! Click here or the gear at the top to open Settings and disable it.", "O Proxy ({}: {}:{}) está inacessível ou recusando conexão! Clique aqui ou na engrenagem no topo para abrir as Configurações e desativá-lo.", "El proxy ({}: {}:{}) es inalcanzable o rechaza conexiones! Haz clic aquí o en el engranaje superior para abrir Ajustes y desactivarlo.", "Der Proxy ({}: {}:{}) ist nicht erreichbar oder lehnt Verbindungen ab! Klicke hier oder auf das Zahnrad oben, um die Einstellungen zu öffnen und ihn zu deaktivieren.", "Le proxy ({} : {} : {}) est injoignable ou refuse les connexions ! Clique ici ou sur la roue dentée en haut pour ouvrir les réglages et le désactiver.", "Прокси ({}: {}:{}) недоступен или отклоняет подключения! Нажмите здесь или на шестерёнку сверху, чтобы открыть настройки и отключить его.", "プロキシ ({}: {}:{}) に到達できないか接続を拒否されています！ここまたは上部の歯車をクリックして設定を開き、無効にしてください。"), // machine TODO
+    (settings_btn_test_start, set_settings_btn_test_start, "Test Microphone (\"Hear Yourself\")", "Testar Microfone (\"Se Ouvir\")", "Probar Micrófono (\"Escucharse\")", "Mikrofon testen (\"Sich hören\")", "Tester le Micro (\"S'entendre\")", "Проверить микрофон (\"Слышать себя\")", "マイクをテスト (自分の声を聞く)"),
+    (settings_btn_test_stop, set_settings_btn_test_stop, "Stop Testing (Listening...)", "Parar Teste (Ouvindo...)", "Detener Prueba (Escuchando...)", "Test beenden (Hören...)", "Arrêter le Test (Écoute...)", "Остановить тест (Слушаем...)", "テスト停止 (聴取中...)"),
+    (settings_done, set_settings_done, "Done", "Concluído", "Hecho", "Fertig", "Terminé", "Готово", "完了"),
+    (keybind_mute_title, set_keybind_mute_title, "Toggle Mute", "Mutar / Desmutar Microfone", "Silenciar / Desilenciar Micrófono", "Stummschaltung umschalten", "Couper / Réactiver le micro", "Вкл/Выкл микрофон", "マイクミュート切替"),
+    (keybind_mute_desc, set_keybind_mute_desc, "Global shortcut to mute or unmute your microphone during voice calls.", "Atalho global para mutar ou desmutar seu microfone durante chamadas.", "Atajo global para activar o desactivar tu micrófono en llamadas de voz.", "Globaler Shortcut zum Stummschalten oder Aktivieren des Mikrofons.", "Raccourci global pour couper ou réactiver votre micro en vocal.", "Глобальная клавиша для включения или выключения микрофона.", "通話中にマイクのミュート/ミュート解除を切り替えるグローバルショートカット。"),
+    (keybind_recording_prompt, set_keybind_recording_prompt, "Press desired key combination...", "Pressione a combinação de teclas...", "Presiona la combinación de teclas...", "Tastenkombination drücken...", "Appuyez sur la combinaison de touches...", "Нажмите комбинацию клавиш...", "キーの組み合わせを押してください..."),
+    (keybind_btn_record, set_keybind_btn_record, "Record Keybind", "Gravar Atalho", "Grabar Atajo", "Aufnehmen", "Enregistrer", "Записать клавишу", "キーを記録"),
+    (keybind_btn_clear, set_keybind_btn_clear, "Disable", "Desativar", "Desactivar", "Deaktivieren", "Désactiver", "Отключить", "無効化"),
+    (keybind_guide_title, set_keybind_guide_title, "Global Shortcuts", "Atalhos Globais", "Atajos Globales", "Globale Tastenkombinationen", "Raccourcis Globaux", "Глобальные клавиши", "グローバルショートカット"),
+    (keybind_guide_desc, set_keybind_guide_desc, "Keybinds work seamlessly across all applications and games, even when Litecord is in background.", "Os atalhos funcionam em qualquer janela ou jogo em tela cheia, mesmo com o Litecord minimizado.", "Los atajos funcionan en cualquier ventana o juego a pantalla completa, incluso con Litecord minimizado.", "Shortcuts funktionieren auch in Vollbildspielen und im Hintergrund.", "Les raccourcis fonctionnent dans n'importe quel jeu ou application, même en arrière-plan.", "Горячие клавиши работают во всех играх и приложениях, даже когда окно свернуто.", "ゲーム中や最小化時でもバックグラウンドで動作します。"),
+    (keybind_deafen_title, set_keybind_deafen_title, "Toggle Deafen", "Ensurdecer / Desensurdecer", "Ensordecer / Desensordecer", "Taubstellen umschalten", "Assourdir / Désassourdir", "Заглушить / Включить звук", "スピーカーミュート切替"),
+    (keybind_deafen_desc, set_keybind_deafen_desc, "Global shortcut to deafen or undeafen all voice audio and microphone.", "Atalho global para ensurdecer ou desensurdecer todo áudio e microfone.", "Atajo global para ensordecer o reactivar todo el sonido y micrófono.", "Globaler Shortcut zum Deaktivieren von Audio und Mikrofon.", "Raccourci global pour couper tout le son entrant et votre micro.", "Глобальная клавиша для отключения всех звуков и микрофона.", "すべての音声とマイクを遮断するグローバルショートカット。"),
     // Community onboarding questionnaire.
     (onboarding_title, set_onboarding_title, "Welcome!", "Bem-vindo!", "¡Bienvenido!", "Willkommen!", "Bienvenue !", "Добро пожаловать!", "ようこそ！"),
     (onboarding_subtitle, set_onboarding_subtitle, "Answer a few questions so we can set up your channels and roles. You can change this later.", "Responda a algumas perguntas para configurarmos seus canais e cargos. Você pode mudar depois.", "Responde unas preguntas para configurar tus canales y roles. Puedes cambiarlo después.", "Beantworte ein paar Fragen, damit wir deine Kanäle und Rollen einrichten können. Du kannst das später ändern.", "Répondez à quelques questions pour configurer vos salons et rôles. Vous pourrez modifier cela plus tard.", "Ответьте на несколько вопросов, чтобы мы настроили ваши каналы и роли. Это можно изменить позже.", "いくつかの質問に答えると、チャンネルとロールが設定されます。後から変更できます。"),
@@ -310,6 +402,93 @@ ui_strings! {
     (onboarding_saving, set_onboarding_saving, "Saving…", "Salvando…", "Guardando…", "Speichern…", "Enregistrement…", "Сохранение…", "保存中…"),
     (onboarding_error, set_onboarding_error, "Could not save your answers. Please try again.", "Não foi possível salvar suas respostas. Tente novamente.", "No se pudieron guardar tus respuestas. Inténtalo de nuevo.", "Deine Antworten konnten nicht gespeichert werden. Bitte versuche es erneut.", "Impossible d’enregistrer vos réponses. Réessayez.", "Не удалось сохранить ответы. Попробуйте ещё раз.", "回答を保存できませんでした。もう一度お試しください。"),
     (onboarding_required_error, set_onboarding_required_error, "Answer the required questions before finishing.", "Responda às perguntas obrigatórias antes de concluir.", "Responde las preguntas obligatorias antes de finalizar.", "Beantworte die erforderlichen Fragen, bevor du fertigstellst.", "Répondez aux questions obligatoires avant de terminer.", "Ответьте на обязательные вопросы, прежде чем завершить.", "必須の質問に答えてから完了してください。"),
+    // Migrated from upstream's en_pt/i18n_extra runtime lookups (v1.4.0-beta merge).
+    // Non-EN/PT cells inherited from i18n_extra; still machine translations pending native review.
+    (load_could_load_messages, set_load_could_load_messages, "Could not load the messages", "Não foi possível carregar as mensagens", "No se pudieron cargar los mensajes", "Die Nachrichten konnten nicht geladen werden", "Impossible de charger les messages", "Не удалось загрузить сообщения", "メッセージを読み込めませんでした"),
+    (load_private_channel_this_channel_restricted, set_load_private_channel_this_channel_restricted, "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Canal Privado\nEste canal é restrito e exige cargos específicos no servidor para visualizar as mensagens.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages.", "Private Channel\nThis channel is restricted and needs specific server roles to view its messages."), // no i18n_extra entry; EN fallback
+    (load_this_channel_empty_or_has, set_load_this_channel_empty_or_has, "This channel is empty or has no recent messages.", "Este canal está vazio ou não possui mensagens recentes.", "Este canal está vacío o no tiene mensajes recientes.", "Dieser Kanal ist leer oder hat keine neuen Nachrichten.", "Ce salon est vide ou n’a pas de messages récents.", "Этот канал пуст или в нём нет недавних сообщений.", "このチャンネルは空か、最近のメッセージがありません。"),
+    (load_this_server_has_no_text, set_load_this_server_has_no_text, "This server has no text channels your account can access.", "Este servidor não possui canais de texto acessíveis para a sua conta.", "Este servidor no tiene canales de texto a los que tu cuenta pueda acceder.", "Dieser Server hat keine Textkanäle, auf die dein Konto zugreifen kann.", "Ce serveur n’a aucun salon textuel accessible à votre compte.", "На этом сервере нет текстовых каналов, доступных вашей учётной записи.", "このサーバーには、あなたのアカウントで見られるテキストチャンネルがありません。"),
+    (misc_connection_failed_proxy_refused_connection, set_misc_connection_failed_proxy_refused_connection, "Connection failed: the proxy refused the connection or is offline.", "Falha de conexão: o proxy recusou a conexão ou está offline.", "Error de conexión: el proxy rechazó la conexión o está desconectado.", "Verbindung fehlgeschlagen: Der Proxy hat die Verbindung abgelehnt oder ist offline.", "Échec de la connexion : le proxy a refusé la connexion ou est hors ligne.", "Ошибка подключения: прокси отклонил соединение или недоступен.", "接続に失敗しました。プロキシが接続を拒否したか、オフラインです。"),
+    (misc_connection_restarted, set_misc_connection_restarted, "Connection restarted", "Conexão reiniciada", "Conexión reiniciada", "Verbindung neu gestartet", "Connexion redémarrée", "Соединение перезапущено", "接続を再開しました"),
+    (misc_disconnected_from_voice_channel, set_misc_disconnected_from_voice_channel, "🔴 Disconnected from the voice channel.", "🔴 Desconectado da sala de voz.", "🔴 Desconectado del canal de voz.", "🔴 Vom Sprachkanal getrennt.", "🔴 Déconnecté du salon vocal.", "🔴 Отключено от голосового канала.", "🔴 ボイスチャンネルから切断しました。"),
+    (misc_friend, set_misc_friend, "Friend", "Amigo", "Amigo", "Freund", "Ami", "Друг", "フレンド"),
+    (misc_update_failed, set_misc_update_failed, "Update failed", "Falha na atualização", "Error en la actualización", "Aktualisierung fehlgeschlagen", "Échec de la mise à jour", "Ошибка обновления", "アップデートに失敗しました"),
+    (music_keep_bot_voice_channel_24, set_music_keep_bot_voice_channel_24, "Keep the bot in the voice channel 24/7", "Manter o bot 24/7 conectado no canal de voz", "Mantener el bot en el canal de voz 24/7", "Den Bot rund um die Uhr im Sprachkanal halten", "Garder le bot dans le salon vocal 24h/24", "Держать бота в голосовом канале круглосуточно", "ボットをボイスチャンネルに24時間常駐させる"),
+    (music_music, set_music_music, "Music", "Música", "Música", "Musik", "Musique", "Музыка", "音楽"),
+    (music_pause_playback, set_music_pause_playback, "Pause playback", "Pausar a reprodução atual", "Pausar la reproducción", "Wiedergabe pausieren", "Mettre en pause", "Приостановить воспроизведение", "再生を一時停止"),
+    (music_play_song_or_add_queue, set_music_play_song_or_add_queue, "Play a song or add it to the queue", "Tocar música ou adicionar à fila", "Reproducir una canción o añadirla a la cola", "Einen Song abspielen oder zur Warteschlange hinzufügen", "Lire un morceau ou l’ajouter à la file", "Воспроизвести песню или добавить её в очередь", "曲を再生するかキューに追加"),
+    (music_resume_playback, set_music_resume_playback, "Resume playback", "Retomar a reprodução pausada", "Reanudar la reproducción", "Wiedergabe fortsetzen", "Reprendre la lecture", "Продолжить воспроизведение", "再生を再開"),
+    (music_show_current_queue, set_music_show_current_queue, "Show the current queue", "Ver a fila de músicas atual", "Ver la cola actual", "Aktuelle Warteschlange anzeigen", "Afficher la file actuelle", "Показать текущую очередь", "現在のキューを表示"),
+    (music_show_song_playing_now, set_music_show_song_playing_now, "Show the song playing now", "Exibir a música tocando agora", "Mostrar la canción que suena ahora", "Den aktuell laufenden Song anzeigen", "Afficher le morceau en cours", "Показать текущую песню", "再生中の曲を表示"),
+    (music_skip_next_song, set_music_skip_next_song, "Skip to the next song", "Pular para a próxima música", "Pasar a la siguiente canción", "Zum nächsten Song springen", "Passer au morceau suivant", "Перейти к следующей песне", "次の曲へスキップ"),
+    (music_song_name_or_youtube_spotify, set_music_song_name_or_youtube_spotify, "Song name or YouTube/Spotify link", "Nome da música ou link do YouTube/Spotify", "Nombre de la canción o enlace de YouTube/Spotify", "Songname oder YouTube-/Spotify-Link", "Nom du morceau ou lien YouTube/Spotify", "Название песни или ссылка на YouTube/Spotify", "曲名またはYouTube/Spotifyのリンク"),
+    (music_stop_playback_clear_queue, set_music_stop_playback_clear_queue, "Stop playback and clear the queue", "Parar reprodução e limpar a fila", "Detener la reproducción y vaciar la cola", "Wiedergabe stoppen und Warteschlange leeren", "Arrêter la lecture et vider la file", "Остановить воспроизведение и очистить очередь", "再生を停止してキューを空にする"),
+    (person_participant, set_person_participant, "Participant", "Participante", "Participante", "Teilnehmer", "Participant", "Участник", "参加者"),
+    (person_you, set_person_you, "You", "Você", "Tú", "Du", "Vous", "Вы", "あなた"),
+    (picker_activities, set_picker_activities, "Activities", "Atividades", "Actividades", "Aktivitäten", "Activités", "Занятия", "アクティビティ"),
+    (picker_animals_nature, set_picker_animals_nature, "Animals & Nature", "Animais e natureza", "Animales y naturaleza", "Tiere & Natur", "Animaux et nature", "Животные и природа", "動物と自然"),
+    (picker_emoji, set_picker_emoji, "Emoji", "Emojis", "Emojis", "Emojis", "Émojis", "Эмодзи", "絵文字"),
+    (picker_flags, set_picker_flags, "Flags", "Bandeiras", "Banderas", "Flaggen", "Drapeaux", "Флаги", "旗"),
+    (picker_food_drink, set_picker_food_drink, "Food & Drink", "Comidas e bebidas", "Comida y bebida", "Essen & Trinken", "Nourriture et boissons", "Еда и напитки", "食べ物と飲み物"),
+    (picker_no_emoji_found, set_picker_no_emoji_found, "No emoji found", "Nenhum emoji encontrado", "No se encontraron emojis", "Keine Emojis gefunden", "Aucun emoji trouvé", "Эмодзи не найдены", "絵文字が見つかりません"),
+    (picker_objects, set_picker_objects, "Objects", "Objetos", "Objetos", "Objekte", "Objets", "Предметы", "物"),
+    (picker_people_body, set_picker_people_body, "People & Body", "Pessoas e corpo", "Personas y cuerpo", "Menschen & Körper", "Personnes et corps", "Люди и тело", "人と体"),
+    (picker_recent, set_picker_recent, "Recent", "Recentes", "Recientes", "Zuletzt verwendet", "Récents", "Недавние", "最近使用"),
+    (picker_results, set_picker_results, "Results", "Resultados", "Resultados", "Ergebnisse", "Résultats", "Результаты", "結果"),
+    (picker_search, set_picker_search, "Search", "Buscar", "Buscar", "Suchen", "Rechercher", "Поиск", "検索"),
+    (picker_server, set_picker_server, "Server", "Servidor", "Servidor", "Server", "Serveur", "Сервер", "サーバー"),
+    (picker_server_stickers, set_picker_server_stickers, "Server stickers", "Figurinhas do servidor", "Stickers del servidor", "Sticker des Servers", "Autocollants du serveur", "Стикеры сервера", "サーバーのスタンプ"),
+    (picker_smileys_emotion, set_picker_smileys_emotion, "Smileys & Emotion", "Carinhas e emoções", "Caritas y emociones", "Smileys & Emotionen", "Smileys et émotions", "Смайлики и эмоции", "スマイリーと感情"),
+    (picker_stickers, set_picker_stickers, "Stickers", "Figurinhas", "Stickers", "Sticker", "Autocollants", "Стикеры", "スタンプ"),
+    (picker_symbols, set_picker_symbols, "Symbols", "Símbolos", "Símbolos", "Symbole", "Symboles", "Символы", "記号"),
+    (picker_this_server_has_no_stickers, set_picker_this_server_has_no_stickers, "This server has no stickers you can use", "Este servidor não tem figurinhas que você possa usar", "Este servidor no tiene stickers que puedas usar", "Dieser Server hat keine Sticker, die du nutzen kannst", "Ce serveur n’a aucun autocollant que vous pouvez utiliser", "На этом сервере нет доступных вам стикеров", "このサーバーには使えるスタンプがありません"),
+    (picker_travel_places, set_picker_travel_places, "Travel & Places", "Viagens e lugares", "Viajes y lugares", "Reisen & Orte", "Voyages et lieux", "Путешествия и места", "旅行と場所"),
+    (sys_app_subscription_activated, set_sys_app_subscription_activated, "[App subscription activated]", "[Assinatura de aplicativo ativada]", "[Suscripción de aplicación activada]", "[App-Abonnement aktiviert]", "[Abonnement d’application activé]", "[Подписка на приложение активирована]", "[アプリのサブスクリプションが有効になりました]"),
+    (sys_audio, set_sys_audio, "Audio", "Áudio", "Audio", "Audio", "Audio", "Аудио", "音声"),
+    (sys_automod_action, set_sys_automod_action, "[AutoMod action]", "[Ação do AutoMod]", "[Acción de AutoMod]", "[AutoMod-Aktion]", "[Action d’AutoMod]", "[Действие AutoMod]", "[AutoModのアクション]"),
+    (sys_channel_icon_changed, set_sys_channel_icon_changed, "[Channel icon changed]", "[Ícone do canal alterado]", "[Icono del canal cambiado]", "[Kanalsymbol geändert]", "[Icône du salon modifiée]", "[Значок канала изменён]", "[チャンネルのアイコンが変更されました]"),
+    (sys_channel_integration_added, set_sys_channel_integration_added, "[Channel integration added]", "[Integração de canal adicionada]", "[Integración de canal añadida]", "[Kanalintegration hinzugefügt]", "[Intégration de salon ajoutée]", "[Интеграция канала добавлена]", "[チャンネル連携が追加されました]"),
+    (sys_channel_integration_removed, set_sys_channel_integration_removed, "[Channel integration removed]", "[Integração de canal removida]", "[Integración de canal eliminada]", "[Kanalintegration entfernt]", "[Intégration de salon supprimée]", "[Интеграция канала удалена]", "[チャンネル連携が削除されました]"),
+    (sys_channel_name_changed, set_sys_channel_name_changed, "[Channel name changed]", "[Nome do canal alterado]", "[Nombre del canal cambiado]", "[Kanalname geändert]", "[Nom du salon modifié]", "[Название канала изменено]", "[チャンネル名が変更されました]"),
+    (sys_code_block, set_sys_code_block, "[Code Block]", "[Bloco de Código]", "[Bloque de código]", "[Codeblock]", "[Bloc de code]", "[Блок кода]", "[コードブロック]"),
+    (sys_code_block_2, set_sys_code_block_2, "[Code Block", "[Bloco de Código", "[Bloque de código", "[Codeblock", "[Bloc de code", "[Блок кода", "[コードブロック"),
+    (sys_followed_channel_added, set_sys_followed_channel_added, "[Followed channel added]", "[Canal seguido adicionado]", "[Canal seguido añadido]", "[Gefolgter Kanal hinzugefügt]", "[Salon suivi ajouté]", "[Добавлен отслеживаемый канал]", "[フォロー中のチャンネルが追加されました]"),
+    (sys_forwarded_message, set_sys_forwarded_message, "[Forwarded message]", "[Mensagem encaminhada]", "[Mensaje reenviado]", "[Weitergeleitete Nachricht]", "[Message transféré]", "[Пересланное сообщение]", "[転送されたメッセージ]"),
+    (sys_image, set_sys_image, "Image", "Imagem", "Imagen", "Bild", "Image", "Изображение", "画像"),
+    (sys_invite_reminder, set_sys_invite_reminder, "[Invite reminder]", "[Lembrete de convite]", "[Recordatorio de invitación]", "[Einladungserinnerung]", "[Rappel d’invitation]", "[Напоминание о приглашении]", "[招待のリマインダー]"),
+    (sys_member_added_group, set_sys_member_added_group, "[Member added to the group]", "[Membro adicionado ao grupo]", "[Miembro añadido al grupo]", "[Mitglied zur Gruppe hinzugefügt]", "[Membre ajouté au groupe]", "[Участник добавлен в группу]", "[メンバーがグループに追加されました]"),
+    (sys_member_removed_from_group, set_sys_member_removed_from_group, "[Member removed from the group]", "[Membro removido do grupo]", "[Miembro eliminado del grupo]", "[Mitglied aus der Gruppe entfernt]", "[Membre retiré du groupe]", "[Участник удалён из группы]", "[メンバーがグループから削除されました]"),
+    (sys_message_pinned, set_sys_message_pinned, "[Message pinned]", "[Mensagem Fixada]", "[Mensaje fijado]", "[Nachricht angeheftet]", "[Message épinglé]", "[Сообщение закреплено]", "[メッセージがピン留めされました]"),
+    (sys_new_member_joined_server, set_sys_new_member_joined_server, "[A new member joined the server!]", "[Novo membro entrou no servidor!]", "[¡Un nuevo miembro se unió al servidor!]", "[Ein neues Mitglied ist dem Server beigetreten!]", "[Un nouveau membre a rejoint le serveur !]", "[Новый участник присоединился к серверу!]", "[新しいメンバーがサーバーに参加しました！]"),
+    (sys_new_thread_created, set_sys_new_thread_created, "[New thread created]", "[Novo tópico criado]", "[Nuevo hilo creado]", "[Neuer Thread erstellt]", "[Nouveau fil créé]", "[Создана новая ветка]", "[新しいスレッドが作成されました]"),
+    (sys_nitro_offer_upgrade, set_sys_nitro_offer_upgrade, "[Nitro offer / upgrade]", "[Oferta Nitro / Upgrade]", "[Oferta / mejora de Nitro]", "[Nitro-Angebot / Upgrade]", "[Offre / mise à niveau Nitro]", "[Предложение / улучшение Nitro]", "[Nitroのオファー / アップグレード]"),
+    (sys_poll_result, set_sys_poll_result, "[Poll result]", "[Resultado de enquete finalizado]", "[Resultado de la encuesta]", "[Umfrageergebnis]", "[Résultat du sondage]", "[Результат опроса]", "[投票結果]"),
+    (sys_role_subscription_purchase, set_sys_role_subscription_purchase, "[Role subscription purchase]", "[Compra de assinatura de cargo]", "[Compra de suscripción de rol]", "[Kauf eines Rollenabonnements]", "[Achat d’abonnement de rôle]", "[Покупка подписки на роль]", "[ロールサブスクリプションの購入]"),
+    (sys_server_back_discovery, set_sys_server_back_discovery, "[Server back in Discovery]", "[Servidor requalificado na descoberta]", "[El servidor vuelve a Descubrir]", "[Server wieder in Entdecken]", "[Serveur de retour dans Découverte]", "[Сервер снова в каталоге]", "[サーバーが「見つける」に戻りました]"),
+    (sys_server_boosted, set_sys_server_boosted, "[Server boosted!]", "[Servidor Impulsionado!]", "[¡Servidor mejorado!]", "[Server geboostet!]", "[Serveur boosté !]", "[Сервер буст!]", "[サーバーがブーストされました！]"),
+    (sys_server_purchase, set_sys_server_purchase, "[Server purchase]", "[Compra realizada no servidor]", "[Compra en el servidor]", "[Kauf auf dem Server]", "[Achat sur le serveur]", "[Покупка на сервере]", "[サーバーでの購入]"),
+    (sys_server_reached_boost_level_1, set_sys_server_reached_boost_level_1, "[Server reached boost level 1!]", "[Servidor alcançou nível 1 de impulso!]", "[¡El servidor alcanzó el nivel 1 de mejora!]", "[Server hat Boost-Stufe 1 erreicht!]", "[Le serveur a atteint le niveau de boost 1 !]", "[Сервер достиг 1-го уровня буста!]", "[サーバーがブーストレベル1に到達しました！]"),
+    (sys_server_reached_boost_level_2, set_sys_server_reached_boost_level_2, "[Server reached boost level 2!]", "[Servidor alcançou nível 2 de impulso!]", "[¡El servidor alcanzó el nivel 2 de mejora!]", "[Server hat Boost-Stufe 2 erreicht!]", "[Le serveur a atteint le niveau de boost 2 !]", "[Сервер достиг 2-го уровня буста!]", "[サーバーがブーストレベル2に到達しました！]"),
+    (sys_server_reached_boost_level_3, set_sys_server_reached_boost_level_3, "[Server reached boost level 3!]", "[Servidor alcançou nível 3 de impulso!]", "[¡El servidor alcanzó el nivel 3 de mejora!]", "[Server hat Boost-Stufe 3 erreicht!]", "[Le serveur a atteint le niveau de boost 3 !]", "[Сервер достиг 3-го уровня буста!]", "[サーバーがブーストレベル3に到達しました！]"),
+    (sys_server_removed_from_discovery, set_sys_server_removed_from_discovery, "[Server removed from Discovery]", "[Servidor desqualificado da descoberta]", "[Servidor retirado de Descubrir]", "[Server aus Entdecken entfernt]", "[Serveur retiré de Découverte]", "[Сервер удалён из каталога]", "[サーバーが「見つける」から外されました]"),
+    (sys_server_safety_alert, set_sys_server_safety_alert, "[Server safety alert]", "[Alerta de segurança do servidor]", "[Alerta de seguridad del servidor]", "[Sicherheitswarnung des Servers]", "[Alerte de sécurité du serveur]", "[Предупреждение безопасности сервера]", "[サーバーの安全アラート]"),
+    (sys_stage_started_updated, set_sys_stage_started_updated, "[Stage started/updated]", "[Transmissão de Palco iniciada/atualizada]", "[Escenario iniciado/actualizado]", "[Stage gestartet/aktualisiert]", "[Conférence lancée/mise à jour]", "[Трибуна начата/обновлена]", "[ステージが開始/更新されました]"),
+    (sys_thread_forum_starter_message, set_sys_thread_forum_starter_message, "[Thread/forum starter message]", "[Mensagem inicial de tópico/fórum]", "[Mensaje inicial del hilo/foro]", "[Startnachricht des Threads/Forums]", "[Message de départ du fil/forum]", "[Первое сообщение ветки/форума]", "[スレッド/フォーラムの最初のメッセージ]"),
+    (sys_user, set_sys_user, "@user", "@usuário", "@usuario", "@Benutzer", "@utilisateur", "@пользователь", "@ユーザー"),
+    (sys_video, set_sys_video, "Video", "Vídeo", "Video", "Video", "Vidéo", "Видео", "動画"),
+    (sys_voice_call_started_ended, set_sys_voice_call_started_ended, "[Voice call started/ended]", "[Chamada de voz iniciada/encerrada]", "[Llamada de voz iniciada/finalizada]", "[Sprachanruf gestartet/beendet]", "[Appel vocal démarré/terminé]", "[Голосовой звонок начат/завершён]", "[ボイス通話が開始/終了しました]"),
+    (sys_voice_message, set_sys_voice_message, "Voice message", "Mensagem de Voz", "Mensaje de voz", "Sprachnachricht", "Message vocal", "Голосовое сообщение", "ボイスメッセージ"),
+    (sys_watch_video, set_sys_watch_video, "Watch Video", "Assistir Vídeo", "Ver video", "Video ansehen", "Regarder la vidéo", "Смотреть видео", "動画を見る"),
+    (upd_status_dev_modified_modified_release_v, set_upd_status_dev_modified_modified_release_v, "Dev / Modified ({}-modified • release v{})", "Dev / Modificado ({}-modified • release v{})", "Dev / Modificado ({}-modified • versión v{})", "Dev / Geändert ({}-modified • Release v{})", "Dev / Modifié ({}-modified • version v{})", "Dev / Изменено ({}-modified • релиз v{})", "Dev / 変更あり（{}-modified • リリース v{}）"),
+    (upd_status_modified_modified_base_v, set_upd_status_modified_modified_base_v, "Modified ({}-modified • base v{})", "Modificado ({}-modified • base v{})", "Modificado ({}-modified • base v{})", "Geändert ({}-modified • Basis v{})", "Modifié ({}-modified • base v{})", "Изменено ({}-modified • основа v{})", "変更あり（{}-modified • ベース v{}）"),
+    (upd_status_outdated_v_available_github, set_upd_status_outdated_v_available_github, "Outdated (v{} available on GitHub)", "Desatualizado (v{} disponível no GitHub)", "Desactualizado (v{} disponible en GitHub)", "Veraltet (v{} auf GitHub verfügbar)", "Obsolète (v{} disponible sur GitHub)", "Устарело (v{} доступна на GitHub)", "古いバージョン（GitHubでv{}が公開中）"),
+    (upd_status_up_date_dev_ahead_release, set_upd_status_up_date_dev_ahead_release, "Up to date / Dev ({} • ahead of release v{})", "Atualizado / Dev ({} • à frente da release v{})", "Actualizado / Dev ({} • por delante de la versión v{})", "Aktuell / Dev ({} • neuer als Release v{})", "À jour / Dev ({} • en avance sur la version v{})", "Актуально / Dev ({} • новее релиза v{})", "最新 / Dev（{} • リリース v{} より新しい）"),
+    (upd_status_up_date_v, set_upd_status_up_date_v, "Up to date (v{} • {})", "Atualizado (v{} • {})", "Actualizado (v{} • {})", "Aktuell (v{} • {})", "À jour (v{} • {})", "Актуально (v{} • {})", "最新（v{} • {}）"),
+    (upload_attach_files, set_upload_attach_files, "Attach files", "Anexar arquivos", "Adjuntar archivos", "Dateien anhängen", "Joindre des fichiers", "Прикрепить файлы", "ファイルを添付"),
+    (upload_could_send_files, set_upload_could_send_files, "Could not send the files", "Não foi possível enviar os arquivos", "No se pudieron enviar los archivos", "Die Dateien konnten nicht gesendet werden", "Impossible d’envoyer les fichiers", "Не удалось отправить файлы", "ファイルを送信できませんでした"),
+    (upload_drop_attach, set_upload_drop_attach, "Drop to attach", "Solte para anexar", "Suelta para adjuntar", "Zum Anhängen loslassen", "Déposez pour joindre", "Отпустите, чтобы прикрепить", "ドロップして添付"),
+    (upload_file_too_large_discord_10, set_upload_file_too_large_discord_10, "The file is too large for Discord (10 MB without Nitro).", "O arquivo é grande demais para o Discord (10 MB sem Nitro).", "El archivo es demasiado grande para Discord (10 MB sin Nitro).", "Die Datei ist zu groß für Discord (10 MB ohne Nitro).", "Le fichier est trop volumineux pour Discord (10 Mo sans Nitro).", "Файл слишком большой для Discord (10 МБ без Nitro).", "ファイルがDiscordには大きすぎます（Nitroなしで10 MB）。"),
+    (upload_uploading, set_upload_uploading, "Uploading", "Enviando", "Subiendo", "Wird hochgeladen", "Envoi", "Отправка", "アップロード中"),
 }
 
 #[cfg(test)]
@@ -360,36 +539,6 @@ pub fn ui_text() -> &'static UiStrings {
     }
 }
 
-/// Text in the language shown in the UI, given its English and Portuguese
-/// versions. The other languages come from `i18n_extra`, or stay in English.
-/// Picks one of seven already formatted texts, in the order
-/// `[en, pt, es, de, fr, ru, ja]`, by the language shown in the UI.
-pub fn pick(texts: [String; 7]) -> String {
-    let idx = match current_language() {
-        Language::Portuguese => 1,
-        Language::Spanish => 2,
-        Language::German => 3,
-        Language::French => 4,
-        Language::Russian => 5,
-        Language::Japanese => 6,
-        _ => 0,
-    };
-    texts.into_iter().nth(idx).unwrap_or_default()
-}
-
-pub fn en_pt(en: &'static str, pt: &'static str) -> &'static str {
-    let idx = match current_language() {
-        Language::Portuguese => return pt,
-        Language::Spanish => 0,
-        Language::German => 1,
-        Language::French => 2,
-        Language::Russian => 3,
-        Language::Japanese => 4,
-        _ => return en,
-    };
-    super::i18n_extra::others(en).map(|t| t[idx]).unwrap_or(en)
-}
-
 pub fn table_for(lang: Language) -> &'static UiStrings {
     match lang {
         Language::Portuguese => &PT_UI,
@@ -407,10 +556,155 @@ mod tests {
     use super::*;
 
     #[test]
+    fn all_tr_props_are_served_by_ui_table() {
+        let mut remaining: Vec<String> = Vec::new();
+        let ui_root = std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/ui"));
+        let mut stack = vec![ui_root.to_path_buf()];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(&dir).unwrap() {
+                let p = entry.unwrap().path();
+                if p.is_dir() {
+                    stack.push(p);
+                } else if p.extension().map(|e| e == "slint").unwrap_or(false) {
+                    let text = std::fs::read_to_string(&p).unwrap();
+                    for (i, l) in text.lines().enumerate() {
+                        let t = l.trim();
+                        if t.starts_with("in property <string> tr_")
+                            || t.starts_with("in-out property <string> tr_")
+                        {
+                            let name = t
+                                .trim_start_matches("in-out property <string> ")
+                                .trim_start_matches("in property <string> ")
+                                .split(&[':', ' '][..])
+                                .next()
+                                .unwrap()
+                                .to_string();
+                            // tr_stream_quality is a dynamic runtime value
+                            // (resolution + fps), set from src/main.rs and not
+                            // a translated string — exempt (plan Task 4).
+                            if name != "tr_stream_quality" {
+                                remaining.push(format!("{}:{}: {}", p.display(), i + 1, name));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert!(
+            remaining.is_empty(),
+            "hand-wired tr_ props left: {remaining:?}"
+        );
+    }
+
+    #[test]
     fn every_string_exists_in_every_language() {
         for (key, texts) in entries() {
             for (i, text) in texts.iter().enumerate() {
                 assert!(!text.trim().is_empty(), "{key}: empty text for {}", LANGUAGES[i]);
+            }
+        }
+    }
+
+
+
+    #[test]
+    fn no_duplicate_ui_keys() {
+        // The Task-4 sweep introduced duplicate row keys once (cancel) — this
+        // contract keeps the table single-keyed (branched Whitespace struct).
+        let mut seen: Vec<&str> = Vec::new();
+        for (key, _) in entries() {
+            assert!(!seen.contains(&key), "duplicate ui_strings key: {key}");
+            seen.push(key);
+        }
+    }
+
+
+
+    #[test]
+    fn device_default_rows_en_no_pt() {
+        let keys = ["device_default_input", "device_default_output"];
+        let entries = entries();
+        for key in keys {
+            let row = entries.iter().find(|(k, _)| *k == key)
+                .unwrap_or_else(|| panic!("missing device row: {key}"));
+            for (i, text) in row.1.iter().enumerate() {
+                assert!(!text.trim().is_empty(), "{key}: empty text for {}", LANGUAGES[i]);
+            }
+            for ch in ['ã', 'õ', 'ç'] {
+                assert!(!row.1[0].contains(ch), "{key}: PT-only char in EN fallback: {:?}", row.1[0]);
+            }
+        }
+    }
+
+    #[test]
+    fn proxy_mode_option_rows_en_no_pt() {
+        let keys = [
+            "proxy_off_name", "proxy_off_desc", "proxy_http_desc",
+            "proxy_socks_desc", "proxy_system_name", "proxy_system_desc",
+        ];
+        let entries = entries();
+        for key in keys {
+            let row = entries.iter().find(|(k, _)| *k == key)
+                .unwrap_or_else(|| panic!("missing proxy-mode row: {key}"));
+            for (i, text) in row.1.iter().enumerate() {
+                assert!(!text.trim().is_empty(), "{key}: empty text for {}", LANGUAGES[i]);
+            }
+            for ch in ['ã', 'õ', 'ç'] {
+                assert!(!row.1[0].contains(ch), "{key}: PT-only char in EN fallback: {:?}", row.1[0]);
+            }
+        }
+    }
+
+    #[test]
+    fn video_interface_option_rows_en_no_pt() {
+        // The encoder / capture / loopback option lists are built in Rust from
+        // these rows (Video & Interface tab). EN is the fallback; PT is legacy.
+        let keys = [
+            "enc_auto_desc", "enc_nvenc_desc", "enc_ffmpeg_desc", "enc_openh264_desc",
+            "vcap_auto_desc", "vcap_portal_desc", "vcap_x11_desc",
+            "vcap_printwin_desc", "vcap_bitblt_desc", "vcap_gdi_auto_desc",
+            "aloop_auto_desc", "aloop_pulsesrc_desc", "aloop_cpal_desc",
+            "aloop_wasapi_desc", "aloop_wasapi2_desc", "aloop_cpal_win_desc",
+        ];
+        let entries = entries();
+        for key in keys {
+            let row = entries.iter().find(|(k, _)| *k == key)
+                .unwrap_or_else(|| panic!("missing option row: {key}"));
+            for (i, text) in row.1.iter().enumerate() {
+                assert!(!text.trim().is_empty(), "{key}: empty text for {}", LANGUAGES[i]);
+            }
+            for ch in ['ã', 'õ', 'ç'] {
+                assert!(!row.1[0].contains(ch), "{key}: PT-only char in EN fallback: {:?}", row.1[0]);
+            }
+        }
+    }
+
+    #[test]
+    fn proxy_alert_strings_exist_for_every_language() {
+        let keys = [
+            "proxy_test_success",
+            "proxy_test_http_status",
+            "proxy_test_failed",
+            "proxy_alert_system",
+            "proxy_alert_manual",
+        ];
+        let entries = entries();
+        for key in keys {
+            assert!(
+                entries.iter().any(|(k, _)| *k == key),
+                "missing proxy row: {key}"
+            );
+        }
+        for (key, texts) in entries.iter() {
+            if !keys.contains(key) {
+                continue;
+            }
+            for (i, text) in texts.iter().enumerate() {
+                assert!(!text.trim().is_empty(), "{key}: empty text for {}", LANGUAGES[i]);
+            }
+            // English is the universal fallback: no Portuguese-only chars.
+            for ch in ['ã', 'õ', 'ç'] {
+                assert!(!texts[0].contains(ch), "{key}: PT-only char in EN fallback: {:?}", texts[0]);
             }
         }
     }

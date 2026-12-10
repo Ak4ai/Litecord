@@ -346,57 +346,6 @@ export component AppWindow inherits Window {
 
     // Translations (i18n)
     in-out property <string> current_language_code: "auto";
-    in-out property <string> tr_login_title: "Sign in to Litecord";
-    in-out property <string> tr_login_desc: "Enter your Discord User Token for direct connection to Gateway v9.\n(Estimated RAM usage ~15MB)";
-    in-out property <string> tr_login_placeholder: "Paste your Discord User Token here...";
-    in-out property <string> tr_login_btn_connect: "Connect to Gateway";
-    in-out property <string> tr_login_btn_detect: "Detect Discord Token";
-    in-out property <string> tr_server_channels: "SERVER CHANNELS";
-    in-out property <string> tr_leave: "Leave";
-    in-out property <string> tr_view_text_chat: "View Text Chat";
-    in-out property <string> tr_leave_call: "Disconnect Call";
-    in-out property <string> tr_voice_participants_title: "VOICE ROOM PARTICIPANTS";
-    in-out property <string> tr_badge_you: "YOU";
-    in-out property <string> tr_view_voice_room: "View Voice Room";
-    in-out property <string> tr_replying_to: "Replying to @";
-    in-out property <string> tr_chat_placeholder_prefix: "Message ";
-    in-out property <string> tr_send: "Send";
-    in-out property <string> tr_settings_title: "Voice & Audio Settings";
-    in-out property <string> tr_settings_language_label: "LANGUAGE / IDIOMA";
-    in-out property <string> tr_settings_input_device: "INPUT DEVICE (MICROPHONE)";
-    in-out property <string> tr_settings_output_device: "OUTPUT DEVICE (SPEAKERS / HEADPHONES)";
-    in-out property <string> tr_settings_threshold: "VOICE DETECTION SENSITIVITY (THRESHOLD)";
-    in-out property <string> tr_settings_mic_level: "REAL-TIME MICROPHONE LEVEL";
-    in-out property <string> tr_settings_btn_test_start: "Test Microphone (\"Hear Yourself\")";
-    in-out property <string> tr_settings_btn_test_stop: "Stop Testing (Listening...)";
-    in-out property <string> tr_settings_done: "Done";
-    in-out property <string> tr_logout_title: "Sign Out";
-    in-out property <string> tr_logout_confirm_prefix: "Do you want to log out from ";
-    in-out property <string> tr_cancel: "Cancel";
-    in-out property <string> tr_confirm_logout: "Sign Out";
-    in-out property <string> tr_voice_connecting: "Connecting...";
-    in-out property <string> tr_voice_connecting_title: "Connecting to Voice Channel...";
-    in-out property <string> tr_voice_connecting_desc: "Authenticating with Voice Gateway v9 and negotiating DAVE E2EE encryption...";
-    in-out property <string> tr_voice_connected: "Voice Connected";
-    in-out property <string> tr_qr_title: "Log in with QR Code";
-    in-out property <string> tr_qr_desc: "Scan this with the Discord mobile app to log in instantly.";
-    in-out property <string> tr_qr_confirm: "Approve login on your phone!";
-    in-out property <string> tr_settings_tab_voice: "Voice & Audio";
-    in-out property <string> tr_settings_tab_language: "Language";
-    in-out property <string> tr_settings_tab_keybinds: "Keybinds";
-    in-out property <string> tr_settings_tab_video_interface: Tr.settings_tab_video;
-    in-out property <string> tr_settings_tab_security: "Security & E2EE";
-    in-out property <string> tr_settings_tab_network_proxy: "Network & Proxy";
-    in-out property <string> tr_settings_tab_updates: "Updates & About";
-    in-out property <string> tr_keybind_mute_title: "Toggle Mute";
-    in-out property <string> tr_keybind_mute_desc: "Global shortcut to mute or unmute your microphone during voice calls.";
-    in-out property <string> tr_keybind_deafen_title: "Toggle Deafen";
-    in-out property <string> tr_keybind_deafen_desc: "Global shortcut to deafen or undeafen all voice audio and microphone.";
-    in-out property <string> tr_keybind_recording_prompt: "Press desired key combination...";
-    in-out property <string> tr_keybind_btn_record: "Record Keybind";
-    in-out property <string> tr_keybind_btn_clear: "Disable";
-    in-out property <string> tr_keybind_guide_title: "Global Shortcuts";
-    in-out property <string> tr_keybind_guide_desc: "Keybinds work seamlessly across all applications and games, even when Litecord is in background.";
     in-out property <string> keybind_mute_str: "Ctrl+Shift+M";
     in-out property <string> keybind_deafen_str: "Ctrl+Shift+D";
     in-out property <int> recording_keybind_for: 0;
@@ -581,10 +530,6 @@ export component AppWindow inherits Window {
     callback stream_viewport_changed(length, length, length, length);
     in-out property <bool> is_stream_fullscreen: false;
     in-out property <string> focused_stream_uid: "";
-    in-out property <string> tr_start_screen_share: Tr.start_stream;
-    in-out property <string> tr_stop_screen_share: Tr.stop_stream;
-    in-out property <string> tr_watching_stream: Tr.watching_stream;
-    in-out property <string> tr_live_badge: Tr.live_badge;
     in-out property <string> tr_stream_quality: "720p 30fps";
     in-out property <string> local_preview_fps: "";
     in-out property <string> remote_stream_fps: "";
@@ -959,7 +904,7 @@ export component AppWindow inherits Window {
                                     }
 
                                     Text {
-                                        text: root.tr_login_title;
+                                        text: Tr.login_title;
                                         color: AppTheme.text-strong;
                                         font-size: TypeScale.heading;
                                         font-weight: 700;
@@ -968,14 +913,14 @@ export component AppWindow inherits Window {
                                 }
 
                                 Text {
-                                    text: root.tr_login_desc;
+                                    text: Tr.login_desc;
                                     color: AppTheme.text-muted;
                                     font-size: TypeScale.small;
                                     wrap: word-wrap;
                                 }
 
                                 token_input := LineEdit {
-                                    placeholder-text: root.tr_login_placeholder;
+                                    placeholder-text: Tr.login_placeholder;
                                     input-type: password;
                                     accepted => {
                                         if (token_input.text != "") {
@@ -990,7 +935,7 @@ export component AppWindow inherits Window {
                                     Button {
                                         horizontal-stretch: 1;
                                         icon: @image-url("../assets/rocket.svg");
-                                        text: root.tr_login_btn_connect;
+                                        text: Tr.login_btn_connect;
                                         primary: true;
                                         clicked => {
                                             if (token_input.text != "") {
@@ -1002,7 +947,7 @@ export component AppWindow inherits Window {
                                     Button {
                                         horizontal-stretch: 1;
                                         icon: @image-url("../assets/search.svg");
-                                        text: root.tr_login_btn_detect;
+                                        text: Tr.login_btn_detect;
                                         clicked => {
                                             root.auto_detect_token();
                                         }
@@ -1084,7 +1029,7 @@ export component AppWindow inherits Window {
                                                 }
 
                                                 Text {
-                                                    text: root.tr_qr_confirm;
+                                                    text: Tr.qr_confirm;
                                                     color: AppTheme.text-on-accent;
                                                     font-size: TypeScale.caption;
                                                     font-weight: 600;
@@ -1097,7 +1042,7 @@ export component AppWindow inherits Window {
                                 }
 
                                 Text {
-                                    text: root.tr_qr_title;
+                                    text: Tr.qr_title;
                                     color: AppTheme.text-strong;
                                     font-size: TypeScale.title;
                                     font-weight: 700;
@@ -1105,7 +1050,7 @@ export component AppWindow inherits Window {
                                 }
 
                                 Text {
-                                    text: root.tr_qr_desc;
+                                    text: Tr.qr_desc;
                                     color: AppTheme.text-muted;
                                     font-size: TypeScale.caption;
                                     horizontal-alignment: center;
@@ -1384,7 +1329,6 @@ export component AppWindow inherits Window {
                 sidebar_width <=> root.channel_sidebar_width;
                 sidebar_width_committed(w) => { root.channel_sidebar_width_committed(w); }
                 active_guild_name: root.active_guild_name;
-                tr_server_channels: root.tr_server_channels;
                 channels: root.channels;
                 avatar_pool: root.avatar_pool;
                 emoji_pool: root.channel_emoji_pool;
@@ -1393,10 +1337,7 @@ export component AppWindow inherits Window {
                 is_voice_connecting: root.is_voice_connecting;
                 is_muted: root.is_muted;
                 is_deafened: root.is_deafened;
-                tr_voice_connecting: root.tr_voice_connecting;
-                tr_voice_connected: root.tr_voice_connected;
                 current_voice_channel: root.current_voice_channel;
-                tr_leave: root.tr_leave;
                 user_tag: root.user_tag;
                 user_display_name: root.user_display_name;
                 user_handle: root.user_handle;
@@ -1493,7 +1434,7 @@ export component AppWindow inherits Window {
                                         }
 
                                         Text {
-                                            text: root.is_screen_sharing ? root.tr_stop_screen_share : root.tr_start_screen_share;
+                                            text: root.is_screen_sharing ? Tr.stop_stream : Tr.start_stream;
                                             color: (root.is_screen_sharing ? AppTheme.text-on-accent : AppTheme.text-strong);
                                             font-size: TypeScale.body;
                                             font-weight: 600;
@@ -1592,7 +1533,7 @@ export component AppWindow inherits Window {
                                         }
 
                                         Text {
-                                            text: root.tr_view_text_chat;
+                                            text: Tr.view_text_chat;
                                             color: AppTheme.text-strong;
                                             font-size: TypeScale.body;
                                             font-weight: 600;
@@ -1637,7 +1578,7 @@ export component AppWindow inherits Window {
                                         }
 
                                         Text {
-                                            text: root.tr_leave_call;
+                                            text: Tr.leave_call;
                                             color: (btn_leave_ta.has-hover || btn_leave_ta.pressed ? AppTheme.text-on-accent : AppTheme.text-strong);
                                             font-size: TypeScale.body;
                                             font-weight: 600;
@@ -1693,7 +1634,7 @@ export component AppWindow inherits Window {
                                 spacing: 6px;
 
                                 Text {
-                                    text: root.tr_voice_connecting_title;
+                                    text: Tr.voice_connecting_title;
                                     color: AppTheme.text-strong;
                                     font-size: TypeScale.title;
                                     font-weight: 700;
@@ -1701,7 +1642,7 @@ export component AppWindow inherits Window {
                                 }
 
                                 Text {
-                                    text: root.tr_voice_connecting_desc;
+                                    text: Tr.voice_connecting_desc;
                                     color: AppTheme.text-muted;
                                     font-size: TypeScale.small;
                                     horizontal-alignment: center;
@@ -1712,7 +1653,7 @@ export component AppWindow inherits Window {
                                 alignment: center;
                                 Button {
                                     icon: @image-url("../assets/log-out.svg");
-                                    text: root.tr_cancel;
+                                    text: Tr.cancel;
                                     clicked => { root.leave_voice(); }
                                 }
                             }
@@ -1731,7 +1672,7 @@ export component AppWindow inherits Window {
                             spacing: 8px;
 
                             Text {
-                                text: root.tr_voice_participants_title + " (" + root.voice_participants.length + ")";
+                                text: Tr.voice_participants_title + " (" + root.voice_participants.length + ")";
                                 color: AppTheme.text-muted;
                                 font-size: TypeScale.caption;
                                 font-weight: 700;
@@ -1845,7 +1786,7 @@ export component AppWindow inherits Window {
                                                                     }
                                                                 }
                                                                 Text {
-                                                                    text: root.tr_live_badge;
+                                                                    text: Tr.live_badge;
                                                                     color: AppTheme.text-on-accent;
                                                                     font-size: TypeScale.micro;
                                                                     font-weight: 800;
@@ -2319,7 +2260,7 @@ export component AppWindow inherits Window {
                                                              padding-left: 6px;
                                                              padding-right: 6px;
                                                              Text {
-                                                                 text: root.tr_badge_you;
+                                                                 text: Tr.badge_you;
                                                                  color: AppTheme.text-on-accent;
                                                                  font-size: TypeScale.micro;
                                                                  font-weight: 800;
@@ -2785,7 +2726,7 @@ export component AppWindow inherits Window {
                                         VerticalLayout {
                                             alignment: center;
                                             Text {
-                                                text: root.tr_view_voice_room;
+                                                text: Tr.view_voice_room;
                                                 color: AppTheme.text-on-accent;
                                                 font-size: TypeScale.body;
                                                 font-weight: 600;
@@ -2825,7 +2766,6 @@ export component AppWindow inherits Window {
                         messages: root.messages;
                         has_more_older_messages: root.has_more_older_messages;
                         is_loading_older_messages: root.is_loading_older_messages;
-                        tr_replying_to: root.tr_replying_to;
                         scroll_trigger: root.scroll_to_bottom_trigger;
                         load_older_messages => { root.load_older_messages(); }
                         open_link(url) => { root.open_link(url); }
@@ -3281,7 +3221,7 @@ export component AppWindow inherits Window {
                                     x: 10px;
                                     width: parent.width - 20px;
                                     height: 100%;
-                                    text: root.tr_chat_placeholder_prefix + root.active_channel_name + "...";
+                                    text: Tr.chat_placeholder_prefix + root.active_channel_name + "...";
                                     color: AppTheme.text-subtle;
                                     font-family: ChatTypography.family;
                                     font-size: ChatTypography.body-size;
@@ -3570,40 +3510,17 @@ export component AppWindow inherits Window {
 
     // Settings overlay: backend state stays on AppWindow.
     if root.show_settings_modal: SettingsView {
-        tr_settings_title: root.tr_settings_title;
         app_version: root.app_version;
         settings_active_tab <=> root.settings_active_tab;
-        tr_settings_tab_voice: root.tr_settings_tab_voice;
-        tr_settings_tab_language: root.tr_settings_tab_language;
-        tr_settings_tab_keybinds: root.tr_settings_tab_keybinds;
-        tr_settings_tab_video_interface: root.tr_settings_tab_video_interface;
-        tr_settings_tab_security: root.tr_settings_tab_security;
-        tr_settings_tab_network_proxy: root.tr_settings_tab_network_proxy;
-        tr_settings_tab_updates: root.tr_settings_tab_updates;
-        tr_settings_output_device: root.tr_settings_output_device;
         output_devices: root.output_devices;
-        tr_settings_input_device: root.tr_settings_input_device;
         input_devices: root.input_devices;
         mic_volume <=> root.mic_volume;
-        tr_settings_threshold: root.tr_settings_threshold;
         vad_threshold <=> root.vad_threshold;
-        tr_settings_mic_level: root.tr_settings_mic_level;
         mic_level: root.mic_level;
         is_testing_mic: root.is_testing_mic;
-        tr_settings_btn_test_stop: root.tr_settings_btn_test_stop;
-        tr_settings_btn_test_start: root.tr_settings_btn_test_start;
         languages: root.languages;
-        tr_keybind_mute_title: root.tr_keybind_mute_title;
-        tr_keybind_mute_desc: root.tr_keybind_mute_desc;
         recording_keybind_for: root.recording_keybind_for;
-        tr_keybind_recording_prompt: root.tr_keybind_recording_prompt;
         keybind_mute_str: root.keybind_mute_str;
-        tr_keybind_btn_record: root.tr_keybind_btn_record;
-        tr_keybind_btn_clear: root.tr_keybind_btn_clear;
-        tr_keybind_guide_title: root.tr_keybind_guide_title;
-        tr_keybind_guide_desc: root.tr_keybind_guide_desc;
-        tr_keybind_deafen_title: root.tr_keybind_deafen_title;
-        tr_keybind_deafen_desc: root.tr_keybind_deafen_desc;
         keybind_deafen_str: root.keybind_deafen_str;
         noise_suppression_options: root.noise_suppression_options;
         echo_cancellation: root.echo_cancellation;
@@ -3636,7 +3553,6 @@ export component AppWindow inherits Window {
         proxy_test_is_success: root.proxy_test_is_success;
         update_check_feedback: root.update_check_feedback;
         is_checking_update: root.is_checking_update;
-        tr_settings_done: root.tr_settings_done;
         close_settings => { root.close_settings(); }
         select_output_device(arg0) => { root.select_output_device(arg0); }
         select_input_device(arg0) => { root.select_input_device(arg0); }
