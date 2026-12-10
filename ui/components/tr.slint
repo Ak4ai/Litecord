@@ -91,6 +91,7 @@ export global Tr {
 
     in-out property <string> web_share_start: "Share on web";
     in-out property <string> watch_stream: "Watch";
+    in-out property <string> stream_connecting: "Connecting…";
     in-out property <string> web_share_stop: "Stop web";
     in-out property <string> web_share_connecting: "Connecting…";
     in-out property <string> web_share_copy: "Copy link";
@@ -130,6 +131,10 @@ export global Tr {
     in-out property <string> webcam_native: "The webcam will stream using your device's native resolution and frame rate.";
     in-out property <string> stream_pc_audio: "Stream Computer / Window Audio";
     in-out property <string> stream_pc_audio_desc: "Includes the app or game sound during the stream";
+    in-out property <string> stream_go_live: "Go Live on Discord";
+    in-out property <string> stream_go_live_desc: "Official Discord apps can watch too";
+    in-out property <string> go_live_unlock: "Unlock Go Live Nitro limit";
+    in-out property <string> go_live_unlock_desc: "Off: Go Live sends at most 720p 30fps, like an account without Nitro. On: sends the chosen quality (up to 1080p 60fps) without Nitro; Discord may act against the account. At your own risk.";
     in-out property <string> browser_stream: "Streaming Browser (Videos / DRM)";
     in-out property <string> browser_stream_desc: "Opens the browser without black-screen locks to watch with friends";
     in-out property <string> open: "Open";
@@ -196,6 +201,8 @@ export global Tr {
     in-out property <string> economy_notice: "Reduced Preview Notice";
     in-out property <string> economy_notice_desc: "Shows the warning pill in your own preview when the stream starts, telling you the frame rate is reduced to save resources.";
     in-out property <string> perf_monitor: "Performance Monitor (CPU / RAM / GPU)";
+    in-out property <string> member_list: "Server member list";
+    in-out property <string> member_list_desc: "Shows a thin column of member pictures to the right of the chat; hover it to see names. Offline members are faded.";
     in-out property <string> net_diag_title: "Network diagnostics";
     in-out property <string> net_diag_desc: "Checks whether screen sharing with someone on another network can connect directly from here. “Copy report” puts the details on the clipboard for a bug report.";
     in-out property <string> net_diag_run: "Test network";
@@ -338,4 +345,14 @@ export global Tr {
     in-out property <string> event_view: "View event";
     in-out property <string> event_live: "Happening now";
     in-out property <string> event_interested: "{} interested";
+    in-out property <string> onboarding_title: "Welcome!";
+    in-out property <string> onboarding_subtitle: "Answer a few questions so we can set up your channels and roles. You can change this later.";
+    in-out property <string> onboarding_single: "Select one";
+    in-out property <string> onboarding_multi: "Select all that apply";
+    in-out property <string> onboarding_required: "Required";
+    in-out property <string> onboarding_finish: "Finish";
+    in-out property <string> onboarding_skip: "Skip for now";
+    in-out property <string> onboarding_saving: "Saving…";
+    in-out property <string> onboarding_error: "Could not save your answers. Please try again.";
+    in-out property <string> onboarding_required_error: "Answer the required questions before finishing.";
 }

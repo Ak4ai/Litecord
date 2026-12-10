@@ -8,16 +8,20 @@ edit the script and re-run. Checked rows belong to a tracking task in
 
 | status | file:line | excerpt |
 |---|---|---|
-| [ ] | src/audio/engine.rs:39 | info!("Buffer de voz Linux aceito: {} frames ({})", frames, if input { "entrada" } else {  |
-| [ ] | src/audio/engine.rs:43 | log::warn!("Buffer de voz Linux de {} frames recusado ({error}); usando padrão do driver", |
-| [ ] | src/audio/engine.rs:170 | info!("🧪 [TEST MIC] Tom sintético no lugar do microfone."); |
-| [ ] | src/audio/engine.rs:184 | log::warn!("🎙️ Não foi possível abrir o microfone."); |
-| [ ] | src/audio/engine.rs:212 | info!("🧪 [TEST MIC] Capturando a saída padrão por loopback como microfone: {}", out.name() |
+| [ ] | src/audio/engine.rs:41 | log::warn!("LITECORD_VOICE_OUT_FRAMES={frames} é menor que {MIN_VOICE_OUT_FRAMES} frames;  |
+| [ ] | src/audio/engine.rs:88 | info!("Buffer de voz Linux: padrão do driver ({kind})"); |
+| [ ] | src/audio/engine.rs:106 | log::warn!("Buffer de voz Linux de {} frames recusado ({error}); usando padrão do driver", |
+| [ ] | src/audio/engine.rs:356 | info!("🧪 [TEST MIC] Tom sintético no lugar do microfone."); |
+| [ ] | src/audio/engine.rs:370 | log::warn!("🎙️ Não foi possível abrir o microfone."); |
+| [ ] | src/audio/engine.rs:449 | info!("🧪 [TEST MIC] Capturando a saída padrão por loopback como microfone: {}", out.name() |
+| [ ] | src/audio/engine.rs:638 | log::error!("❌ [LOOPBACK] Erro ao obter config de saída para '{}'", target_dev_name); |
 | [ ] | src/audio/sound_effects.rs:42 | warn!("⚠️ [SOUND EFFECTS] Falha na reprodução CPAL ({:?}), tentando fallback nativo...", e |
 | [ ] | src/audio/wasapi_loopback.rs:288 | info!("🛡️ [WASAPI LOOPBACK] Configurando captura de áudio excluindo PID do Litecord ({}) d |
 | [ ] | src/auth/remote_auth.rs:133 | info!("📱 Iniciando sessão de Login por QR Code (Discord Remote Auth v2)..."); |
 | [ ] | src/auth/remote_auth.rs:160 | info!("🚫 Sessão de QR Code cancelada pelo usuário."); |
-| [ ] | src/automation.rs:63 | warn!("🤖 [AUTOMATION] Não foi possível escutar em 127.0.0.1:{}: {:?}", port, e); |
+| [ ] | src/auth/vault.rs:345 | log::warn!("Não foi possível criptografar as contas salvas; nada foi gravado em disco."); |
+| [ ] | src/auth/vault.rs:349 | log::warn!("Não foi possível gravar as contas salvas em {:?}", primary_path); |
+| [ ] | src/automation.rs:64 | warn!("🤖 [AUTOMATION] Não foi possível escutar em 127.0.0.1:{}: {:?}", port, e); |
 | [ ] | src/bin/audio_test.rs:27 | println!("❌ ERRO: Arquivo .litecord_token não encontrado."); |
 | [ ] | src/bin/audio_test.rs:264 | println!("🎉 IP Público descoberto: {}:{}", my_pub_ip, my_pub_port); |
 | [ ] | src/bin/audio_test.rs:268 | Ok(Err(e)) => println!(" Erro na recepção UDP: {:?}", e), |
@@ -108,84 +112,104 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/encoder/wmf.rs:340 | warn!("⚠️ [WMF GPU ENGINE] Não foi possível mudar para {}x{}: {}", w, h, e); |
 | [ ] | src/encoder/wmf.rs:395 | warn!("🐢 [WMF GPU ENGINE] Quadro lento: {:.1} ms só esperando o codificador liberar entrad |
 | [ ] | src/encoder/wmf.rs:409 | warn!("🐢 [WMF GPU ENGINE] Quadro lento: {:.1} ms (eventos {:.1} | cópia {:.1} | ProcessInp |
-| [ ] | src/gateway/client.rs:265 | warn!("⚠️ [VOICE WATCHDOG] Detectado estado fantasma/timeout na Gateway! Forçando reset OP |
-| [ ] | src/gateway/client.rs:310 | info!("Reconectando à Gateway v9 do Discord para retomar a sessão..."); |
-| [ ] | src/gateway/client.rs:317 | info!("Conexão WebSocket estabelecida com sucesso!"); |
-| [ ] | src/gateway/client.rs:341 | warn!("🤖 [AUTOMATION] Conexão com a Gateway abandonada (teste de queda)"); |
-| [ ] | src/gateway/client.rs:447 | info!("🔁 [GATEWAY] Discord pediu reconexão; a sessão será retomada."); |
-| [ ] | src/gateway/client.rs:453 | warn!("⚠️ [GATEWAY] Sessão inválida; será aberta uma nova."); |
-| [ ] | src/gateway/client.rs:457 | warn!("⚠️ [GATEWAY] Sessão inválida, mas ainda retomável."); |
-| [ ] | src/gateway/client.rs:472 | info!("✅ [GATEWAY] Sessão retomada; chamada de voz e transmissão continuam."); |
-| [ ] | src/gateway/client.rs:480 | warn!("Gateway fechou a conexão (Close Frame): {:?}", close_frame); |
-| [ ] | src/gateway/client.rs:498 | warn!("⚠️ [GATEWAY] Conexão com o Discord perdida. Tentando reconectar automaticamente em  |
-| [ ] | src/gateway/client.rs:578 | info!("📌 [READY] Pré-carregado estado de voz: User {} -> Canal {}", u_id, c_str); |
-| [ ] | src/gateway/client.rs:615 | info!("📌 [READY_SUPPLEMENTAL] Estado de voz pré-carregado: User {} -> Canal {}", u_id, c_s |
-| [ ] | src/gateway/client.rs:641 | info!("📌 [READY_SUPPLEMENTAL] Estado de voz pré-carregado: User {} -> Canal {}", u_id, c_s |
-| [ ] | src/gateway/client.rs:788 | info!("🚪 [VOICE_STATE_UPDATE] Saída do canal de voz confirmada pelo Discord."); |
-| [ ] | src/gateway/client.rs:790 | info!("🛡️ [VOICE_STATE_UPDATE] Ignorando evento de desconexão de outra guild ({:?}) enquan |
-| [ ] | src/gateway/client.rs:1027 | info!("📌 [GUILD_CREATE] Pré-carregado estado de voz: User {} -> Canal {}", uid, cid_str); |
-| [ ] | src/gateway/types.rs:438 | info!("⚙️ Carregadas configurações de volume e prioridade salvas para {} usuários", map.le |
-| [ ] | src/gateway/voice.rs:63 | info!("🔄 [VOICE GATEWAY] Reconectando à Voice Gateway (sessão {})...", my_session_id); |
-| [ ] | src/gateway/voice.rs:69 | info!("Conexão WebSocket com Voice Gateway estabelecida!"); |
-| [ ] | src/gateway/voice.rs:258 | warn!("Usando fallback HTTP para IP público: {}:{}", my_pub_ip, my_pub_port); |
-| [ ] | src/gateway/voice.rs:267 | error!("CRÍTICO: Não foi possível determinar o IP público local!"); |
-| [ ] | src/gateway/voice.rs:270 | info!("UDP IP Discovery Concluído! IP: {}:{}", my_pub_ip, my_pub_port); |
-| [ ] | src/gateway/voice.rs:319 | info!("🎧 Loop UDP de recepção de voz INICIADO (Session ID={})!", rx_session_id); |
-| [ ] | src/gateway/voice.rs:487 | info!("🔓 [DAVE] Tocando pacotes sem DAVE durante a transição para a versão 0 ({} até agora |
-| [ ] | src/gateway/voice.rs:644 | info!("Loop de recepção de voz (ID={}) encerrado.", rx_session_id); |
-| [ ] | src/gateway/voice.rs:682 | warn!("Nenhum dispositivo de saída de áudio encontrado! Aguardando..."); |
-| [ ] | src/gateway/voice.rs:691 | info!("🔊 Dispositivo de saída de áudio disponível novamente."); |
-| [ ] | src/gateway/voice.rs:697 | warn!("Falha ao obter config de saída: {:?}", e); |
-| [ ] | src/gateway/voice.rs:704 | info!("Saída de Áudio (Speaker): {}Hz, {} canal(is), formato={:?} (Dispositivo: {})", |
-| [ ] | src/gateway/voice.rs:898 | warn!("Erro no stream de saída F32: {:?}", err); |
-| [ ] | src/gateway/voice.rs:1070 | warn!("Erro no stream de saída I16: {:?}", err); |
-| [ ] | src/gateway/voice.rs:1077 | warn!("Formato de saída não suportado: {:?}", config.sample_format()); |
-| [ ] | src/gateway/voice.rs:1086 | warn!("Falha ao iniciar stream de saída: {:?}", e); |
-| [ ] | src/gateway/voice.rs:1090 | info!("🔊 Stream de Saída de Áudio (Speaker) ATIVO! Reproduzindo vozes dos outros usuários. |
-| [ ] | src/gateway/voice.rs:1107 | warn!("🔊 Saída de áudio {}: recriando o stream.", |
-| [ ] | src/gateway/voice.rs:1122 | warn!("🧪 [TEST] Stream de saída interrompido (falha simulada do dispositivo)."); |
-| [ ] | src/gateway/voice.rs:1126 | info!("Stream de saída encerrado (sessão expirada)."); |
-| [ ] | src/gateway/voice.rs:1131 | info!("🔄 Dispositivo de saída alterado de '{}' para '{}' durante a chamada! Reconfigurando |
-| [ ] | src/gateway/voice.rs:1138 | warn!("Falha ao criar stream de saída: {:?}", e); |
-| [ ] | src/gateway/voice.rs:1143 | info!("Loop principal de áudio de saída encerrado."); |
-| [ ] | src/gateway/voice.rs:1163 | info!("Chave secreta recebida! Iniciando transmissão de áudio..."); |
-| [ ] | src/gateway/voice.rs:1212 | info!("Sessão de voz antiga (ID={}) encerrada, saindo do loop UDP!", my_session_id); |
-| [ ] | src/gateway/voice.rs:1506 | info!("DAVE OP 19: Enviado OP 5 Speaking para sincronizar SSRC {} na transição de época!", |
-| [ ] | src/gateway/voice.rs:1537 | info!("DAVE OP 22: Enviado OP 5 Speaking para sincronizar SSRC {} na transição de época!", |
-| [ ] | src/gateway/voice.rs:1737 | info!("Voice Gateway conexão fechada pelo servidor: {:?}", frame); |
-| [ ] | src/gateway/voice.rs:1741 | warn!("🔇 [VOICE GATEWAY] Fechamento definitivo ({}): a sessão {} não será reconectada.", c |
-| [ ] | src/gateway/voice.rs:1756 | info!("Sessão de voz {} finalizada pelo usuário.", my_session_id); |
-| [ ] | src/gateway/voice.rs:1764 | warn!("⚠️ [VOICE GATEWAY] Conexão com Voice Gateway temporariamente perdida. Reconectando  |
-| [ ] | src/gateway/voice.rs:1923 | warn!("DAVE: não foi possível recriar a sessão: {:?}", e); |
-| [ ] | src/gateway/voice.rs:1937 | warn!("DAVE: transição {} inválida avisada (op=31) e novo KeyPackage enviado.", transition |
-| [ ] | src/main.rs:456 | info!("[DeepSleep] Restauração acionada via Tray — acordando UI."); |
-| [ ] | src/main.rs:564 | log::warn!("Tentativa de abrir link não-HTTP rejeitada por segurança: {}", url); |
-| [ ] | src/main.rs:568 | info!("Abrindo link seguro no navegador padrão: {}", url); |
-| [ ] | src/main.rs:607 | info!("📺 Desanexando transmissão de vídeo para janela Popout! User ID: {}, Nome: {}", uid, |
-| [ ] | src/main.rs:804 | info!("👻 Modo Intangível ATIVADO no popup (cliques atravessam para os jogos/apps)!"); |
-| [ ] | src/main.rs:806 | info!("🖱️ Modo Intangível DESATIVADO no popup (janela volta a receber cliques)."); |
-| [ ] | src/main.rs:845 | info!("📺 Fechando janela Popout e reanexando transmissão à sala principal!"); |
-| [ ] | src/main.rs:1078 | info!("🛑 Encerrando transmissão de tela P2P..."); |
-| [ ] | src/main.rs:1139 | info!("▶️ Iniciando transmissão P2P (tab={}, screen_idx={}, {} @ {} FPS, hwnd={}, cam={:?} |
-| [ ] | src/main.rs:1267 | info!("🌐 Abrindo navegador em modo de transmissão (sem travas DRM)..."); |
-| [ ] | src/main.rs:1293 | info!("🚀 Navegador para transmissão iniciado com sucesso via {}", exe); |
-| [ ] | src/main.rs:1421 | info!("👁️ Ocultando stream de vídeo do usuário {}", uid); |
-| [ ] | src/main.rs:1448 | info!("👁️ Reexibindo stream de vídeo do usuário {}", uid); |
-| [ ] | src/main.rs:2177 | info!("🧪 [TEST MIC] Botão 'Se Ouvir' alternado para: {}", now_testing); |
-| [ ] | src/main.rs:2195 | info!("🎧 [TEST MIC] Iniciando saída de loopback para: '{}'", cur_output); |
-| [ ] | src/main.rs:2197 | info!("🎧 [TEST MIC] Stream de saída criado com sucesso!"); |
-| [ ] | src/main.rs:2217 | info!("🌐 Idioma alterado para: {:?} (código: {})", selected, code.as_str()); |
-| [ ] | src/main.rs:2226 | info!("⌨️ [KEYBINDS] Modo gravação alterado para target: {}", target); |
-| [ ] | src/main.rs:2544 | info!("Usuário solicitou desconexão da sala de voz..."); |
-| [ ] | src/main.rs:3127 | warn!("⚠️ Erro na sessão de QR Auth: {}", err); |
-| [ ] | src/main.rs:3261 | warn!("Conta {} não encontrada no cofre.", acc_id_str); |
-| [ ] | src/main.rs:3540 | error!("Falha na validação do Token: {}", err_msg); |
-| [ ] | src/main.rs:3640 | warn!("⚠️ Proxy ativo ({}) inacessível no início da aplicação: {}", net.proxy_mode, e); |
-| [ ] | src/main.rs:3699 | info!("Nenhum token salvo em disco. Iniciando sessão de QR Code..."); |
-| [ ] | src/main.rs:4360 | info!("[DeepSleep] Memória RAM compactada e liberada (minimize to tray)!"); |
-| [ ] | src/main.rs:4450 | info!("[DeepSleep] Memória RAM compactada e liberada ao minimizar!"); |
-| [ ] | src/main.rs:4501 | info!("🚪 Desconectando UI do canal de voz (sessão encerrada/deslocada por outro cliente)") |
-| [ ] | src/main.rs:4518 | info!("🧹 [MEMÓRIA] Faxina pós-login concluída."); |
+| [ ] | src/gateway/client.rs:315 | warn!("🎧 [VOICE] Reconstruindo a sessão de voz de '{}' após perda de mídia...", target_cid |
+| [ ] | src/gateway/client.rs:335 | warn!("🎧 [VOICE] Gateway principal indisponível; nova tentativa de reconstrução em instant |
+| [ ] | src/gateway/client.rs:363 | warn!("🎧 [VOICE] Não foi possível reentrar no canal após a reconstrução; tentando de novo. |
+| [ ] | src/gateway/client.rs:453 | warn!("⚠️ [VOICE WATCHDOG] Detectado estado fantasma/timeout na Gateway! Forçando reset OP |
+| [ ] | src/gateway/client.rs:498 | info!("Reconectando à Gateway v9 do Discord para retomar a sessão..."); |
+| [ ] | src/gateway/client.rs:510 | info!("Conexão WebSocket estabelecida com sucesso!"); |
+| [ ] | src/gateway/client.rs:535 | warn!("🤖 [AUTOMATION] Conexão com a Gateway abandonada (teste de queda)"); |
+| [ ] | src/gateway/client.rs:641 | info!("🔁 [GATEWAY] Discord pediu reconexão; a sessão será retomada."); |
+| [ ] | src/gateway/client.rs:647 | warn!("⚠️ [GATEWAY] Sessão inválida; será aberta uma nova."); |
+| [ ] | src/gateway/client.rs:651 | warn!("⚠️ [GATEWAY] Sessão inválida, mas ainda retomável."); |
+| [ ] | src/gateway/client.rs:666 | info!("✅ [GATEWAY] Sessão retomada; chamada de voz e transmissão continuam."); |
+| [ ] | src/gateway/client.rs:674 | warn!("Gateway fechou a conexão (Close Frame): {:?}", close_frame); |
+| [ ] | src/gateway/client.rs:692 | warn!("⚠️ [GATEWAY] Conexão com o Discord perdida. Tentando reconectar automaticamente em  |
+| [ ] | src/gateway/client.rs:773 | info!("📌 [READY] Pré-carregado estado de voz: User {} -> Canal {}", u_id, c_str); |
+| [ ] | src/gateway/client.rs:812 | info!("📌 [READY_SUPPLEMENTAL] Estado de voz pré-carregado: User {} -> Canal {}", u_id, c_s |
+| [ ] | src/gateway/client.rs:839 | info!("📌 [READY_SUPPLEMENTAL] Estado de voz pré-carregado: User {} -> Canal {}", u_id, c_s |
+| [ ] | src/gateway/client.rs:988 | info!("🚪 [VOICE_STATE_UPDATE] Saída do canal de voz confirmada pelo Discord."); |
+| [ ] | src/gateway/client.rs:990 | info!("🛡️ [VOICE_STATE_UPDATE] Ignorando evento de desconexão de outra guild ({:?}) enquan |
+| [ ] | src/gateway/client.rs:1321 | info!("📌 [GUILD_CREATE] Pré-carregado estado de voz: User {} -> Canal {}", uid, cid_str); |
+| [ ] | src/gateway/types.rs:493 | info!("⚙️ Carregadas configurações de volume e prioridade salvas para {} usuários", map.le |
+| [ ] | src/gateway/voice.rs:130 | info!("🔌 [VOICE GATEWAY TCP] Conectando ao endereço IP: {}...", addr); |
+| [ ] | src/gateway/voice.rs:143 | warn!("⏱️ [VOICE GATEWAY TCP] Timeout (1.5s) ao conectar a {} (possível rota IPv6 quebrada |
+| [ ] | src/gateway/voice.rs:177 | info!("Iniciando nova sessão de voz ID={}", my_session_id); |
+| [ ] | src/gateway/voice.rs:194 | info!("🔄 [VOICE GATEWAY] Reconectando à Voice Gateway (sessão {})...", my_session_id); |
+| [ ] | src/gateway/voice.rs:200 | info!("Conexão WebSocket com Voice Gateway estabelecida!"); |
+| [ ] | src/gateway/voice.rs:312 | warn!("⚠️ [VOICE] O servidor só ofereceu o modo '{}'; o áudio usa AES-256-GCM.", selected_ |
+| [ ] | src/gateway/voice.rs:350 | warn!("🎧 [VOICE] Endereço local mudou ({} -> {}); reconstruindo a sessão de voz...", |
+| [ ] | src/gateway/voice.rs:386 | warn!("🎧 [VOICE] Sem áudio recebido há {}s com {} pessoa(s) no canal; reconstruindo a sess |
+| [ ] | src/gateway/voice.rs:477 | warn!("Usando fallback HTTP para IP público: {}:{}", my_pub_ip, my_pub_port); |
+| [ ] | src/gateway/voice.rs:486 | error!("CRÍTICO: Não foi possível determinar o IP público local!"); |
+| [ ] | src/gateway/voice.rs:489 | info!("UDP IP Discovery Concluído! IP: {}:{}", my_pub_ip, my_pub_port); |
+| [ ] | src/gateway/voice.rs:538 | info!("🎧 Loop UDP de recepção de voz INICIADO (Session ID={})!", rx_session_id); |
+| [ ] | src/gateway/voice.rs:707 | info!("🔓 [DAVE] Tocando pacotes sem DAVE durante a transição para a versão 0 ({} até agora |
+| [ ] | src/gateway/voice.rs:864 | info!("Loop de recepção de voz (ID={}) encerrado.", rx_session_id); |
+| [ ] | src/gateway/voice.rs:902 | warn!("Nenhum dispositivo de saída de áudio encontrado! Aguardando..."); |
+| [ ] | src/gateway/voice.rs:911 | info!("🔊 Dispositivo de saída de áudio disponível novamente."); |
+| [ ] | src/gateway/voice.rs:917 | warn!("Falha ao obter config de saída para o dispositivo"); |
+| [ ] | src/gateway/voice.rs:924 | info!("Saída de Áudio (Speaker): {}Hz, {} canal(is), formato={:?} (Dispositivo: {})", |
+| [ ] | src/gateway/voice.rs:1155 | warn!("Erro no stream de saída F32 (#{}): {:?}", total, err); |
+| [ ] | src/gateway/voice.rs:1356 | warn!("Erro no stream de saída I16 (#{}): {:?}", total, err); |
+| [ ] | src/gateway/voice.rs:1364 | warn!("Formato de saída não suportado: {:?}", config.sample_format()); |
+| [ ] | src/gateway/voice.rs:1373 | warn!("Falha ao iniciar stream de saída: {:?}", e); |
+| [ ] | src/gateway/voice.rs:1377 | info!("🔊 Stream de Saída de Áudio (Speaker) ATIVO! Reproduzindo vozes dos outros usuários. |
+| [ ] | src/gateway/voice.rs:1401 | warn!("🔊 Saída de áudio {}: recriando o stream.", |
+| [ ] | src/gateway/voice.rs:1416 | warn!("🧪 [TEST] Stream de saída interrompido (falha simulada do dispositivo)."); |
+| [ ] | src/gateway/voice.rs:1420 | info!("Stream de saída encerrado (sessão expirada)."); |
+| [ ] | src/gateway/voice.rs:1425 | info!("🔄 Dispositivo de saída alterado de '{}' para '{}' durante a chamada! Reconfigurando |
+| [ ] | src/gateway/voice.rs:1432 | warn!("Falha ao criar stream de saída: {:?}", e); |
+| [ ] | src/gateway/voice.rs:1437 | info!("Loop principal de áudio de saída encerrado."); |
+| [ ] | src/gateway/voice.rs:1457 | info!("Chave secreta recebida! Iniciando transmissão de áudio..."); |
+| [ ] | src/gateway/voice.rs:1506 | info!("Sessão de voz antiga (ID={}) encerrada, saindo do loop UDP!", my_session_id); |
+| [ ] | src/gateway/voice.rs:1837 | info!("DAVE OP 19: Enviado OP 5 Speaking para sincronizar SSRC {} na transição de época!", |
+| [ ] | src/gateway/voice.rs:1868 | info!("DAVE OP 22: Enviado OP 5 Speaking para sincronizar SSRC {} na transição de época!", |
+| [ ] | src/gateway/voice.rs:2068 | info!("Voice Gateway conexão fechada pelo servidor: {:?}", frame); |
+| [ ] | src/gateway/voice.rs:2072 | warn!("🔇 [VOICE GATEWAY] Fechamento definitivo ({}): a sessão {} não será reconectada.", c |
+| [ ] | src/gateway/voice.rs:2089 | info!("Sessão de voz {} finalizada pelo usuário.", my_session_id); |
+| [ ] | src/gateway/voice.rs:2097 | warn!("⚠️ [VOICE GATEWAY] Conexão com Voice Gateway temporariamente perdida. Reconectando  |
+| [ ] | src/gateway/voice.rs:2256 | warn!("DAVE: não foi possível recriar a sessão: {:?}", e); |
+| [ ] | src/gateway/voice.rs:2270 | warn!("DAVE: transição {} inválida avisada (op=31) e novo KeyPackage enviado.", transition |
+| [ ] | src/main.rs:512 | info!("[DeepSleep] Restauração acionada via Tray — acordando UI."); |
+| [ ] | src/main.rs:621 | log::warn!("Tentativa de abrir link não-HTTP rejeitada por segurança: {}", url); |
+| [ ] | src/main.rs:625 | info!("Abrindo link seguro no navegador padrão: {}", url); |
+| [ ] | src/main.rs:738 | info!("📺 Desanexando transmissão de vídeo para janela Popout! User ID: {}, Nome: {}", uid, |
+| [ ] | src/main.rs:938 | info!("👻 Modo Intangível ATIVADO no popup (cliques atravessam para os jogos/apps)!"); |
+| [ ] | src/main.rs:940 | info!("🖱️ Modo Intangível DESATIVADO no popup (janela volta a receber cliques)."); |
+| [ ] | src/main.rs:979 | info!("📺 Fechando janela Popout e reanexando transmissão à sala principal!"); |
+| [ ] | src/main.rs:1219 | info!("🛑 Encerrando transmissão de tela P2P..."); |
+| [ ] | src/main.rs:1296 | info!("▶️ Iniciando transmissão P2P (tab={}, screen_idx={}, {} @ {} FPS, hwnd={}, cam={:?} |
+| [ ] | src/main.rs:1352 | info!("🎬 [GO LIVE] Pedindo transmissão nativa no canal {} (guild={:?})", cid, gid_opt); |
+| [ ] | src/main.rs:1435 | info!("🌐 Abrindo navegador em modo de transmissão (sem travas DRM)..."); |
+| [ ] | src/main.rs:1461 | info!("🚀 Navegador para transmissão iniciado com sucesso via {}", exe); |
+| [ ] | src/main.rs:1590 | info!("👁️ Ocultando stream de vídeo do usuário {}", uid); |
+| [ ] | src/main.rs:1625 | info!("👁️ Reexibindo stream de vídeo do usuário {}", uid); |
+| [ ] | src/main.rs:2410 | info!("🧪 [TEST MIC] Botão 'Se Ouvir' alternado para: {}", now_testing); |
+| [ ] | src/main.rs:2428 | info!("🎧 [TEST MIC] Iniciando saída de loopback para: '{}'", cur_output); |
+| [ ] | src/main.rs:2430 | info!("🎧 [TEST MIC] Stream de saída criado com sucesso!"); |
+| [ ] | src/main.rs:2450 | info!("🌐 Idioma alterado para: {:?} (código: {})", selected, code.as_str()); |
+| [ ] | src/main.rs:2459 | info!("⌨️ [KEYBINDS] Modo gravação alterado para target: {}", target); |
+| [ ] | src/main.rs:2808 | info!("Usuário solicitou desconexão da sala de voz..."); |
+| [ ] | src/main.rs:3404 | warn!("⚠️ Erro na sessão de QR Auth: {}", err); |
+| [ ] | src/main.rs:3538 | warn!("Conta {} não encontrada no cofre.", acc_id_str); |
+| [ ] | src/main.rs:3817 | error!("Falha na validação do Token: {}", err_msg); |
+| [ ] | src/main.rs:3917 | warn!("⚠️ Proxy ativo ({}) inacessível no início da aplicação: {}", net.proxy_mode, e); |
+| [ ] | src/main.rs:3976 | info!("Nenhum token salvo em disco. Iniciando sessão de QR Code..."); |
+| [ ] | src/main.rs:4778 | info!("[DeepSleep] Memória RAM compactada e liberada (minimize to tray)!"); |
+| [ ] | src/main.rs:4868 | info!("[DeepSleep] Memória RAM compactada e liberada ao minimizar!"); |
+| [ ] | src/main.rs:4902 | info!("Solicitação nativa de fechamento da janela recebida (Alt+F4 / Taskbar)..."); |
+| [ ] | src/main.rs:4939 | info!("🚪 Desconectando UI do canal de voz (sessão encerrada/deslocada por outro cliente)") |
+| [ ] | src/main.rs:4957 | info!("🧹 [MEMÓRIA] Faxina pós-login concluída."); |
+| [ ] | src/native_video/sender.rs:223 | info!("🔊 [GO LIVE TX] áudio da transmissão: {} pacotes", sent); |
+| [ ] | src/native_video/sender.rs:325 | info!("🛑 [GO LIVE TX] Worker de envio de vídeo finalizado."); |
+| [ ] | src/native_video/sender.rs:422 | info!("✅ [GO LIVE TX] Transmissão nativa ativa key={}", stream_key_clone); |
+| [ ] | src/native_video/stream.rs:306 | log::warn!("🎬 [GO LIVE] Conexão encerrada: {}", error); |
+| [ ] | src/native_video/stream.rs:323 | log::info!("🛑 [GO LIVE] Visualização encerrada key={}", stream_key); |
+| [ ] | src/native_video/stream.rs:480 | log::info!("🎬 [GO LIVE] codec de vídeo negociado: {}", codec); |
+| [ ] | src/native_video/stream.rs:828 | log::info!("🎬 [GO LIVE TX] sessão pronta: mode={:?} dave={}", value["d"]["mode"].as_str(), |
+| [ ] | src/native_video/stream.rs:950 | log::warn!("🎬 [GO LIVE TX] Discord fechou a conexão: {:?}", frame); |
+| [ ] | src/native_video/stream.rs:959 | log::info!("🛑 [GO LIVE TX] Conexão emissora encerrada key={}", stream_key); |
 | [ ] | src/screen_capture/audio_loopback.rs:79 | info!("🔊 [STREAM PLAYBACK] Inicializando subsistema de saída de áudio para stream..."); |
 | [ ] | src/screen_capture/audio_loopback.rs:130 | warn!("⚠️ [STREAM PLAYBACK] Nenhum dispositivo de saída encontrado!"); |
 | [ ] | src/screen_capture/audio_loopback.rs:231 | info!("🔊 [STREAM PLAYBACK] Saída de áudio ATIVA no dispositivo '{}' ({}Hz, {} canais, form |
@@ -197,7 +221,7 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/screen_capture/audio_loopback.rs:610 | warn!("⚠️ [LOOPBACK TX] Falha ao obter configuração para '{}': {:?}", dev_name, e); |
 | [ ] | src/screen_capture/audio_loopback.rs:665 | warn!("Formato de áudio não suportado para '{}'", dev_name); |
 | [ ] | src/screen_capture/audio_loopback.rs:685 | warn!("⚠️ [LOOPBACK TX] Falha ao ativar stream de áudio em todos os dispositivos disponíve |
-| [ ] | src/screen_capture/audio_loopback.rs:797 | info!("🔊 [LOOPBACK TX] Captura de áudio da transmissão finalizada."); |
+| [ ] | src/screen_capture/audio_loopback.rs:803 | info!("🔊 [LOOPBACK TX] Captura de áudio da transmissão finalizada."); |
 | [ ] | src/screen_capture/gpu_capture.rs:315 | warn!("⚠️ [CAPTURA GPU] Não foi possível criar o dispositivo na {}: {}", gpu.name, e); |
 | [ ] | src/screen_capture/gpu_capture.rs:338 | Err(e) => warn!("⚠️ [CAPTURA GPU] DXGI indisponível na {} ({}); usando WGC", gpu.name, e), |
 | [ ] | src/screen_capture/gpu_capture.rs:340 | None => warn!("⚠️ [CAPTURA GPU] Monitor não encontrado entre as saídas da {}; usando WGC", |
@@ -210,6 +234,9 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/screen_capture/gpu_encode_worker.rs:76 | warn!("🐢 [GPU ENCODE] Último segundo: {} quadros codificados, {} descartados por o codific |
 | [ ] | src/screen_capture/gpu_tx.rs:369 | log::warn!("🎞️ [GPU TX] Transmissão volta a passar pela CPU: {}", why); |
 | [ ] | src/screen_capture/hw_decode/device.rs:32 | log::info!("🎞️ [GPU VIDEO] Dispositivo da GPU liberado (ninguém assiste pela GPU)"); |
+| [ ] | src/screen_capture/hw_decode/gst.rs:77 | Some(a) => log::info!("🎞️ [GSTREAMER] Decodificador de hardware disponível: {}", a.decoder |
+| [ ] | src/screen_capture/hw_decode/gst.rs:78 | None => log::info!("🎞️ [GSTREAMER] Sem GStreamer com decodificador H.264 de hardware; tran |
+| [ ] | src/screen_capture/hw_decode/gst.rs:114 | log::warn!("🎞️ [GSTREAMER] Decodificador '{}' não encontrado", wanted); |
 | [ ] | src/screen_capture/manager.rs:195 | info!("🛑 Parando captura e transmissão de tela P2P..."); |
 | [ ] | src/screen_capture/manager.rs:261 | warn!("Transmissão de tela já está em execução."); |
 | [ ] | src/screen_capture/manager.rs:311 | info!("🖥️ Iniciando transmissão P2P H.264 ({}x{} @ {} FPS, screen_idx={}, hwnd={}, cam={:? |
@@ -223,24 +250,24 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/screen_capture/manager.rs:711 | warn!("⚠️ [CAMERA WORKER] Câmera índice {} fora do alcance de dispositivos disponíveis", c |
 | [ ] | src/screen_capture/manager.rs:716 | warn!("⚠️ [CAMERA WORKER] Erro ao listar dispositivos de câmera: {:?}", e); |
 | [ ] | src/screen_capture/manager.rs:1021 | info!("📶 [ABR] Taxa da transmissão: {:.1} -> {:.1} Mbps (pior perda entre espectadores: {: |
-| [ ] | src/screen_capture/manager.rs:1033 | info!("👀 [ASSISTIR SOB DEMANDA] {}", if watched { "Alguém começou a assistir: codificando. |
-| [ ] | src/screen_capture/manager.rs:1175 | warn!("🐢 [TX] Volta do laço de envio levou {:.1} ms (codificação {:.1} ms)", turn_us as f6 |
-| [ ] | src/screen_capture/manager.rs:1213 | info!("🖥️ Thread emissora de tela/vídeo finalizada."); |
-| [ ] | src/screen_capture/manager.rs:1268 | info!("🎬 [VIDEO DECODER WORKER] Thread dedicada de decodificação H.264 iniciada com buffer |
-| [ ] | src/screen_capture/manager.rs:1385 | log::info!("✅ [DECODER RECOVERY] IDR/SPS recebido para peer {} — retomando decodificação!" |
-| [ ] | src/screen_capture/manager.rs:1457 | log::info!("🔄 [DECODER RECOVERY] Resetando o decodificador do peer {} após {} falhas conse |
-| [ ] | src/screen_capture/manager.rs:1484 | info!("🎬 [VIDEO DECODER WORKER] Thread de decodificação finalizada."); |
-| [ ] | src/screen_capture/manager.rs:1531 | warn!("Falha ao parsear endereço UDP RX"); |
-| [ ] | src/screen_capture/manager.rs:1785 | info!("🌐 [NAT TRAVERSAL] Porta pública mapeada com sucesso no socket P2P: {}", public_stun |
-| [ ] | src/screen_capture/manager.rs:1812 | info!("📥 [TELEMETRIA RX P2P] {} pacotes nos últimos {:.0}s (último: OP={}, UID={}, IP={})" |
-| [ ] | src/screen_capture/manager.rs:2044 | info!("📡 [AUTO-ATIVAÇÃO STREAM] Usuário {} iniciou transmissão de tela (quadro recebido)!" |
-| [ ] | src/screen_capture/manager.rs:2068 | log::warn!("⚠️ [JITTER BUFFER] Fila de decodificação cheia ({} quadros): {} quadro(s) desc |
-| [ ] | src/screen_capture/manager.rs:2165 | info!("📡 [AUTO-ATIVAÇÃO STREAM FEC] Usuário {} iniciou transmissão de tela (quadro recuper |
-| [ ] | src/screen_capture/manager.rs:2190 | log::warn!("⚠️ [JITTER BUFFER] Fila de decodificação cheia ({} quadros): {} quadro(s) desc |
-| [ ] | src/screen_capture/manager.rs:2232 | info!("👀 [ASSISTIR SOB DEMANDA] UID={} começou a assistir (de {}).", pkt_uid, src_addr); |
-| [ ] | src/screen_capture/manager.rs:2254 | warn!("🚫 [ASSISTIR SOB DEMANDA] Pedido de UID={} ({}) recusado: {:?} ({} desde o último av |
-| [ ] | src/screen_capture/manager.rs:2276 | info!("🔑 [ASSISTIR SOB DEMANDA] Chave da transmissão de UID={} recebida.", pkt_uid); |
-| [ ] | src/screen_capture/manager.rs:2294 | info!("📡 Usuário {} encerrou a transmissão de tela via UDP OP_STOP.", pkt_uid); |
+| [ ] | src/screen_capture/manager.rs:1034 | info!("👀 [ASSISTIR SOB DEMANDA] {}", if watched { "Alguém começou a assistir: codificando. |
+| [ ] | src/screen_capture/manager.rs:1177 | warn!("🐢 [TX] Volta do laço de envio levou {:.1} ms (codificação {:.1} ms)", turn_us as f6 |
+| [ ] | src/screen_capture/manager.rs:1215 | info!("🖥️ Thread emissora de tela/vídeo finalizada."); |
+| [ ] | src/screen_capture/manager.rs:1270 | info!("🎬 [VIDEO DECODER WORKER] Thread dedicada de decodificação H.264 iniciada com buffer |
+| [ ] | src/screen_capture/manager.rs:1387 | log::info!("✅ [DECODER RECOVERY] IDR/SPS recebido para peer {} — retomando decodificação!" |
+| [ ] | src/screen_capture/manager.rs:1459 | log::info!("🔄 [DECODER RECOVERY] Resetando o decodificador do peer {} após {} falhas conse |
+| [ ] | src/screen_capture/manager.rs:1486 | info!("🎬 [VIDEO DECODER WORKER] Thread de decodificação finalizada."); |
+| [ ] | src/screen_capture/manager.rs:1533 | warn!("Falha ao parsear endereço UDP RX"); |
+| [ ] | src/screen_capture/manager.rs:1787 | info!("🌐 [NAT TRAVERSAL] Porta pública mapeada com sucesso no socket P2P: {}", public_stun |
+| [ ] | src/screen_capture/manager.rs:1814 | info!("📥 [TELEMETRIA RX P2P] {} pacotes nos últimos {:.0}s (último: OP={}, UID={}, IP={})" |
+| [ ] | src/screen_capture/manager.rs:2046 | info!("📡 [AUTO-ATIVAÇÃO STREAM] Usuário {} iniciou transmissão de tela (quadro recebido)!" |
+| [ ] | src/screen_capture/manager.rs:2070 | log::warn!("⚠️ [JITTER BUFFER] Fila de decodificação cheia ({} quadros): {} quadro(s) desc |
+| [ ] | src/screen_capture/manager.rs:2167 | info!("📡 [AUTO-ATIVAÇÃO STREAM FEC] Usuário {} iniciou transmissão de tela (quadro recuper |
+| [ ] | src/screen_capture/manager.rs:2192 | log::warn!("⚠️ [JITTER BUFFER] Fila de decodificação cheia ({} quadros): {} quadro(s) desc |
+| [ ] | src/screen_capture/manager.rs:2234 | info!("👀 [ASSISTIR SOB DEMANDA] UID={} começou a assistir (de {}).", pkt_uid, src_addr); |
+| [ ] | src/screen_capture/manager.rs:2256 | warn!("🚫 [ASSISTIR SOB DEMANDA] Pedido de UID={} ({}) recusado: {:?} ({} desde o último av |
+| [ ] | src/screen_capture/manager.rs:2278 | info!("🔑 [ASSISTIR SOB DEMANDA] Chave da transmissão de UID={} recebida.", pkt_uid); |
+| [ ] | src/screen_capture/manager.rs:2296 | info!("📡 Usuário {} encerrou a transmissão de tela via UDP OP_STOP.", pkt_uid); |
 | [ ] | src/screen_capture/signaling.rs:129 | info!("🌐 [STUN SYNCHRONOUS RESOLUTION] IP Público WAN mapeado: {}", resolved); |
 | [ ] | src/screen_capture/signaling.rs:179 | warn!("📡 [SIGNALING PRESENÇA] UID={} disse que parou, mas o vídeo dele continua chegando:  |
 | [ ] | src/screen_capture/signaling.rs:271 | info!("🥊 [UDP HOLE PUNCH] Enviando burst de STUN/Punch (10 pacotes) para {} a partir da si |
@@ -271,19 +298,21 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/screen_capture/video_pipeline.rs:521 | log::warn!("🎞️ [DECODER RX] Decodificação pela GPU desligada para o peer {}: {:?}", peer_u |
 | [ ] | src/screen_capture/video_pipeline.rs:641 | log::info!("⏳ [DECODER RX] OpenH264 aguardando IDR Keyframe para peer {} ({} quadro(s) des |
 | [ ] | src/screen_capture/video_pipeline.rs:647 | log::warn!("⚠️ [DECODER RX] {} frame(s) descartado(s) por erro/falta de referência desde o |
-| [ ] | src/ui/data_loader.rs:273 | error!("Não foi possível verificar permissões do servidor: {}", err); |
-| [ ] | src/ui/data_loader.rs:276 | error!("Não foi possível verificar permissões do servidor: {}", err); |
-| [ ] | src/ui/data_loader.rs:1041 | info!("Candidato a token recusado pelo Discord ({}). Testando próximo candidato...", err_m |
-| [ ] | src/ui/data_loader.rs:1076 | info!("🔔 Atualização v{} pronta para ser exibida ao usuário!", rel.version); |
+| [ ] | src/ui/data_loader.rs:398 | error!("Não foi possível verificar permissões do servidor: {}", err); |
+| [ ] | src/ui/data_loader.rs:401 | error!("Não foi possível verificar permissões do servidor: {}", err); |
+| [ ] | src/ui/data_loader.rs:1248 | info!("Candidato a token recusado pelo Discord ({}). Testando próximo candidato...", err_m |
+| [ ] | src/ui/data_loader.rs:1283 | info!("🔔 Atualização v{} pronta para ser exibida ao usuário!", rel.version); |
 | [ ] | src/ui/gpu_video.rs:42 | log::info!("🎞️ [GPU VIDEO] Camadas de vídeo pela GPU: janela principal {}, popout {}", mai |
 | [ ] | src/ui/gpu_video.rs:130 | log::info!("🎞️ [GPU VIDEO] Transmissão do peer {} exibida direto pela GPU", peer); |
 | [ ] | src/ui/gpu_video.rs:133 | Err(e) => log::warn!("🎞️ [GPU VIDEO] Não foi possível ligar as camadas de vídeo: {:?}", e) |
 | [ ] | src/ui/gpu_video.rs:136 | log::info!("🎞️ [GPU VIDEO] Transmissão volta a ser exibida pela CPU"); |
-| [ ] | src/ui/helpers.rs:796 | warn!("Não foi possível carregar o índice de comandos do servidor {}: {}", guild_id, e); |
-| [ ] | src/utils/attachment_cache.rs:29 | warn!("Não foi possível criar diretório temporário de imagens: {}", e); |
-| [ ] | src/utils/attachment_cache.rs:300 | log::warn!("Anexo de imagem com dimensões excessivas rejeitado por segurança: {}x{}", w, h |
+| [ ] | src/ui/helpers.rs:877 | warn!("Não foi possível carregar o índice de comandos do servidor {}: {}", guild_id, e); |
+| [ ] | src/ui/onboarding.rs:114 | warn!("Onboarding do servidor {} indisponível: {}", guild_id, err); |
+| [ ] | src/ui/onboarding.rs:119 | info!("Servidor {} não tem perguntas de onboarding pendentes.", guild_id); |
+| [ ] | src/utils/attachment_cache.rs:177 | warn!("Não foi possível criar diretório temporário de imagens: {}", e); |
+| [ ] | src/utils/attachment_cache.rs:404 | log::warn!("Anexo de imagem com dimensões excessivas rejeitado por segurança: {}x{}", w, h |
 | [ ] | src/utils/emoji_cache.rs:42 | warn!("Não foi possível criar diretório de cache de emojis: {}", e); |
-| [ ] | src/utils/emoji_cache.rs:288 | log::warn!("Emoji com dimensões excessivas rejeitado: {}x{}", w, h); |
+| [ ] | src/utils/emoji_cache.rs:299 | log::warn!("Emoji com dimensões excessivas rejeitado: {}x{}", w, h); |
 | [ ] | src/utils/keybinds.rs:320 | log::warn!("⌨️ [KEYBINDS] Não foi possível registrar a entrada de teclado; atalhos globais |
 | [ ] | src/utils/keybinds.rs:404 | info!("⌨️ [KEYBINDS] Gravação cancelada via ESC"); |
 | [ ] | src/utils/keybinds.rs:539 | log::warn!("⚠️ [KEYBINDS] Nenhum teclado com permissão de leitura em /dev/input/. Atalhos  |
@@ -292,28 +321,29 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | src/utils/network_settings.rs:41 | info!("🌐 Configurações de Rede e Proxy carregadas: modo={}", settings.proxy_mode); |
 | [ ] | src/utils/network_settings.rs:77 | info!("🌐 Configurações de Proxy salvas: modo={}, host={}:{}", settings.proxy_mode, setting |
 | [ ] | src/utils/tray.rs:124 | warn!("Não foi possível inicializar o ícone do System Tray ({:?}), continuando modo janela |
-| [ ] | src/utils/updater.rs:48 | info!("🏷️ Versão {} marcada como ignorada em {}", tag, CONFIG_FILE); |
-| [ ] | src/utils/updater.rs:144 | info!("🔍 Comparando versão local ({}) com a última release do GitHub...", get_local_versio |
-| [ ] | src/utils/updater.rs:193 | info!("Versão remota {} está marcada como ignorada pelo usuário.", tag_name); |
-| [ ] | src/utils/updater.rs:269 | info!("Iniciando download da atualização: {}", download_url); |
-| [ ] | src/utils/updater.rs:324 | info!("Download concluído e validado ({} bytes)! Executando instalador: {:?}", downloaded, |
-| [ ] | src/utils/updater.rs:354 | info!("Instalador agendado com sucesso. Encerrando processo do Litecord para atualização.. |
-| [ ] | src/utils/updater.rs:409 | info!("Download concluído e validado ({} bytes)! Atualizando binário Linux...", downloaded |
-| [ ] | src/utils/video_settings.rs:99 | info!("⚙️ Configurações de Vídeo e Interface carregadas: {:?}", settings); |
+| [ ] | src/utils/updater.rs:50 | info!("🏷️ Versão {} marcada como ignorada em {}", tag, CONFIG_FILE); |
+| [ ] | src/utils/updater.rs:146 | info!("🔍 Comparando versão local ({}) com a última release do GitHub...", get_local_versio |
+| [ ] | src/utils/updater.rs:197 | info!("Versão remota {} está marcada como ignorada pelo usuário.", tag_name); |
+| [ ] | src/utils/updater.rs:321 | info!("Atualização no macOS: abrindo {} ({})", page, download_url); |
+| [ ] | src/utils/updater.rs:324 | info!("Iniciando download da atualização: {}", download_url); |
+| [ ] | src/utils/updater.rs:379 | info!("Download concluído e validado ({} bytes)! Executando instalador: {:?}", downloaded, |
+| [ ] | src/utils/updater.rs:409 | info!("Instalador agendado com sucesso. Encerrando processo do Litecord para atualização.. |
+| [ ] | src/utils/updater.rs:464 | info!("Download concluído e validado ({} bytes)! Atualizando binário Linux...", downloaded |
+| [ ] | src/utils/video_settings.rs:113 | info!("⚙️ Configurações de Vídeo e Interface carregadas: {:?}", settings); |
 
-**292 entries.**
+**322 entries.**
 
 ## 3b. hardcoded slint literals (brand/untranslated ASCII, review)
 
 | status | file:line | excerpt |
 |---|---|---|
-| [ ] | ui/appwindow.slint:268 | Ctrl+Shift+M |
-| [ ] | ui/appwindow.slint:269 | Ctrl+Shift+D |
-| [ ] | ui/appwindow.slint:376 | System Default Microphone |
-| [ ] | ui/appwindow.slint:377 | System Default Speakers |
-| [ ] | ui/appwindow.slint:1815 | \{Math.round(root.stream_remote_volume * 100)}% |
-| [ ] | ui/appwindow.slint:5290 | \{Math.round(root.stream_volume * 100)}% |
-| [ ] | ui/components/channel_sidebar.slint:292 | \{channel.voice_count} |
+| [ ] | ui/appwindow.slint:349 | Ctrl+Shift+M |
+| [ ] | ui/appwindow.slint:350 | Ctrl+Shift+D |
+| [ ] | ui/appwindow.slint:463 | System Default Microphone |
+| [ ] | ui/appwindow.slint:464 | System Default Speakers |
+| [ ] | ui/appwindow.slint:1911 | \{Math.round(root.stream_remote_volume * 100)}% |
+| [ ] | ui/appwindow.slint:5856 | \{Math.round(root.stream_volume * 100)}% |
+| [ ] | ui/components/channel_sidebar.slint:297 | \{channel.voice_count} |
 | [ ] | ui/components/tr.slint:5 | Voice & Audio Settings |
 | [ ] | ui/components/tr.slint:6 | Voice & Audio |
 | [ ] | ui/components/tr.slint:10 | Updates & About |
@@ -384,205 +414,217 @@ edit the script and re-run. Checked rows belong to a tracking task in
 | [ ] | ui/components/tr.slint:89 | Toggle Deafen |
 | [ ] | ui/components/tr.slint:90 | Global shortcut to deafen or undeafen all voice audio and microphone. |
 | [ ] | ui/components/tr.slint:92 | Share on web |
-| [ ] | ui/components/tr.slint:94 | Stop web |
-| [ ] | ui/components/tr.slint:96 | Copy link |
-| [ ] | ui/components/tr.slint:97 | Link copied |
-| [ ] | ui/components/tr.slint:98 | Watch on the web |
-| [ ] | ui/components/tr.slint:99 | Anyone with this link can watch in a browser, up to 3 at a time. |
-| [ ] | ui/components/tr.slint:103 | Re-generate QR Code |
-| [ ] | ui/components/tr.slint:104 | Reduced preview to save resources |
-| [ ] | ui/components/tr.slint:105 | You are streaming |
-| [ ] | ui/components/tr.slint:108 | Disable Intangible |
-| [ ] | ui/components/tr.slint:109 | DISCORD SMART COMMANDS |
-| [ ] | ui/components/tr.slint:110 | Click to autocomplete |
-| [ ] | ui/components/tr.slint:111 | Manage Accounts |
-| [ ] | ui/components/tr.slint:112 | Quickly switch accounts or add a second saved account. |
-| [ ] | ui/components/tr.slint:115 | + Add Another Account |
-| [ ] | ui/components/tr.slint:116 | Sign Out of All Accounts |
-| [ ] | ui/components/tr.slint:117 | New Update Available! |
-| [ ] | ui/components/tr.slint:118 | Don't show again |
-| [ ] | ui/components/tr.slint:119 | Remind Me Later |
-| [ ] | ui/components/tr.slint:120 | Yes, Update |
-| [ ] | ui/components/tr.slint:121 | Share your screen |
-| [ ] | ui/components/tr.slint:122 | Screens / Windows |
-| [ ] | ui/components/tr.slint:126 | No camera / webcam detected on the system. |
-| [ ] | ui/components/tr.slint:127 | STREAM QUALITY |
-| [ ] | ui/components/tr.slint:129 | FRAME RATE (FPS) |
-| [ ] | ui/components/tr.slint:130 | The webcam will stream using your device's native resolution and frame rate. |
-| [ ] | ui/components/tr.slint:131 | Stream Computer / Window Audio |
-| [ ] | ui/components/tr.slint:132 | Includes the app or game sound during the stream |
-| [ ] | ui/components/tr.slint:133 | Streaming Browser (Videos / DRM) |
-| [ ] | ui/components/tr.slint:134 | Opens the browser without black-screen locks to watch with friends |
-| [ ] | ui/components/tr.slint:136 | Direct Camera Stream |
-| [ ] | ui/components/tr.slint:137 | Webcam video only (no system audio capture) |
-| [ ] | ui/components/tr.slint:139 | Incoming voice call |
-| [ ] | ui/components/tr.slint:142 | Litecord - Detached Stream |
-| [ ] | ui/components/tr.slint:144 | Output Device |
-| [ ] | ui/components/tr.slint:145 | For the best positional fidelity and to avoid echo or sound leaking in group cal |
-| [ ] | ui/components/tr.slint:146 | Input Device |
-| [ ] | ui/components/tr.slint:147 | Select your main microphone or headset. We recommend using the default device or |
-| [ ] | ui/components/tr.slint:148 | INPUT VOLUME (MICROPHONE GAIN) |
-| [ ] | ui/components/tr.slint:149 | Microphone Gain |
-| [ ] | ui/components/tr.slint:150 | Adjust your microphone gain. Values above 100% (up to 200%) amplify your voice s |
-| [ ] | ui/components/tr.slint:151 | Sensitivity (VAD) |
-| [ ] | ui/components/tr.slint:152 | Speak normally. Adjust the control so your voice goes past the white mark, while |
-| [ ] | ui/components/tr.slint:153 | Loopback Test |
-| [ ] | ui/components/tr.slint:154 | Lets you hear your processed voice in real time with Litecord's filter through y |
-| [ ] | ui/components/tr.slint:155 | Smart Voice Ducking |
-| [ ] | ui/components/tr.slint:157 | The Opus PLC audio engine automatically lowers other members' sound by 12 dB whe |
-| [ ] | ui/components/tr.slint:158 | Competitive Edge |
-| [ ] | ui/components/tr.slint:159 | Eliminates the cacophony in decisive FPS/MOBA moments, making sure critical call |
-| [ ] | ui/components/tr.slint:160 | VOICE PROCESSING |
-| [ ] | ui/components/tr.slint:161 | Noise Suppression |
-| [ ] | ui/components/tr.slint:162 | Filter background noise from your microphone using advanced deep learning or sta |
-| [ ] | ui/components/tr.slint:163 | Echo Cancellation |
-| [ ] | ui/components/tr.slint:164 | Prevents audio from your speakers from leaking back into your microphone (AEC). |
-| [ ] | ui/components/tr.slint:165 | Automatic Gain Control (AGC) |
-| [ ] | ui/components/tr.slint:166 | Automatically normalizes and boosts your microphone volume to prevent sudden cli |
-| [ ] | ui/components/tr.slint:167 | SELECT THE CLIENT LANGUAGE |
-| [ ] | ui/components/tr.slint:168 | Instant Switch |
-| [ ] | ui/components/tr.slint:169 | Language changes are applied in real time across all windows without restarting  |
-| [ ] | ui/components/tr.slint:170 | Automatic Detection |
-| [ ] | ui/components/tr.slint:171 | The 'Auto' option detects the default region and language of your operating syst |
-| [ ] | ui/components/tr.slint:172 | Key Tip |
-| [ ] | ui/components/tr.slint:173 | You can use keys such as F1-F12, NumPad keys, or combinations with Ctrl, Shift a |
-| [ ] | ui/components/tr.slint:174 | VIDEO ENCODER (H.264) |
-| [ ] | ui/components/tr.slint:175 | Automatic (recommended) |
-| [ ] | ui/components/tr.slint:176 | Uses the GPU connected to the captured monitor, avoiding transfers between GPUs. |
-| [ ] | ui/components/tr.slint:177 | CPU (OpenH264) |
-| [ ] | ui/components/tr.slint:178 | Compatibility option: encodes in software and uses more CPU. |
-| [ ] | ui/components/tr.slint:179 | DXGI captures this GPU's monitors. WGC captures windows or monitors on another G |
-| [ ] | ui/components/tr.slint:180 | WGC captures on this GPU; the image may be transferred between GPUs. |
-| [ ] | ui/components/tr.slint:181 | Applies to the next screen share. If the selected GPU is unavailable, Automatic  |
-| [ ] | ui/components/tr.slint:182 | Selected GPU unavailable |
-| [ ] | ui/components/tr.slint:183 | Current capture |
-| [ ] | ui/components/tr.slint:184 | GPU processing |
-| [ ] | ui/components/tr.slint:185 | Compatibility mode |
-| [ ] | ui/components/tr.slint:186 | DXGI captures monitors; WGC captures windows or another GPU. The options below a |
-| [ ] | ui/components/tr.slint:187 | Select the GPU or CPU acceleration engine used to encode screen streams. |
-| [ ] | ui/components/tr.slint:189 | Light theme |
-| [ ] | ui/components/tr.slint:190 | Switches the whole interface between the light and dark palettes. |
-| [ ] | ui/components/tr.slint:191 | SCREEN AND WINDOW CAPTURE METHOD |
-| [ ] | ui/components/tr.slint:192 | Defines how Litecord captures the visual content of the operating system. |
-| [ ] | ui/components/tr.slint:193 | STREAM AUDIO (SYSTEM LOOPBACK) |
-| [ ] | ui/components/tr.slint:194 | Defines the technology used to capture the internal sound of games, videos and t |
-| [ ] | ui/components/tr.slint:195 | STREAM NOTICES AND INTERFACE |
-| [ ] | ui/components/tr.slint:196 | Reduced Preview Notice |
-| [ ] | ui/components/tr.slint:197 | Shows the warning pill in your own preview when the stream starts, telling you t |
-| [ ] | ui/components/tr.slint:198 | Performance Monitor (CPU / RAM / GPU) |
-| [ ] | ui/components/tr.slint:199 | Network diagnostics |
-| [ ] | ui/components/tr.slint:200 | Checks whether screen sharing with someone on another network can connect direct |
-| [ ] | ui/components/tr.slint:201 | Test network |
-| [ ] | ui/components/tr.slint:203 | Copy report |
-| [ ] | ui/components/tr.slint:205 | Your network allows direct connections: screen sharing with other networks shoul |
-| [ ] | ui/components/tr.slint:206 | Your router or provider uses symmetric NAT: screen sharing across the internet m |
-| [ ] | ui/components/tr.slint:207 | Your provider shows a different public address per server (carrier-grade NAT): s |
-| [ ] | ui/components/tr.slint:208 | No test server answered: UDP looks blocked on this network, so screen sharing ac |
-| [ ] | ui/components/tr.slint:209 | The signaling server did not answer, so peers cannot find each other over the in |
-| [ ] | ui/components/tr.slint:210 | GPU rendering |
-| [ ] | ui/components/tr.slint:211 | Draws the interface with the graphics card. Off (default), the CPU draws it, whi |
-| [ ] | ui/components/tr.slint:212 | Shows live RAM, CPU and GPU usage in the application title bar next to the setti |
-| [ ] | ui/components/tr.slint:213 | E2EE Video & Sound Encryption |
-| [ ] | ui/components/tr.slint:214 | AES-256-GCM ACTIVE |
-| [ ] | ui/components/tr.slint:215 | Every 60 FPS frame and the loopback audio are encrypted with 256-bit symmetric k |
-| [ ] | ui/components/tr.slint:216 | Wi-Fi & LAN Protection |
-| [ ] | ui/components/tr.slint:217 | Prevents anyone on the same router from capturing your stream with packet analyz |
-| [ ] | ui/components/tr.slint:218 | Windows DPAPI Credential Vault |
-| [ ] | ui/components/tr.slint:220 | Your Discord token is stored with native CryptProtectData encryption bound to yo |
-| [ ] | ui/components/tr.slint:221 | Stealer Immunity |
-| [ ] | ui/components/tr.slint:222 | Unauthorized scripts and malware cannot steal your session because the cryptogra |
-| [ ] | ui/components/tr.slint:223 | Official Discord Voice (DAVE Protocol) |
-| [ ] | ui/components/tr.slint:224 | End-to-end encrypted voice communication with Discord's official voice servers,  |
-| [ ] | ui/components/tr.slint:226 | Chat and calls go straight to Discord. Litecord's own server only puts screen-sh |
-| [ ] | ui/components/tr.slint:227 | Proxy Connection Mode |
-| [ ] | ui/components/tr.slint:228 | Proxy Address and Authentication |
-| [ ] | ui/components/tr.slint:229 | Server / Host IP: |
-| [ ] | ui/components/tr.slint:231 | User (Optional): |
-| [ ] | ui/components/tr.slint:232 | Password (Optional): |
-| [ ] | ui/components/tr.slint:233 | Save and Apply |
-| [ ] | ui/components/tr.slint:234 | Bypass Blocks |
-| [ ] | ui/components/tr.slint:235 | Lets you get around firewalls and DNS blocks at schools or companies. |
-| [ ] | ui/components/tr.slint:236 | Compatible with Tor's port 9050 and local SSH tunnels to anonymize your IP. |
-| [ ] | ui/components/tr.slint:237 | Point to 127.0.0.1:8080 to inspect REST API requests. |
-| [ ] | ui/components/tr.slint:238 | Gaming Performance |
-| [ ] | ui/components/tr.slint:239 | With the proxy disabled, the impact is 0%. Voice and video keep direct UDP route |
-| [ ] | ui/components/tr.slint:240 | Official Release Channel |
-| [ ] | ui/components/tr.slint:241 | Updates are checked directly in the GitHub repository with domain signature vali |
-| [ ] | ui/components/tr.slint:242 | Native Rust Performance |
-| [ ] | ui/components/tr.slint:243 | • CPU usage: < 0.1% when idle (0.0% in DeepSleep mode in the tray)\n• RAM: ~32 M |
-| [ ] | ui/components/tr.slint:244 | DeepSleep Mode |
-| [ ] | ui/components/tr.slint:245 | When minimized to the tray, the interface freezes its rendering to guarantee 100 |
-| [ ] | ui/components/tr.slint:247 | Video & Interface |
-| [ ] | ui/components/tr.slint:248 | Stop Streaming |
-| [ ] | ui/components/tr.slint:249 | Watching Stream |
-| [ ] | ui/components/tr.slint:251 | Waiting for Access Token... |
-| [ ] | ui/components/tr.slint:252 | Not connected |
-| [ ] | ui/components/tr.slint:253 | Select a channel |
-| [ ] | ui/components/tr.slint:254 | Downloading update... |
-| [ ] | ui/components/tr.slint:255 | Comparing local version with GitHub... |
-| [ ] | ui/components/tr.slint:256 | Proxy settings saved successfully! |
-| [ ] | ui/components/tr.slint:257 | Testing connection through proxy... |
-| [ ] | ui/components/tr.slint:258 | The QR Code session expired or was cancelled on the phone. Click Generate QR to  |
-| [ ] | ui/components/tr.slint:259 | Discord required a Captcha verification for the QR Code. Please paste your Token |
-| [ ] | ui/components/tr.slint:260 | You signed out. Enter your token or scan the QR Code. |
-| [ ] | ui/components/tr.slint:261 | Connection failed via Proxy ({}) |
-| [ ] | ui/components/tr.slint:262 | Auto-connecting to Gateway v9... |
-| [ ] | ui/components/tr.slint:263 | Permissions unavailable |
-| [ ] | ui/components/tr.slint:264 | Failed to check permissions. Select the server again to try. |
-| [ ] | ui/components/tr.slint:265 | No accessible text channel |
-| [ ] | ui/components/tr.slint:266 | Press Enter to run  |
-| [ ] | ui/components/tr.slint:267 | Type the value for  |
-| [ ] | ui/components/tr.slint:268 | Press Enter or Send to run  |
-| [ ] | ui/components/tr.slint:270 | Welcome to Litecord! Your servers will load in the sidebar on the left. |
-| [ ] | ui/components/tr.slint:273 | Mic active |
-| [ ] | ui/components/tr.slint:275 | A new version of Litecord with improvements and fixes is ready to install. Updat |
-| [ ] | ui/components/tr.slint:276 | Screen / Window |
-| [ ] | ui/components/tr.slint:277 | Native system portal |
-| [ ] | ui/components/tr.slint:281 | Play music, audio or a playlist (YouTube/Spotify/SoundCloud) |
-| [ ] | ui/components/tr.slint:282 | /play <name or link> |
-| [ ] | ui/components/tr.slint:283 | Song name or YouTube/Spotify/SoundCloud link |
-| [ ] | ui/components/tr.slint:284 | Skip to the next track in the queue |
-| [ ] | ui/components/tr.slint:285 | Stop the bot's playback and clear the queue |
-| [ ] | ui/components/tr.slint:286 | Pause the song that is playing |
-| [ ] | ui/components/tr.slint:287 | Resume the paused playback |
-| [ ] | ui/components/tr.slint:288 | Show the list of songs in the queue |
-| [ ] | ui/components/tr.slint:289 | Show details of the song playing right now |
-| [ ] | ui/components/tr.slint:290 | Adjust the bot's playback volume |
-| [ ] | ui/components/tr.slint:291 | Volume from 1 to 100 |
-| [ ] | ui/components/tr.slint:292 | Enable or disable repeat for the song or queue |
-| [ ] | ui/components/tr.slint:293 | Mode: track, queue or off |
-| [ ] | ui/components/tr.slint:294 | Shuffle the song queue |
-| [ ] | ui/components/tr.slint:295 | Search for and show the lyrics of the current song |
-| [ ] | ui/components/tr.slint:296 | Song name (optional) |
-| [ ] | ui/components/tr.slint:297 | Keep the bot connected 24/7 in the voice channel |
-| [ ] | ui/components/tr.slint:298 | Show the bot's help menu and commands |
-| [ ] | ui/components/tr.slint:299 | Check the latency and response time |
-| [ ] | ui/components/tr.slint:300 | Clear recent messages in the channel |
-| [ ] | ui/components/tr.slint:301 | /clear <amount> |
-| [ ] | ui/components/tr.slint:302 | Number of messages to delete |
-| [ ] | ui/components/tr.slint:303 | Show a user's enlarged avatar |
-| [ ] | ui/components/tr.slint:304 | /avatar [@user] |
-| [ ] | ui/components/tr.slint:305 | Discord user |
-| [ ] | ui/components/tr.slint:306 | View detailed information about a user's account |
-| [ ] | ui/components/tr.slint:307 | /userinfo [@user] |
-| [ ] | ui/components/tr.slint:308 | View statistics and information about the current server |
-| [ ] | ui/components/tr.slint:311 | None / Disabled |
-| [ ] | ui/components/tr.slint:314 | Test Proxy |
-| [ ] | ui/components/tr.slint:316 | Check for Updates |
-| [ ] | ui/components/tr.slint:317 | Loading older messages... |
-| [ ] | ui/components/tr.slint:318 | Load older messages |
-| [ ] | ui/components/tr.slint:320 | Download Image ( |
-| [ ] | ui/components/tr.slint:321 | Download Image |
-| [ ] | ui/components/tr.slint:326 | just now |
-| [ ] | ui/components/tr.slint:329 | Appearance and language |
-| [ ] | ui/components/tr.slint:330 | Privacy and about |
-| [ ] | ui/components/tr.slint:332 | Change these only if the stream freezes or goes black. Automatic tries each opti |
-| [ ] | ui/components/tr.slint:333 | How your data is protected |
-| [ ] | ui/components/tr.slint:335 | Loading invite… |
-| [ ] | ui/components/tr.slint:338 | View event |
-| [ ] | ui/components/tr.slint:339 | Happening now |
+| [ ] | ui/components/tr.slint:95 | Stop web |
+| [ ] | ui/components/tr.slint:97 | Copy link |
+| [ ] | ui/components/tr.slint:98 | Link copied |
+| [ ] | ui/components/tr.slint:99 | Watch on the web |
+| [ ] | ui/components/tr.slint:100 | Anyone with this link can watch in a browser, up to 3 at a time. |
+| [ ] | ui/components/tr.slint:104 | Re-generate QR Code |
+| [ ] | ui/components/tr.slint:105 | Reduced preview to save resources |
+| [ ] | ui/components/tr.slint:106 | You are streaming |
+| [ ] | ui/components/tr.slint:109 | Disable Intangible |
+| [ ] | ui/components/tr.slint:110 | DISCORD SMART COMMANDS |
+| [ ] | ui/components/tr.slint:111 | Click to autocomplete |
+| [ ] | ui/components/tr.slint:112 | Manage Accounts |
+| [ ] | ui/components/tr.slint:113 | Quickly switch accounts or add a second saved account. |
+| [ ] | ui/components/tr.slint:116 | + Add Another Account |
+| [ ] | ui/components/tr.slint:117 | Sign Out of All Accounts |
+| [ ] | ui/components/tr.slint:118 | New Update Available! |
+| [ ] | ui/components/tr.slint:119 | Don't show again |
+| [ ] | ui/components/tr.slint:120 | Remind Me Later |
+| [ ] | ui/components/tr.slint:121 | Yes, Update |
+| [ ] | ui/components/tr.slint:122 | Share your screen |
+| [ ] | ui/components/tr.slint:123 | Screens / Windows |
+| [ ] | ui/components/tr.slint:127 | No camera / webcam detected on the system. |
+| [ ] | ui/components/tr.slint:128 | STREAM QUALITY |
+| [ ] | ui/components/tr.slint:130 | FRAME RATE (FPS) |
+| [ ] | ui/components/tr.slint:131 | The webcam will stream using your device's native resolution and frame rate. |
+| [ ] | ui/components/tr.slint:132 | Stream Computer / Window Audio |
+| [ ] | ui/components/tr.slint:133 | Includes the app or game sound during the stream |
+| [ ] | ui/components/tr.slint:134 | Go Live on Discord |
+| [ ] | ui/components/tr.slint:135 | Official Discord apps can watch too |
+| [ ] | ui/components/tr.slint:136 | Unlock Go Live Nitro limit |
+| [ ] | ui/components/tr.slint:137 | Off: Go Live sends at most 720p 30fps, like an account without Nitro. On: sends  |
+| [ ] | ui/components/tr.slint:138 | Streaming Browser (Videos / DRM) |
+| [ ] | ui/components/tr.slint:139 | Opens the browser without black-screen locks to watch with friends |
+| [ ] | ui/components/tr.slint:141 | Direct Camera Stream |
+| [ ] | ui/components/tr.slint:142 | Webcam video only (no system audio capture) |
+| [ ] | ui/components/tr.slint:144 | Incoming voice call |
+| [ ] | ui/components/tr.slint:147 | Litecord - Detached Stream |
+| [ ] | ui/components/tr.slint:149 | Output Device |
+| [ ] | ui/components/tr.slint:150 | For the best positional fidelity and to avoid echo or sound leaking in group cal |
+| [ ] | ui/components/tr.slint:151 | Input Device |
+| [ ] | ui/components/tr.slint:152 | Select your main microphone or headset. We recommend using the default device or |
+| [ ] | ui/components/tr.slint:153 | INPUT VOLUME (MICROPHONE GAIN) |
+| [ ] | ui/components/tr.slint:154 | Microphone Gain |
+| [ ] | ui/components/tr.slint:155 | Adjust your microphone gain. Values above 100% (up to 200%) amplify your voice s |
+| [ ] | ui/components/tr.slint:156 | Sensitivity (VAD) |
+| [ ] | ui/components/tr.slint:157 | Speak normally. Adjust the control so your voice goes past the white mark, while |
+| [ ] | ui/components/tr.slint:158 | Loopback Test |
+| [ ] | ui/components/tr.slint:159 | Lets you hear your processed voice in real time with Litecord's filter through y |
+| [ ] | ui/components/tr.slint:160 | Smart Voice Ducking |
+| [ ] | ui/components/tr.slint:162 | The Opus PLC audio engine automatically lowers other members' sound by 12 dB whe |
+| [ ] | ui/components/tr.slint:163 | Competitive Edge |
+| [ ] | ui/components/tr.slint:164 | Eliminates the cacophony in decisive FPS/MOBA moments, making sure critical call |
+| [ ] | ui/components/tr.slint:165 | VOICE PROCESSING |
+| [ ] | ui/components/tr.slint:166 | Noise Suppression |
+| [ ] | ui/components/tr.slint:167 | Filter background noise from your microphone using advanced deep learning or sta |
+| [ ] | ui/components/tr.slint:168 | Echo Cancellation |
+| [ ] | ui/components/tr.slint:169 | Prevents audio from your speakers from leaking back into your microphone (AEC). |
+| [ ] | ui/components/tr.slint:170 | Automatic Gain Control (AGC) |
+| [ ] | ui/components/tr.slint:171 | Automatically normalizes and boosts your microphone volume to prevent sudden cli |
+| [ ] | ui/components/tr.slint:172 | SELECT THE CLIENT LANGUAGE |
+| [ ] | ui/components/tr.slint:173 | Instant Switch |
+| [ ] | ui/components/tr.slint:174 | Language changes are applied in real time across all windows without restarting  |
+| [ ] | ui/components/tr.slint:175 | Automatic Detection |
+| [ ] | ui/components/tr.slint:176 | The 'Auto' option detects the default region and language of your operating syst |
+| [ ] | ui/components/tr.slint:177 | Key Tip |
+| [ ] | ui/components/tr.slint:178 | You can use keys such as F1-F12, NumPad keys, or combinations with Ctrl, Shift a |
+| [ ] | ui/components/tr.slint:179 | VIDEO ENCODER (H.264) |
+| [ ] | ui/components/tr.slint:180 | Automatic (recommended) |
+| [ ] | ui/components/tr.slint:181 | Uses the GPU connected to the captured monitor, avoiding transfers between GPUs. |
+| [ ] | ui/components/tr.slint:182 | CPU (OpenH264) |
+| [ ] | ui/components/tr.slint:183 | Compatibility option: encodes in software and uses more CPU. |
+| [ ] | ui/components/tr.slint:184 | DXGI captures this GPU's monitors. WGC captures windows or monitors on another G |
+| [ ] | ui/components/tr.slint:185 | WGC captures on this GPU; the image may be transferred between GPUs. |
+| [ ] | ui/components/tr.slint:186 | Applies to the next screen share. If the selected GPU is unavailable, Automatic  |
+| [ ] | ui/components/tr.slint:187 | Selected GPU unavailable |
+| [ ] | ui/components/tr.slint:188 | Current capture |
+| [ ] | ui/components/tr.slint:189 | GPU processing |
+| [ ] | ui/components/tr.slint:190 | Compatibility mode |
+| [ ] | ui/components/tr.slint:191 | DXGI captures monitors; WGC captures windows or another GPU. The options below a |
+| [ ] | ui/components/tr.slint:192 | Select the GPU or CPU acceleration engine used to encode screen streams. |
+| [ ] | ui/components/tr.slint:194 | Light theme |
+| [ ] | ui/components/tr.slint:195 | Switches the whole interface between the light and dark palettes. |
+| [ ] | ui/components/tr.slint:196 | SCREEN AND WINDOW CAPTURE METHOD |
+| [ ] | ui/components/tr.slint:197 | Defines how Litecord captures the visual content of the operating system. |
+| [ ] | ui/components/tr.slint:198 | STREAM AUDIO (SYSTEM LOOPBACK) |
+| [ ] | ui/components/tr.slint:199 | Defines the technology used to capture the internal sound of games, videos and t |
+| [ ] | ui/components/tr.slint:200 | STREAM NOTICES AND INTERFACE |
+| [ ] | ui/components/tr.slint:201 | Reduced Preview Notice |
+| [ ] | ui/components/tr.slint:202 | Shows the warning pill in your own preview when the stream starts, telling you t |
+| [ ] | ui/components/tr.slint:203 | Performance Monitor (CPU / RAM / GPU) |
+| [ ] | ui/components/tr.slint:204 | Server member list |
+| [ ] | ui/components/tr.slint:205 | Shows a thin column of member pictures to the right of the chat; hover it to see |
+| [ ] | ui/components/tr.slint:206 | Network diagnostics |
+| [ ] | ui/components/tr.slint:207 | Checks whether screen sharing with someone on another network can connect direct |
+| [ ] | ui/components/tr.slint:208 | Test network |
+| [ ] | ui/components/tr.slint:210 | Copy report |
+| [ ] | ui/components/tr.slint:212 | Your network allows direct connections: screen sharing with other networks shoul |
+| [ ] | ui/components/tr.slint:213 | Your router or provider uses symmetric NAT: screen sharing across the internet m |
+| [ ] | ui/components/tr.slint:214 | Your provider shows a different public address per server (carrier-grade NAT): s |
+| [ ] | ui/components/tr.slint:215 | No test server answered: UDP looks blocked on this network, so screen sharing ac |
+| [ ] | ui/components/tr.slint:216 | The signaling server did not answer, so peers cannot find each other over the in |
+| [ ] | ui/components/tr.slint:217 | GPU rendering |
+| [ ] | ui/components/tr.slint:218 | Draws the interface with the graphics card. Off (default), the CPU draws it, whi |
+| [ ] | ui/components/tr.slint:219 | Shows live RAM, CPU and GPU usage in the application title bar next to the setti |
+| [ ] | ui/components/tr.slint:220 | E2EE Video & Sound Encryption |
+| [ ] | ui/components/tr.slint:221 | AES-256-GCM ACTIVE |
+| [ ] | ui/components/tr.slint:222 | Every 60 FPS frame and the loopback audio are encrypted with 256-bit symmetric k |
+| [ ] | ui/components/tr.slint:223 | Wi-Fi & LAN Protection |
+| [ ] | ui/components/tr.slint:224 | Prevents anyone on the same router from capturing your stream with packet analyz |
+| [ ] | ui/components/tr.slint:225 | Windows DPAPI Credential Vault |
+| [ ] | ui/components/tr.slint:227 | Your Discord token is stored with native CryptProtectData encryption bound to yo |
+| [ ] | ui/components/tr.slint:228 | Stealer Immunity |
+| [ ] | ui/components/tr.slint:229 | Unauthorized scripts and malware cannot steal your session because the cryptogra |
+| [ ] | ui/components/tr.slint:230 | Official Discord Voice (DAVE Protocol) |
+| [ ] | ui/components/tr.slint:231 | End-to-end encrypted voice communication with Discord's official voice servers,  |
+| [ ] | ui/components/tr.slint:233 | Chat and calls go straight to Discord. Litecord's own server only puts screen-sh |
+| [ ] | ui/components/tr.slint:234 | Proxy Connection Mode |
+| [ ] | ui/components/tr.slint:235 | Proxy Address and Authentication |
+| [ ] | ui/components/tr.slint:236 | Server / Host IP: |
+| [ ] | ui/components/tr.slint:238 | User (Optional): |
+| [ ] | ui/components/tr.slint:239 | Password (Optional): |
+| [ ] | ui/components/tr.slint:240 | Save and Apply |
+| [ ] | ui/components/tr.slint:241 | Bypass Blocks |
+| [ ] | ui/components/tr.slint:242 | Lets you get around firewalls and DNS blocks at schools or companies. |
+| [ ] | ui/components/tr.slint:243 | Compatible with Tor's port 9050 and local SSH tunnels to anonymize your IP. |
+| [ ] | ui/components/tr.slint:244 | Point to 127.0.0.1:8080 to inspect REST API requests. |
+| [ ] | ui/components/tr.slint:245 | Gaming Performance |
+| [ ] | ui/components/tr.slint:246 | With the proxy disabled, the impact is 0%. Voice and video keep direct UDP route |
+| [ ] | ui/components/tr.slint:247 | Official Release Channel |
+| [ ] | ui/components/tr.slint:248 | Updates are checked directly in the GitHub repository with domain signature vali |
+| [ ] | ui/components/tr.slint:249 | Native Rust Performance |
+| [ ] | ui/components/tr.slint:250 | • CPU usage: < 0.1% when idle (0.0% in DeepSleep mode in the tray)\n• RAM: ~32 M |
+| [ ] | ui/components/tr.slint:251 | DeepSleep Mode |
+| [ ] | ui/components/tr.slint:252 | When minimized to the tray, the interface freezes its rendering to guarantee 100 |
+| [ ] | ui/components/tr.slint:254 | Video & Interface |
+| [ ] | ui/components/tr.slint:255 | Stop Streaming |
+| [ ] | ui/components/tr.slint:256 | Watching Stream |
+| [ ] | ui/components/tr.slint:258 | Waiting for Access Token... |
+| [ ] | ui/components/tr.slint:259 | Not connected |
+| [ ] | ui/components/tr.slint:260 | Select a channel |
+| [ ] | ui/components/tr.slint:261 | Downloading update... |
+| [ ] | ui/components/tr.slint:262 | Comparing local version with GitHub... |
+| [ ] | ui/components/tr.slint:263 | Proxy settings saved successfully! |
+| [ ] | ui/components/tr.slint:264 | Testing connection through proxy... |
+| [ ] | ui/components/tr.slint:265 | The QR Code session expired or was cancelled on the phone. Click Generate QR to  |
+| [ ] | ui/components/tr.slint:266 | Discord required a Captcha verification for the QR Code. Please paste your Token |
+| [ ] | ui/components/tr.slint:267 | You signed out. Enter your token or scan the QR Code. |
+| [ ] | ui/components/tr.slint:268 | Connection failed via Proxy ({}) |
+| [ ] | ui/components/tr.slint:269 | Auto-connecting to Gateway v9... |
+| [ ] | ui/components/tr.slint:270 | Permissions unavailable |
+| [ ] | ui/components/tr.slint:271 | Failed to check permissions. Select the server again to try. |
+| [ ] | ui/components/tr.slint:272 | No accessible text channel |
+| [ ] | ui/components/tr.slint:273 | Press Enter to run  |
+| [ ] | ui/components/tr.slint:274 | Type the value for  |
+| [ ] | ui/components/tr.slint:275 | Press Enter or Send to run  |
+| [ ] | ui/components/tr.slint:277 | Welcome to Litecord! Your servers will load in the sidebar on the left. |
+| [ ] | ui/components/tr.slint:280 | Mic active |
+| [ ] | ui/components/tr.slint:282 | A new version of Litecord with improvements and fixes is ready to install. Updat |
+| [ ] | ui/components/tr.slint:283 | Screen / Window |
+| [ ] | ui/components/tr.slint:284 | Native system portal |
+| [ ] | ui/components/tr.slint:288 | Play music, audio or a playlist (YouTube/Spotify/SoundCloud) |
+| [ ] | ui/components/tr.slint:289 | /play <name or link> |
+| [ ] | ui/components/tr.slint:290 | Song name or YouTube/Spotify/SoundCloud link |
+| [ ] | ui/components/tr.slint:291 | Skip to the next track in the queue |
+| [ ] | ui/components/tr.slint:292 | Stop the bot's playback and clear the queue |
+| [ ] | ui/components/tr.slint:293 | Pause the song that is playing |
+| [ ] | ui/components/tr.slint:294 | Resume the paused playback |
+| [ ] | ui/components/tr.slint:295 | Show the list of songs in the queue |
+| [ ] | ui/components/tr.slint:296 | Show details of the song playing right now |
+| [ ] | ui/components/tr.slint:297 | Adjust the bot's playback volume |
+| [ ] | ui/components/tr.slint:298 | Volume from 1 to 100 |
+| [ ] | ui/components/tr.slint:299 | Enable or disable repeat for the song or queue |
+| [ ] | ui/components/tr.slint:300 | Mode: track, queue or off |
+| [ ] | ui/components/tr.slint:301 | Shuffle the song queue |
+| [ ] | ui/components/tr.slint:302 | Search for and show the lyrics of the current song |
+| [ ] | ui/components/tr.slint:303 | Song name (optional) |
+| [ ] | ui/components/tr.slint:304 | Keep the bot connected 24/7 in the voice channel |
+| [ ] | ui/components/tr.slint:305 | Show the bot's help menu and commands |
+| [ ] | ui/components/tr.slint:306 | Check the latency and response time |
+| [ ] | ui/components/tr.slint:307 | Clear recent messages in the channel |
+| [ ] | ui/components/tr.slint:308 | /clear <amount> |
+| [ ] | ui/components/tr.slint:309 | Number of messages to delete |
+| [ ] | ui/components/tr.slint:310 | Show a user's enlarged avatar |
+| [ ] | ui/components/tr.slint:311 | /avatar [@user] |
+| [ ] | ui/components/tr.slint:312 | Discord user |
+| [ ] | ui/components/tr.slint:313 | View detailed information about a user's account |
+| [ ] | ui/components/tr.slint:314 | /userinfo [@user] |
+| [ ] | ui/components/tr.slint:315 | View statistics and information about the current server |
+| [ ] | ui/components/tr.slint:318 | None / Disabled |
+| [ ] | ui/components/tr.slint:321 | Test Proxy |
+| [ ] | ui/components/tr.slint:323 | Check for Updates |
+| [ ] | ui/components/tr.slint:324 | Loading older messages... |
+| [ ] | ui/components/tr.slint:325 | Load older messages |
+| [ ] | ui/components/tr.slint:327 | Download Image ( |
+| [ ] | ui/components/tr.slint:328 | Download Image |
+| [ ] | ui/components/tr.slint:333 | just now |
+| [ ] | ui/components/tr.slint:336 | Appearance and language |
+| [ ] | ui/components/tr.slint:337 | Privacy and about |
+| [ ] | ui/components/tr.slint:339 | Change these only if the stream freezes or goes black. Automatic tries each opti |
+| [ ] | ui/components/tr.slint:340 | How your data is protected |
+| [ ] | ui/components/tr.slint:342 | Loading invite… |
+| [ ] | ui/components/tr.slint:345 | View event |
+| [ ] | ui/components/tr.slint:346 | Happening now |
+| [ ] | ui/components/tr.slint:349 | Answer a few questions so we can set up your channels and roles. You can change  |
+| [ ] | ui/components/tr.slint:350 | Select one |
+| [ ] | ui/components/tr.slint:351 | Select all that apply |
+| [ ] | ui/components/tr.slint:354 | Skip for now |
+| [ ] | ui/components/tr.slint:356 | Could not save your answers. Please try again. |
+| [ ] | ui/components/tr.slint:357 | Answer the required questions before finishing. |
 
-**274 entries.**
+**286 entries.**
 
 ## 6. Whitelist
 

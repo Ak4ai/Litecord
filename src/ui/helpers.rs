@@ -1,7 +1,7 @@
 #![allow(dead_code)]
 
 
-use std::sync::{Arc, atomic::{AtomicBool, AtomicUsize}};
+use std::sync::{Arc, atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering}};
 use log::{info, warn};
 
 use crate::{
@@ -82,7 +82,10 @@ pub fn is_dm_channel(ch_id: &str, guilds_map: &Arc<Mutex<HashMap<String, crate::
 
 pub fn request_chat_scroll_to_bottom(app_weak: slint::Weak<AppWindow>) {
     let _ = slint::invoke_from_event_loop(move || {
-        let delays = [15, 45, 100, 200, 400];
+        // Images and embeds change the height after the first layout, so keep pinning
+        // the chat to the bottom for a moment; a channel with pictures would otherwise
+        // stay at its oldest message the first time it is opened.
+        let delays = [15, 45, 100, 220, 500, 900, 1500];
         for delay in delays {
             let app_w = app_weak.clone();
             slint::Timer::single_shot(std::time::Duration::from_millis(delay), move || {
@@ -92,6 +95,27 @@ pub fn request_chat_scroll_to_bottom(app_weak: slint::Weak<AppWindow>) {
             });
         }
     });
+}
+
+static LAST_CHAT_PAINT_MS: AtomicU64 = AtomicU64::new(0);
+
+fn unix_millis() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+/// Marks that a channel batch was just painted in the chat.
+pub fn mark_chat_painted() {
+    LAST_CHAT_PAINT_MS.store(unix_millis(), Ordering::Relaxed);
+}
+
+/// True while a channel paint is recent: late model refreshes (images, emojis) may
+/// re-pin the chat even if a rebuild already reset the scroll position.
+pub fn chat_painted_within(max_age: std::time::Duration) -> bool {
+    let last = LAST_CHAT_PAINT_MS.load(Ordering::Relaxed);
+    last > 0 && unix_millis().saturating_sub(last) <= max_age.as_millis() as u64
 }
 
 pub fn parse_hex_color(hex: &str) -> slint::Color {
@@ -185,7 +209,11 @@ pub fn update_channel_voice_rows(ui: &AppWindow, fresh: Vec<ChannelItem>) {
         for i in 0..current.row_count() {
             let Some(old) = current.row_data(i) else { continue };
             let new = fresh_by_id[old.id.as_str()];
-            if old.voice_count != new.voice_count || old.name != new.name {
+            if old.voice_count != new.voice_count
+                || old.name != new.name
+                || old.is_speaking != new.is_speaking
+                || old.is_streaming != new.is_streaming
+            {
                 let mut row = new.clone();
                 row.unread_count = old.unread_count;
                 current.set_row_data(i, row);
@@ -219,6 +247,7 @@ pub fn apply_i18n_translations(ui: &AppWindow, lang: i18n::Language) {
 
     ui.set_current_language_code(lang.code().into());
     i18n_ui::set_current(resolved);
+    refresh_master_command_suggestions();
     i18n_ui::apply_to_window(ui, i18n_ui::table_for(resolved));
     crate::ui::message_grouping::relabel_day_separators(&ui.get_messages());
         
@@ -255,6 +284,7 @@ pub fn populate_video_interface_settings(ui: &AppWindow) {
     let notice = video_settings::get_enable_self_preview_notice();
     let show_hw = video_settings::get_show_hardware_monitor();
     ui.set_use_gpu_renderer(video_settings::get_use_gpu_renderer());
+    ui.set_go_live_unlock(video_settings::get_go_live_unlock());
     let use_light_theme = video_settings::get_use_light_theme();
 
     ui.set_selected_video_encoder(enc.clone().into());
@@ -262,6 +292,7 @@ pub fn populate_video_interface_settings(ui: &AppWindow) {
     ui.set_selected_audio_loopback_backend(aloop.clone().into());
     ui.set_enable_self_preview_notice(notice);
     ui.set_show_hardware_monitor(show_hw);
+    ui.set_show_member_list(video_settings::get_show_member_list());
     ui.set_use_light_theme(use_light_theme);
 
     #[cfg(target_os = "windows")]
@@ -455,31 +486,63 @@ pub fn populate_voice_processing_settings(ui: &AppWindow) {
     ui.set_echo_cancellation(aec);
     ui.set_automatic_gain_control(agc);
 
-    let lang = i18n::load_persisted_language_config();
+    let lang = crate::utils::i18n_ui::current_language();
     let (adv_name, adv_desc, std_name, std_desc, off_name, off_desc) = match lang {
-        i18n::Language::English => (
-            "Advanced Suppression",
-            "Deep neural network background noise removal and transient filtering.",
-            "Standard (RNNoise)",
-            "Classic recurrent neural network noise reduction.",
-            "Disabled (Default)",
-            "No noise suppression applied to microphone."
-        ),
         i18n::Language::Spanish => (
             "Supresión avanzada",
-            "Supresión por red neuronal profunda y filtrado de transientes.",
+            "Ideal para gaming y llamadas: bloquea teclados mecánicos, mascotas, ruidos de casa y ventiladores. (Evitar para música).",
             "Estándar (RNNoise)",
-            "Reducción de ruido clásica basada en red neuronal recurrente.",
-            "Desactivado (Predeterminado)",
-            "Sin procesamiento de supresión de ruido en el micrófono."
+            "Para ambientes tranquilos con zumbido constante (ventilador, AC). Mantiene voz natural, no quita teclas.",
+            "Desactivado (Audio puro)",
+            "Audio puro sin filtros ni cortes. Recomendado para cantar, tocar guitarra y transmitir instrumentos musicales."
+        ),
+        i18n::Language::German => (
+            "Erweiterte Unterdrückung",
+            "Ideal für Spiele und Tippen: blockiert mechanische Tastaturen, Haustiere, Haushaltsgeräusche und Lüfter. (Nicht für Musik).",
+            "Standard (RNNoise)",
+            "Für ruhige Räume mit gleichmäßigem Rauschen (Lüfter, Klimaanlage). Natürliche Stimme, filtert aber keine Tasten.",
+            "Deaktiviert (reines Audio)",
+            "Reines Audio ohne Filter oder Schnitte. Empfohlen zum Singen, Gitarrespielen und Übertragen von Instrumenten."
+        ),
+        i18n::Language::French => (
+            "Suppression avancée",
+            "Idéal pour le jeu et la frappe : bloque claviers mécaniques, animaux, bruits domestiques et ventilateurs. (À éviter pour la musique).",
+            "Standard (RNNoise)",
+            "Pour les pièces calmes avec un bruit continu (ventilateur, clim). Voix naturelle, mais ne retire pas les touches.",
+            "Désactivé (audio brut)",
+            "Audio brut sans filtre ni coupure. Recommandé pour chanter, jouer de la guitare et diffuser des instruments."
+        ),
+        i18n::Language::Russian => (
+            "Продвинутое шумоподавление",
+            "Для игр и набора текста: убирает механическую клавиатуру, питомцев, бытовой шум и вентиляторы. (Не для музыки).",
+            "Стандартное (RNNoise)",
+            "Для тихих комнат с ровным шумом (вентилятор, кондиционер). Естественный голос, но клавиши не убирает.",
+            "Отключено (чистый звук)",
+            "Чистый звук без фильтров и обрезки. Для пения, игры на гитаре и трансляции инструментов."
+        ),
+        i18n::Language::Japanese => (
+            "高度なノイズ抑制",
+            "ゲームやタイピングに最適：メカニカルキーボード、ペット、生活音、ファンの音を抑えます（音楽には不向き）。",
+            "標準 (RNNoise)",
+            "ファンやエアコンなど一定のノイズがある静かな部屋向け。声は自然ですが、キー音は除去しません。",
+            "無効（生の音声）",
+            "フィルターやカットのない生の音声。歌や楽器の演奏・配信におすすめです。"
+        ),
+        i18n::Language::Portuguese => (
+            "Supressão Avançada",
+            "Ideal para jogos e digitação: bloqueia teclado mecânico, pets, ruídos domésticos e ventoinhas. (Evitar para música).",
+            "Padrão (RNNoise)",
+            "Para ambientes calmos com ruído contínuo (ventoinha, AC). Mantém voz natural, mas não remove teclas.",
+            "Desativado (Áudio puro)",
+            "Áudio puro sem filtros ou cortes. Recomendado para cantar, tocar violão/guitarra e transmitir instrumentos."
         ),
         _ => (
-            "Supressão Avançada",
-            "Supressão por rede neural profunda e filtragem de transientes.",
-            "Padrão (RNNoise)",
-            "Redução de ruído clássica baseada em rede neural recorrente.",
-            "Desativado (Padrão)",
-            "Sem processamento de supressão de ruído no microfone."
+            "Advanced Suppression",
+            "Ideal for gaming & typing: blocks mechanical keyboards, pets, house noise & fans. (Avoid for musical instruments).",
+            "Standard (RNNoise)",
+            "For quiet rooms with steady hum (PC fans, AC). Preserves voice warmth, but does not block keyboard clicks.",
+            "Disabled (Raw Audio)",
+            "Pure unprocessed audio. Recommended for singing, playing guitar, and musical instruments."
         ),
     };
 
@@ -579,26 +642,45 @@ pub struct CommandSuggestionItem {
 pub static MASTER_COMMAND_SUGGESTIONS: std::sync::OnceLock<Arc<std::sync::Mutex<Vec<CommandSuggestionItem>>>> = std::sync::OnceLock::new();
 
 pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSuggestionItem>>> {
-    MASTER_COMMAND_SUGGESTIONS.get_or_init(|| {
-        Arc::new(std::sync::Mutex::new(vec![
+    MASTER_COMMAND_SUGGESTIONS.get_or_init(|| Arc::new(std::sync::Mutex::new(build_master_commands()))).clone()
+}
+
+/// Rebuilds the built-in command descriptions in the language now shown.
+pub fn refresh_master_command_suggestions() {
+    if let Some(cache) = MASTER_COMMAND_SUGGESTIONS.get() {
+        if let Ok(mut list) = cache.lock() {
+            // Only the built-in list; a server's own commands replace it and come
+            // with Discord's text.
+            let fresh = build_master_commands();
+            let same = list.len() == fresh.len()
+                && list.iter().zip(&fresh).all(|(a, b)| a.name == b.name && a.app_id == b.app_id);
+            if same {
+                *list = fresh;
+            }
+        }
+    }
+}
+
+fn build_master_commands() -> Vec<CommandSuggestionItem> {
+        vec![
             CommandSuggestionItem {
                 name: "/play".to_string(),
-                desc: "Tocar música ou adicionar à fila".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Play a song or add it to the queue", "Tocar música ou adicionar à fila").to_string(),
                 usage: "/play <query>".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "query".to_string(),
-                param_desc: "Nome da música ou link do YouTube/Spotify".to_string(),
+                param_desc: crate::utils::i18n_ui::en_pt("Song name or YouTube/Spotify link", "Nome da música ou link do YouTube/Spotify").to_string(),
                 is_required: true,
             },
             CommandSuggestionItem {
                 name: "/skip".to_string(),
-                desc: "Pular para a próxima música".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Skip to the next song", "Pular para a próxima música").to_string(),
                 usage: "/skip".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -607,10 +689,10 @@ pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSugge
             },
             CommandSuggestionItem {
                 name: "/stop".to_string(),
-                desc: "Parar reprodução e limpar a fila".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Stop playback and clear the queue", "Parar reprodução e limpar a fila").to_string(),
                 usage: "/stop".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -619,10 +701,10 @@ pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSugge
             },
             CommandSuggestionItem {
                 name: "/pause".to_string(),
-                desc: "Pausar a reprodução atual".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Pause playback", "Pausar a reprodução atual").to_string(),
                 usage: "/pause".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -631,10 +713,10 @@ pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSugge
             },
             CommandSuggestionItem {
                 name: "/resume".to_string(),
-                desc: "Retomar a reprodução pausada".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Resume playback", "Retomar a reprodução pausada").to_string(),
                 usage: "/resume".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -643,10 +725,10 @@ pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSugge
             },
             CommandSuggestionItem {
                 name: "/queue".to_string(),
-                desc: "Ver a fila de músicas atual".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Show the current queue", "Ver a fila de músicas atual").to_string(),
                 usage: "/queue".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -655,10 +737,10 @@ pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSugge
             },
             CommandSuggestionItem {
                 name: "/nowplaying".to_string(),
-                desc: "Exibir a música tocando agora".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Show the song playing now", "Exibir a música tocando agora").to_string(),
                 usage: "/nowplaying".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
@@ -667,18 +749,17 @@ pub fn get_master_command_suggestions() -> Arc<std::sync::Mutex<Vec<CommandSugge
             },
             CommandSuggestionItem {
                 name: "/247".to_string(),
-                desc: "Manter o bot 24/7 conectado no canal de voz".to_string(),
+                desc: crate::utils::i18n_ui::en_pt("Keep the bot in the voice channel 24/7", "Manter o bot 24/7 conectado no canal de voz").to_string(),
                 usage: "/247".to_string(),
                 app_id: "".to_string(),
-                app_name: "Música".to_string(),
+                app_name: crate::utils::i18n_ui::en_pt("Music", "Música").to_string(),
                 cmd_id: "".to_string(),
                 version: "".to_string(),
                 param_name: "".to_string(),
                 param_desc: "".to_string(),
                 is_required: false,
             },
-        ]))
-    }).clone()
+        ]
 }
 
 pub async fn load_guild_command_index(
@@ -813,8 +894,10 @@ pub fn map_message_lines(lines: &[gateway::MessageLineData], channel_id: &str, a
                 slint::Image::default()
             };
 
+            let spoiler_text = b.text.strip_prefix(crate::gateway::formatting::SPOILER_OPEN);
             MessageBlock {
-                text: b.text.clone().into(),
+                is_spoiler: spoiler_text.is_some(),
+                text: spoiler_text.unwrap_or(&b.text).into(),
                 is_link: b.is_link,
                 is_command: b.is_command,
                 is_emoji: b.is_emoji,
@@ -837,7 +920,7 @@ pub fn map_message_attachments(
 ) -> slint::ModelRc<MessageAttachment> {
     let att_cache = attachment_cache::get_attachment_cache();
     let slint_atts: Vec<MessageAttachment> = attachments.iter().map(|a| {
-        let (is_downloaded, full_img) = if let Some(img) = att_cache.get_full(&a.id, &a.filename) {
+        let (is_downloaded, full_img) = if let Some(img) = att_cache.get_full_for_ui(&a.id, &a.filename) {
             (true, img)
         } else {
             (false, slint::Image::default())
@@ -872,6 +955,16 @@ pub fn map_message_attachments(
             width,
             height,
             is_image: a.is_image,
+            spoiler: a.filename.starts_with("SPOILER_"),
+            is_audio: !a.is_image && {
+                let f = a.filename.to_ascii_lowercase();
+                a.content_type.starts_with("audio/")
+                    || [".ogg", ".opus", ".wav", ".mp3", ".m4a", ".flac", ".aac", ".mp4", ".m4v", ".mov"].iter().any(|e| f.ends_with(e))
+            },
+            is_video: !a.is_image && {
+                let f = a.filename.to_ascii_lowercase();
+                [".mp4", ".m4v", ".mov"].iter().any(|e| f.ends_with(e))
+            },
             is_downloaded,
             is_loading: false,
             full_img,
@@ -1036,12 +1129,21 @@ pub fn build_ui_channels(
                     .take(2)
                     .flat_map(char::to_uppercase)
                     .collect();
+                let my_uid = gateway::get_my_user_id();
+                let is_self_member = user_id == 999999 || (my_uid != 0 && user_id == my_uid);
                 ui_channels.push(ChannelItem {
                     id: format!("voice-member:{}:{}", ch.id, user_id).into(),
                     name: crate::utils::styled_text::plain_display_name(&name).as_ref().into(),
                     is_voice: false,
                     voice_count: 0,
                     is_voice_member: true,
+                    is_speaking: gateway::is_voice_user_speaking(user_id),
+                    is_streaming: if is_self_member {
+                        crate::screen_capture::is_self_streaming()
+                    } else {
+                        crate::screen_capture::peer_is_streaming(user_id)
+                    },
+                    is_self_member,
                     parent_channel_id: ch.id.clone().into(),
                     avatar_text: avatar_text.into(),
                     avatar_slot: crate::utils::avatar_cache::get_avatar_cache().slot_for(&avatar_url),

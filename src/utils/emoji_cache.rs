@@ -79,6 +79,11 @@ impl EmojiCache {
         true
     }
 
+    /// Folder holding downloaded emoji (shared with the emoji picker).
+    pub fn disk_dir(&self) -> &std::path::Path {
+        &self.disk_dir
+    }
+
     /// Returns cached Slint Image if already in RAM, otherwise checks disk cache.
     pub fn get(&self, emoji_id: &str) -> Option<slint::Image> {
         if emoji_id.is_empty() {
@@ -264,6 +269,12 @@ impl EmojiCache {
 
                                             if any_changed {
                                                 ui.set_messages(slint::ModelRc::from(std::rc::Rc::new(slint::VecModel::from(updated_msgs))));
+                                                if ui.get_chat_is_at_bottom()
+                                                    || crate::ui::helpers::chat_painted_within(std::time::Duration::from_secs(6))
+                                                {
+                                                    crate::ui::helpers::mark_chat_painted();
+                                                    crate::ui::helpers::request_chat_scroll_to_bottom(app_weak.clone());
+                                                }
                                             }
                                         }
                                     }
